@@ -5,7 +5,7 @@ import {
 } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { api, type Schemas, unwrap } from "../api/client";
 import { Button } from "../components/Button";
 import { ChipRow } from "../components/ChipRow";
@@ -130,9 +130,31 @@ function AccountCard({ account }: { account: Account }) {
             <MetaTag>{t(`admin.accounts.roles.${account.role}`)}</MetaTag>
           )}
         </p>
-        <p className="text-body-sm text-muted">
-          {[account.display_name, ...dates].join(" · ")}
+        <p className="flex flex-wrap gap-x-3 gap-y-1 text-body-sm">
+          <span>
+            {t("admin.accounts.displayName", { name: account.display_name })}
+          </span>
+          {account.dancer ? (
+            <span>
+              {t(
+                account.dancer.verified
+                  ? "admin.accounts.dancerPage"
+                  : "admin.accounts.dancerPageWaiting",
+              )}{" "}
+              <Link
+                to={`/dancers/${account.dancer.id}`}
+                className="font-bold underline"
+              >
+                {account.dancer.dancer_name}
+              </Link>
+            </span>
+          ) : (
+            <span className="text-muted">
+              {t("admin.accounts.noDancerPage")}
+            </span>
+          )}
         </p>
+        <p className="text-body-sm text-muted">{dates.join(" · ")}</p>
         {jams.length > 0 && <p className="text-body-sm">{jams.join(" · ")}</p>}
       </div>
       {account.team_roles.length > 0 && (

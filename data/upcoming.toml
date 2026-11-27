@@ -1,4 +1,4 @@
-# Jams still to come, found on 15 Nov 2026 (sources and confidence: reports/upcoming-jams.md).
+# Jams still to come, found on 15 Nov 2026 and 26 Nov 2026 (sources and confidence: reports/upcoming-jams.md).
 # The seed and `data import` (the Import data workflow) write those not over yet that the database
 # doesn't hold, as the team, as the API would receive them; then they live on the site. See data/README.md.
 
@@ -797,7 +797,14 @@ contact_email = "kfd2050@naver.com"
 website_url = "http://www.kfd.or.kr"
 sources = ["https://www.kfd.or.kr/bbs/board.php?bo_table=calendar&wr_id=209", "https://and8.dance/en/e/5759"]
 battles = [
-  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+  { name = "1v1 Bboy General", format = "team", team_size = 1, gender = "bboy", age = "na", bracket_size = 16, prize_first = 3000000, prize_currency = "KRW" },
+  { name = "1v1 Bgirl General", format = "team", team_size = 1, gender = "bgirl", age = "na", bracket_size = 8, prize_first = 2500000, prize_currency = "KRW" },
+  { name = "1v1 Bboy High School", format = "team", team_size = 1, gender = "bboy", age = "na", age_min = 16, age_max = 18 },
+  { name = "1v1 Bgirl High School", format = "team", team_size = 1, gender = "bgirl", age = "na", age_min = 16, age_max = 18 },
+  { name = "1v1 Bboy Middle School", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 13, age_max = 15 },
+  { name = "1v1 Bgirl Middle School", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 13, age_max = 15 },
+  { name = "1v1 Bboy Elementary", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 7, age_max = 12 },
+  { name = "1v1 Bgirl Elementary", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 7, age_max = 12 },
 ]
 
 [[jams]]
@@ -2102,7 +2109,8 @@ country = "SK"
 lat = 48.7309
 lng = 19.1375
 instagram_url = "https://www.instagram.com/outbreakeurope/"
-website_url = "https://thelegitsblast.com/en/"
+website_url = "https://www.thelegitsblast.com/outbreak-europe"
+registration_url = "https://www.thelegitsblast.com/outbreak-europe/registration"
 sources = ["https://thelegitsblast.com/en/", "https://and8.dance/en/e/5608"]
 battles = [
   { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
@@ -2280,6 +2288,1181 @@ contact_email = "info@soulcypher.ch"
 website_url = "https://www.soulcypher.ch"
 registration_url = "https://and8.dance/en/e/5678"
 sources = ["https://and8.dance/en/e/5678"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "furious-styles-crew-33yr-anniversary-2026"
+name = "Furious Styles Crew 33yr Anniversary"
+starts_on = "2026-11-27"
+ends_on = "2026-11-29"
+timezone = "America/Phoenix"
+venue_name = "Great Puppet Theatre"
+address = "302 W Latham St, Phoenix, AZ 85003"
+city = "Phoenix"
+country = "US"
+lat = 33.461
+lng = -112.0781
+instagram_url = "https://www.instagram.com/furiousstylescrew"
+website_url = "http://www.furiousstylescrew.com"
+registration_url = "https://breakkonnect.com/event/4777"
+sources = ["https://breakkonnect.com/event/4777", "http://www.furiousstylescrew.com"]
+battles = [
+  { name = "Breakin' 3 vs 3", format = "team", team_size = 3, gender = "mixed", age = "na" },
+  { name = "Top Rock 1 vs 1 (OSA)", format = "team", team_size = 1, gender = "mixed", age = "na" },
+  { name = "Freestyle 1 vs 1 (street / hip hop music)", format = "team", team_size = 1, gender = "mixed", age = "na", bracket_size = 16 },
+  { name = "Solstice Sunday Cypher Queen and King 1 vs 1", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "battle-anae-2026"
+name = "Battle Anaé"
+starts_on = "2026-11-28"
+ends_on = "2026-11-28"
+timezone = "Europe/Paris"
+venue_name = "Salle polyvalente de Blauzac"
+address = "100 rue Neuve, 30700 Blauzac"
+city = "Blauzac"
+country = "FR"
+lat = 43.9649
+lng = 4.368
+instagram_url = "https://www.instagram.com/breakingclub_bc"
+sources = ["https://kepasa.fr/events/battle-anae-2026-11-28"]
+battles = [
+  { name = "2v2 U10 (beginners)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 9 },
+  { name = "2v2 U15 (intermediate)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 14 },
+  { name = "2v2 U18 (advanced)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 17 },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "inter-squad-final-2026"
+name = "Inter Squad Final 2026"
+starts_on = "2026-11-28"
+ends_on = "2026-11-28"
+timezone = "Europe/Paris"
+venue_name = "Gymnase du Bourg"
+address = "32 Avenue du Maréchal Foch, 33140 Villenave-d'Ornon"
+city = "Villenave-d'Ornon"
+country = "FR"
+lat = 44.7683
+lng = -0.5473
+instagram_url = "https://www.instagram.com/intersquad33"
+registration_url = "https://www.helloasso.com/associations/squadra-prod/evenements/battle-intersquad-final"
+sources = ["https://kepasa.fr/events/inter-squad-final-2026-11-28"]
+battles = [
+  { name = "1v1 Break Kidz Top 8", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 17, bracket_size = 8 },
+  { name = "3v3 Break Kidz Top 8", format = "team", team_size = 3, gender = "mixed", age = "kids", age_max = 17, bracket_size = 8 },
+  { name = "2v2 Break Kidz Open", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 17 },
+]
+
+[[jams]]
+key = "urban-showdown-2026"
+name = "URBAN SHOWDOWN 2026 - Moscow Oblast Breaking Cup"
+starts_on = "2026-11-28"
+ends_on = "2026-11-29"
+timezone = "Europe/Moscow"
+venue_name = "ФОК «Металлист»"
+address = "ул. Орджоникидзе, д. 6В, Королёв, Московская область"
+city = "Korolyov"
+country = "RU"
+lat = 55.9093
+lng = 37.8559
+contact_email = "breakcommunity@mail.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/41806955/"
+sources = ["https://fdsarr.ru/breaking/actions/future/41806955/", "https://fdsarr.ru/breaking/actions/future/41806953/", "http://breaking.vftsarr.ru/files/regulations_2026_01_31_12_49_08.pdf"]
+battles = [
+  { name = "1v1 Men (Moscow Oblast Cup)", format = "team", team_size = 1, gender = "bboy", age = "na", age_min = 16 },
+  { name = "1v1 Women (Moscow Oblast Cup)", format = "team", team_size = 1, gender = "bgirl", age = "na", age_min = 16 },
+  { name = "Crew battle, men and women (Moscow Oblast Cup)", format = "team", team_size = 3, gender = "mixed", age = "na", age_min = 16 },
+  { name = "1v1 Girls 7-9", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 7, age_max = 9, starts_at = "2026-11-28T10:10:00" },
+  { name = "1v1 Girls 10-12", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 10, age_max = 12, starts_at = "2026-11-28T11:00:00" },
+  { name = "1v1 Boys 7-9", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 7, age_max = 9, starts_at = "2026-11-28T12:45:00" },
+  { name = "1v1 Boys 10-12", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 10, age_max = 12, starts_at = "2026-11-28T15:15:00" },
+  { name = "1v1 Girls 13-15", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 13, age_max = 15, starts_at = "2026-11-28T17:00:00" },
+  { name = "1v1 Boys 13-15", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 13, age_max = 15, starts_at = "2026-11-28T18:30:00" },
+  { name = "1v1 Junior Women 16-18", format = "team", team_size = 1, gender = "bgirl", age = "na", age_min = 16, age_max = 18, starts_at = "2026-11-29T11:00:00" },
+  { name = "1v1 Junior Men 16-18", format = "team", team_size = 1, gender = "bboy", age = "na", age_min = 16, age_max = 18, starts_at = "2026-11-29T12:15:00" },
+  { name = "Crews 10-15", format = "team", team_size = 3, gender = "mixed", age = "kids", age_min = 10, age_max = 15, starts_at = "2026-11-29T13:45:00" },
+]
+
+[[jams]]
+key = "break-na-donu-2026"
+name = "Break-na-Donu 2026 (Брейк-на-Дону)"
+starts_on = "2026-11-28"
+ends_on = "2026-11-29"
+timezone = "Europe/Moscow"
+venue_name = "Спортивный комплекс РОУР"
+address = "пр. Буденновский, 101, Ростов-на-Дону"
+city = "Rostov-on-Don"
+country = "RU"
+lat = 47.2249
+lng = 39.7061
+contact_email = "genesis_groove@mail.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42990176/"
+registration_url = "https://fdsarr.ru/bdance/regall/form.php?regid=43855344"
+sources = ["https://fdsarr.ru/breaking/actions/future/42990176/", "http://breaking.vftsarr.ru/files/regulations_2026_11_11_23_26_46.pdf"]
+battles = [
+  { name = "1v1 Boys 7-9", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 7, age_max = 9, starts_at = "2026-11-28T11:30:00" },
+  { name = "1v1 Boys 10-12", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 10, age_max = 12, starts_at = "2026-11-28T11:30:00" },
+  { name = "1v1 Girls 7-9", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 7, age_max = 9, starts_at = "2026-11-28T13:00:00" },
+  { name = "1v1 Girls 10-12", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 10, age_max = 12, starts_at = "2026-11-28T13:00:00" },
+  { name = "1v1 Boys 13-15", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 13, age_max = 15, starts_at = "2026-11-28T14:30:00" },
+  { name = "1v1 Girls 13-15", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 13, age_max = 15, starts_at = "2026-11-28T14:30:00" },
+  { name = "2v2 Mixed Duos 16+", format = "team", team_size = 2, gender = "mixed", age = "na", age_min = 16, starts_at = "2026-11-28T17:00:00" },
+  { name = "5v5 Crews 10-15", format = "team", team_size = 5, gender = "mixed", age = "kids", age_min = 10, age_max = 15, starts_at = "2026-11-29T12:30:00" },
+  { name = "2v2 Power Moves and Freezes", format = "team", team_size = 2, gender = "mixed", age = "na", starts_at = "2026-11-29T15:00:00" },
+  { name = "2v2 Toprock and Footwork", format = "team", team_size = 2, gender = "mixed", age = "na", starts_at = "2026-11-29T15:00:00" },
+  { name = "2v2 Mixed Duos U15", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 15, starts_at = "2026-11-29T17:00:00" },
+  { name = "1v1 Women 16+", format = "team", team_size = 1, gender = "bgirl", age = "na", age_min = 16, starts_at = "2026-11-29T18:30:00" },
+  { name = "2v2 Men's Duos 16+", format = "team", team_size = 2, gender = "bboy", age = "na", age_min = 16, starts_at = "2026-11-29T19:30:00" },
+]
+
+[[jams]]
+key = "batalha-de-breaking-bhinline-2026"
+name = "Batalha de Breaking - BHINLINE"
+starts_on = "2026-11-29"
+ends_on = "2026-11-29"
+timezone = "America/Sao_Paulo"
+venue_name = "BH Inline Skatepark"
+address = "Avenida Amazonas, 5375, Nova Suíça, Belo Horizonte - MG"
+city = "Belo Horizonte"
+country = "BR"
+lat = -19.9304
+lng = -43.9782
+instagram_url = "https://www.instagram.com/bhinline_skaterpark"
+registration_url = "https://www.sympla.com.br/evento/batalha-de-breaking-bhinline/3664615"
+sources = ["https://www.sympla.com.br/evento/batalha-de-breaking-bhinline/3664615"]
+battles = [
+  { name = "Batalha de Breaking Infantil 1vs1", format = "team", team_size = 1, gender = "mixed", age = "na", starts_at = "2026-11-29T09:00:00" },
+]
+
+[[jams]]
+key = "breaker-s-retreat-2026"
+name = "Breaker's Retreat 2026"
+starts_on = "2026-12-05"
+ends_on = "2026-12-06"
+timezone = "Asia/Singapore"
+venue_name = "NUS UTown, Stephen Riady Centre"
+address = "2 College Avenue West, Singapore 138607"
+city = "Singapore"
+country = "SG"
+lat = 1.3044
+lng = 103.7728
+instagram_url = "https://www.instagram.com/breakinus"
+registration_url = "https://www.eventbrite.com/e/breakers-retreat-camp-participant-ticket-tickets-2000540389157"
+sources = ["https://www.eventbrite.com/e/breakers-retreat-camp-participant-ticket-tickets-2000540389157"]
+battles = [
+  { name = "5v5 Battle", format = "team", team_size = 5, gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "finale-2026-tournoi-hauts-de-france-breaking"
+name = "Finale 2026 Tournoi Hauts-de-France Breaking"
+starts_on = "2026-12-05"
+ends_on = "2026-12-05"
+timezone = "Europe/Paris"
+venue_name = "Dôme des Cultures Urbaines"
+address = "6 Rue du Havre, 62100 Calais"
+city = "Calais"
+country = "FR"
+lat = 50.9606
+lng = 1.8491
+instagram_url = "https://www.instagram.com/weforyou_"
+sources = ["https://kepasa.fr/events/finale-2026-tournoi-hauts-de-france-breaking-2026-12-05"]
+battles = [
+  { name = "Battle Exprime-toi", format = "na", gender = "mixed", age = "na", starts_at = "2026-12-05T15:00:00" },
+  { name = "Finale Tournoi Hauts-de-France", format = "na", gender = "mixed", age = "na", starts_at = "2026-12-05T16:30:00" },
+  { name = "Exhibition France vs Belgique", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "kitchen-rock-2026"
+name = "Kitchen Rock"
+starts_on = "2026-12-12"
+ends_on = "2026-12-12"
+timezone = "America/New_York"
+address = "764 Greene Ave, Brooklyn, NY 11221"
+city = "New York"
+country = "US"
+lat = 40.6897
+lng = -73.9378
+instagram_url = "https://www.instagram.com/moving_the__feast"
+registration_url = "https://breakkonnect.com/event/5096"
+sources = ["https://breakkonnect.com/event/5096"]
+battles = [
+  { name = "Toprock 1 vs 1", format = "team", team_size = 1, gender = "mixed", age = "na", prize_first = 500, prize_currency = "USD" },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "spicy-jam-winter-edition-2026"
+name = "Spicy Jam Winter Edition 2026"
+starts_on = "2026-12-12"
+ends_on = "2026-12-12"
+timezone = "Europe/Paris"
+venue_name = "Salle Olympe de Gouges"
+address = "15 rue Merlin, 75011 Paris"
+city = "Paris"
+country = "FR"
+lat = 48.8604
+lng = 2.3854
+instagram_url = "https://www.instagram.com/spicyjambattle"
+sources = ["https://kepasa.fr/events/spicy-jam-winter-edition-2026-12-12"]
+battles = [
+  { name = "Crew vs Crew", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "battle-de-l-escalade-vol-9-2026"
+name = "Battle de l'Escalade Vol. 9"
+starts_on = "2026-12-13"
+ends_on = "2026-12-13"
+timezone = "Europe/Zurich"
+venue_name = "Undertown"
+address = "Place des Cinq-Continents 1, 1217 Meyrin"
+city = "Meyrin"
+country = "CH"
+lat = 46.2323
+lng = 6.0813
+instagram_url = "https://www.instagram.com/breakinflavors"
+website_url = "https://breakinflavors.ch/battle-de-lescalade-vol-9/"
+sources = ["https://breakinflavors.ch/battle-de-lescalade-vol-9/", "https://kepasa.fr/events/battle-de-l-escalade-vol-9-2026-12-13"]
+battles = [
+  { name = "Break Kids 2v2 (6-10)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_min = 6, age_max = 10, starts_at = "2026-12-13T13:00:00" },
+  { name = "Break Ados 2v2 (11-15)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_min = 11, age_max = 15, starts_at = "2026-12-13T14:15:00" },
+  { name = "Break Adultes 2v2 (16+)", format = "team", team_size = 2, gender = "mixed", age = "na", age_min = 16, prize_first = 200, prize_currency = "CHF", starts_at = "2026-12-13T15:30:00" },
+]
+
+[[jams]]
+key = "the-jump-off-youth-battle-series-dec-2026"
+name = "The Jump Off - Youth Battle Series (Dec 2026)"
+starts_on = "2026-12-13"
+ends_on = "2026-12-13"
+timezone = "America/New_York"
+venue_name = "BREAKINMIA"
+address = "1235 NW 103rd St, Miami, FL 33147"
+city = "Miami"
+country = "US"
+lat = 25.8692
+lng = -80.2188
+instagram_url = "https://www.instagram.com/breakinmia"
+contact_email = "info@breakinmia.com"
+website_url = "https://www.breakinmia.com/"
+registration_url = "https://www.breakinmia.com/event-details/the-jump-off-dec-13th-2026-youth-battle-series"
+sources = ["https://www.breakinmia.com/event-details/the-jump-off-dec-13th-2026-youth-battle-series"]
+battles = [
+  { name = "1vs1 Breakin' 5-8 years", format = "team", team_size = 1, gender = "mixed", age = "kids", age_min = 5, age_max = 8 },
+  { name = "1vs1 Breakin' 9-12 years", format = "team", team_size = 1, gender = "mixed", age = "kids", age_min = 9, age_max = 12 },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "battle-de-noel-2026-5e-edition"
+name = "Battle de Noël 2026 (5e édition)"
+starts_on = "2026-12-20"
+ends_on = "2026-12-20"
+timezone = "Europe/Paris"
+venue_name = "Salle du Foyer Rural"
+address = "Rue des Écoles, 71500 Sornay"
+city = "Sornay"
+country = "FR"
+lat = 46.6266
+lng = 5.1792
+instagram_url = "https://www.instagram.com/asso.originz"
+registration_url = "https://www.helloasso.com/associations/originz/evenements/billet-battle-de-noel-dimanche-20-decembre"
+sources = ["https://kepasa.fr/events/battle-de-noel-2026-12-20"]
+battles = [
+  { name = "2v2 Delta (6-9)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_min = 6, age_max = 9 },
+  { name = "2v2 Echo (10-13)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_min = 10, age_max = 13 },
+  { name = "2v2 Alpha (14-17)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_min = 14, age_max = 17 },
+  { name = "2v2 Alpha+ (advanced)", format = "team", team_size = 2, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "adygea-breaking-competition-2026"
+name = "Adygea Breaking Competition 2026"
+starts_on = "2026-12-26"
+ends_on = "2026-12-27"
+timezone = "Europe/Moscow"
+venue_name = "Дворец спорта АГУ «Якуб Коблев»"
+address = "ул. Первомайская, 208, к. 2, Майкоп"
+city = "Maykop"
+country = "RU"
+lat = 44.6046
+lng = 40.1106
+contact_email = "alpin.d@bk.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/43851368/"
+sources = ["http://breaking.vftsarr.ru/files/regulations_2026_11_20_23_36_39.pdf", "https://fdsarr.ru/breaking/actions/future/43851368/"]
+battles = [
+  { name = "1v1 Boys 7-9", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 7, age_max = 9 },
+  { name = "1v1 Girls 7-9", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 7, age_max = 9 },
+  { name = "1v1 Boys 10-12", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 10, age_max = 12 },
+  { name = "1v1 Girls 10-12", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 10, age_max = 12 },
+  { name = "1v1 Boys 13-15", format = "team", team_size = 1, gender = "bboy", age = "kids", age_min = 13, age_max = 15 },
+  { name = "1v1 Girls 13-15", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_min = 13, age_max = 15 },
+  { name = "Crew battle, boys and girls 10-15", format = "na", gender = "mixed", age = "kids", age_min = 10, age_max = 15 },
+  { name = "1v1 Junior Men 16-18", format = "team", team_size = 1, gender = "bboy", age = "na", age_min = 16, age_max = 18 },
+  { name = "1v1 Men 19+", format = "team", team_size = 1, gender = "bboy", age = "adult", age_min = 19 },
+]
+
+[[jams]]
+key = "happy-new-break-2026-15-ans"
+name = "Happy New Break 2026 - 15 ans"
+starts_on = "2026-12-30"
+ends_on = "2026-12-30"
+timezone = "Europe/Paris"
+venue_name = "Salle Gascogne"
+address = "Allée du Rouergue, 31770 Colomiers"
+city = "Colomiers"
+country = "FR"
+lat = 43.6094
+lng = 1.3299
+instagram_url = "https://www.instagram.com/breakinschool"
+website_url = "https://www.breakinschool.com/happy-new-break-2026/"
+registration_url = "https://my.weezevent.com/happy-new-break-2026"
+sources = ["https://www.breakinschool.com/happy-new-break-2026/", "https://kepasa.fr/events/happy-new-break-15-ans-2026-12-30"]
+battles = [
+  { name = "Battle Breakdance 3v3", format = "team", team_size = 3, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "hong-kong-breaking-ranking-2026-round-5"
+name = "Hong Kong Breaking Ranking 2026 Round 5"
+starts_on = "2027-01-02"
+ends_on = "2027-01-03"
+timezone = "Asia/Hong_Kong"
+venue_name = "Kowloon City Plaza (九龍城廣場)"
+address = "128 Carpenter Road, Kowloon City, Hong Kong"
+city = "Hong Kong"
+country = "HK"
+lat = 22.331
+lng = 114.1882
+instagram_url = "https://www.instagram.com/hkdsa_breaking"
+contact_email = "thebreakdownstation@gmail.com"
+website_url = "https://www.dancesport.org.hk/index/show?id=1402&catname=saishi&lang=zh-cn"
+sources = ["https://www.dancesport.org.hk/index/show?id=1402&catname=saishi&lang=zh-cn", "https://www.dancesport.org.hk/uploads/20260416/bcd7ba2e17b7ad65a9944a27a8dcb8b6.jpeg"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "callout-factory-6-2027"
+name = "Callout Factory 6"
+starts_on = "2027-01-09"
+ends_on = "2027-01-09"
+timezone = "Europe/Zurich"
+venue_name = "Kaserne Basel"
+address = "Klybeckstrasse 1b, 4057 Basel"
+city = "Basel"
+country = "CH"
+lat = 47.5634
+lng = 7.5901
+instagram_url = "https://www.instagram.com/callout_factory"
+sources = ["https://kepasa.fr/events/callout-factory-6-2027-01-09"]
+battles = [
+  { name = "CypherBoss", format = "team", team_size = 1, gender = "mixed", age = "na", starts_at = "2027-01-09T17:30:00" },
+  { name = "Crew Love", format = "na", gender = "mixed", age = "na", starts_at = "2027-01-09T17:30:00" },
+]
+
+[[jams]]
+key = "jacob-f-cool-s-haberdashery-2027"
+name = "Jacob F. Cool's Haberdashery"
+starts_on = "2027-01-09"
+ends_on = "2027-01-09"
+timezone = "America/Los_Angeles"
+address = "8520 New Salem St, San Diego, CA 92126"
+city = "San Diego"
+country = "US"
+lat = 32.9166
+lng = -117.1391
+registration_url = "https://breakkonnect.com/event/5098"
+sources = ["https://breakkonnect.com/event/5098"]
+battles = [
+  { name = "2v2 Breaking", format = "team", team_size = 2, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-breaking-kazan-2027-01"
+name = "All-Russian Breaking Event 2027 - Kazan (January)"
+starts_on = "2027-01-15"
+ends_on = "2027-01-17"
+timezone = "Europe/Moscow"
+city = "Kazan"
+country = "RU"
+lat = 55.7946
+lng = 49.1115
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803240/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803240/", "https://fdsarr.ru/breaking/actions/future/", "https://fdsarr.ru/breaking/actions/future/42803258/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "breakmaxxing-2027"
+name = "BreakMaxxing"
+starts_on = "2027-01-16"
+ends_on = "2027-01-16"
+timezone = "America/Phoenix"
+venue_name = "Trill"
+address = "4828 N 16th St, Phoenix, AZ 85014"
+city = "Phoenix"
+country = "US"
+lat = 33.5172
+lng = -112.0476
+instagram_url = "https://www.instagram.com/seanphan_"
+sources = ["https://breakkonnect.com/event/5089"]
+battles = [
+  { name = "1v1 Breaking", format = "team", team_size = 1, gender = "mixed", age = "na", prize_first = 500, prize_currency = "USD", starts_at = "2027-01-16T15:00:00" },
+]
+
+[[jams]]
+key = "russia-southern-north-caucasus-district-breaking-championship-2027"
+name = "Southern and North Caucasus Federal Districts Breaking Championships 2027"
+starts_on = "2027-01-23"
+ends_on = "2027-01-24"
+timezone = "Europe/Moscow"
+city = "Gelendzhik"
+country = "RU"
+lat = 44.5609
+lng = 38.0767
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803257/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803257/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "fiz-battle-kidz-2027"
+name = "Fiz Battle Kidz 2027"
+starts_on = "2027-01-30"
+ends_on = "2027-01-30"
+timezone = "Europe/Paris"
+venue_name = "Parvis des Fiz"
+address = "Rue Arsène Poncey, 74190 Passy"
+city = "Passy"
+country = "FR"
+lat = 45.9128
+lng = 6.7041
+instagram_url = "https://www.instagram.com/fizbattle"
+sources = ["https://kepasa.fr/events/fiz-battle-kidz-2027-01-30"]
+battles = [
+  { name = "2v2 Kid (0-10)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 10 },
+  { name = "2v2 Junior (10-16)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_min = 10, age_max = 16 },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "full-force-32-year-anniversary-2027"
+name = "Full Force 32 Year Anniversary"
+starts_on = "2027-01-30"
+ends_on = "2027-01-30"
+timezone = "America/Los_Angeles"
+city = "Las Vegas"
+country = "US"
+lat = 36.1674
+lng = -115.1484
+instagram_url = "https://www.instagram.com/fullforce.crew"
+contact_email = "official@fullforcecrew.com"
+registration_url = "https://breakkonnect.com/event/4712"
+sources = ["https://breakkonnect.com/event/4712"]
+battles = [
+  { name = "1 vs 1 battle", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-ural-district-breaking-championship-2027"
+name = "Ural Federal District Breaking Championships 2027"
+starts_on = "2027-01-30"
+ends_on = "2027-01-31"
+timezone = "Asia/Yekaterinburg"
+city = "Khanty-Mansiysk"
+country = "RU"
+lat = 61.0035
+lng = 69.019
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803256/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803256/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "just-for-the-record-3-2027"
+name = "Just for The Record 3"
+starts_on = "2027-02-06"
+ends_on = "2027-02-06"
+timezone = "America/New_York"
+address = "5522 New Peachtree Rd Ste 103, Chamblee, GA 30341"
+city = "Chamblee"
+country = "US"
+lat = 33.8937
+lng = -84.2968
+instagram_url = "https://www.instagram.com/hustlehornets"
+website_url = "https://hustlehornets.com"
+registration_url = "https://breakkonnect.com/event/4977"
+sources = ["https://breakkonnect.com/event/4977"]
+battles = [
+  { name = "3 vs 3 battle", format = "team", team_size = 3, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-central-district-breaking-championship-2027"
+name = "Central Federal District Breaking Championships 2027"
+starts_on = "2027-02-06"
+ends_on = "2027-02-07"
+timezone = "Europe/Moscow"
+city = "Mytishchi"
+country = "RU"
+lat = 55.9095
+lng = 37.7339
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803255/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803255/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-north-west-district-breaking-championship-2027"
+name = "North-West Federal District Breaking Championships 2027"
+starts_on = "2027-02-14"
+ends_on = "2027-02-15"
+timezone = "Europe/Moscow"
+city = "Vologda"
+country = "RU"
+lat = 59.2189
+lng = 39.8934
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803254/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803254/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "battle-breaking-hip-hop-never-stop-festival-2027"
+name = "Battle Breaking - Hip Hop Never Stop Festival 2027"
+starts_on = "2027-02-20"
+ends_on = "2027-02-20"
+timezone = "Europe/Paris"
+venue_name = "L'heure bleue"
+address = "Avenue Jean Vilar, 38400 Saint-Martin-d'Hères"
+city = "Saint-Martin-d'Hères"
+country = "FR"
+lat = 45.1706
+lng = 5.7525
+instagram_url = "https://www.instagram.com/citadanse"
+contact_email = "contact@citadanse.fr"
+website_url = "https://culture.saintmartindheres.fr/hip-hop-never-stop-festival-battle-breaking-cie-citadanse%f0%9f%93%8dlheure-bleue/"
+registration_url = "https://indiv.themisweb.fr/0589/flistemanifs.aspx?idstructure=0589"
+sources = ["https://culture.saintmartindheres.fr/hip-hop-never-stop-festival-battle-breaking-cie-citadanse%f0%9f%93%8dlheure-bleue/", "https://www.grenoble-tourisme.com/fr/catalogue/detail/battle-breaking-7917509/"]
+battles = [
+  { name = "Crew battle", format = "na", gender = "mixed", age = "na", starts_at = "2027-02-20T20:00:00" },
+]
+
+[[jams]]
+key = "for-the-love-2027"
+name = "For The Love"
+starts_on = "2027-02-20"
+ends_on = "2027-02-20"
+timezone = "America/Phoenix"
+address = "1050 N Fairway Dr G101, Avondale, AZ 85323"
+city = "Avondale"
+country = "US"
+lat = 33.4543
+lng = -112.3261
+instagram_url = "https://www.instagram.com/scabyftl"
+registration_url = "https://breakkonnect.com/event/5085"
+sources = ["https://breakkonnect.com/event/5085"]
+battles = [
+  { name = "Breaking Battle 2v2", format = "team", team_size = 2, gender = "mixed", age = "na" },
+  { name = "Popping Battle 2v2", format = "team", team_size = 2, gender = "mixed", age = "na" },
+  { name = "Youth Breaking Battles 2v2", format = "team", team_size = 2, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-volga-district-breaking-championship-2027"
+name = "Volga Federal District Breaking Championships 2027"
+starts_on = "2027-02-20"
+ends_on = "2027-02-21"
+timezone = "Europe/Samara"
+city = "Samara"
+country = "RU"
+lat = 53.1956
+lng = 50.1015
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803253/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803253/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "break-a-leg-dance-battle-2027"
+name = "Break A Leg Dance Battle 2027"
+starts_on = "2027-02-21"
+ends_on = "2027-02-21"
+timezone = "Europe/Amsterdam"
+venue_name = "Meervaart"
+city = "Amsterdam"
+country = "NL"
+lat = 52.3589
+lng = 4.8074
+instagram_url = "https://www.instagram.com/breakalegdancebattle"
+website_url = "https://meervaart.nl/breakalegdancebattle"
+sources = ["https://meervaart.nl/breakalegdancebattle"]
+battles = [
+  { name = "Breaking Seven2Smoke Juniors (16 and under)", format = "seven_to_smoke", gender = "mixed", age = "kids", age_max = 16, starts_at = "2027-02-21T11:00:00" },
+  { name = "Breaking Seven2Smoke Adults (17+)", format = "seven_to_smoke", gender = "mixed", age = "na", age_min = 17, prize_first = 500, prize_currency = "EUR", starts_at = "2027-02-21T15:45:00" },
+]
+
+[[jams]]
+key = "b-series-2027-b-coming-festival-symposium"
+name = "B-Series 2027: B-COMING Festival + Symposium"
+starts_on = "2027-02-25"
+ends_on = "2027-02-27"
+timezone = "America/Chicago"
+venue_name = "The Dance Center of Columbia College Chicago"
+address = "1306 S Michigan Ave, Chicago, IL 60605"
+city = "Chicago"
+country = "US"
+lat = 41.8656
+lng = -87.6246
+instagram_url = "https://www.instagram.com/dancecenterpresents"
+contact_email = "danceinfo@colum.edu"
+website_url = "https://dance.colum.edu/events/2027/2/25/b-series-spring-2027"
+registration_url = "https://giving.colum.edu/s/1871/bp22/interior.aspx?content_id=4212&gid=2&pgid=2726&sid=1871"
+sources = ["https://dance.colum.edu/events/2027/2/25/b-series-spring-2027"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "udo-france-streetdance-championships-2027-battles"
+name = "UDO France Streetdance Championships 2027 - Battles"
+starts_on = "2027-02-27"
+ends_on = "2027-02-27"
+timezone = "Europe/Paris"
+venue_name = "Complexe Sportif du Perquier (COSEC)"
+address = "210 Rue Charles Pauriol, 13120 Gardanne"
+city = "Gardanne"
+country = "FR"
+lat = 43.4442
+lng = 5.4712
+instagram_url = "https://www.instagram.com/udostreetdance"
+contact_email = "france@theudogroup.com"
+website_url = "https://www.udostreetdance.com/gb_en/events/view/udo-france-streetdance-championships-2027-02-2027"
+registration_url = "https://www.udostreetdance.com/gb_en/events/dancer_registration/udo-france-streetdance-championships-2027-02-2027"
+sources = ["https://www.udostreetdance.com/gb_en/events/view/udo-france-streetdance-championships-2027-02-2027"]
+battles = [
+  { name = "1v1 Breaking", format = "team", team_size = 1, gender = "mixed", age = "na" },
+  { name = "2v2 All Styles", format = "team", team_size = 2, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-siberian-district-breaking-championship-2027"
+name = "Siberian Federal District Breaking Championships 2027"
+starts_on = "2027-02-27"
+ends_on = "2027-02-28"
+timezone = "Asia/Novokuznetsk"
+city = "Kemerovo"
+country = "RU"
+lat = 55.3551
+lng = 86.0871
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803252/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803252/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "udo-british-dance-festival-2027"
+name = "UDO British Dance Festival 2027"
+starts_on = "2027-03-05"
+ends_on = "2027-03-07"
+timezone = "Europe/London"
+venue_name = "Winter Gardens Blackpool"
+address = "97 Church Street, Blackpool, FY1 1HL"
+city = "Blackpool"
+country = "GB"
+lat = 53.8171
+lng = -3.051
+instagram_url = "https://www.instagram.com/udostreetdance"
+contact_email = "hello@theudogroup.com"
+website_url = "https://www.udostreetdance.com/gb_en/events/view/udo-british-dance-festival-2027-03-2027"
+registration_url = "https://www.udostreetdance.com/gb_en/events/dancer_registration/udo-british-dance-festival-2027-03-2027"
+sources = ["https://www.udostreetdance.com/gb_en/events/view/udo-british-dance-festival-2027-03-2027"]
+battles = [
+  { name = "1v1 Open Breaking", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "bashville-stampede-2027"
+name = "Bashville Stampede 2027"
+starts_on = "2027-03-13"
+ends_on = "2027-03-13"
+timezone = "America/Chicago"
+address = "601 4th Ave S, Nashville, TN 37210"
+city = "Nashville"
+country = "US"
+lat = 36.1519
+lng = -86.771
+registration_url = "https://breakkonnect.com/event/5087"
+sources = ["https://breakkonnect.com/event/5087"]
+battles = [
+  { name = "Breakin' 3 vs 3", format = "team", team_size = 3, gender = "mixed", age = "na" },
+  { name = "Advanced kids breaking 1 vs 1", format = "team", team_size = 1, gender = "mixed", age = "na" },
+  { name = "Beginner kids breaking 1 vs 1", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-breaking-arkhangelsk-2027"
+name = "All-Russian Breaking Competition 2027 - Arkhangelsk"
+starts_on = "2027-03-13"
+ends_on = "2027-03-14"
+timezone = "Europe/Moscow"
+city = "Arkhangelsk"
+country = "RU"
+lat = 64.541
+lng = 40.5287
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803251/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803251/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "radikal-forze-jam-2027"
+name = "Radikal Forze Jam 2027"
+starts_on = "2027-03-17"
+ends_on = "2027-03-21"
+timezone = "Asia/Ho_Chi_Minh"
+city = "Da Nang"
+country = "VN"
+lat = 16.0685
+lng = 108.224
+instagram_url = "https://www.instagram.com/radikalforzejam"
+contact_email = "info@radikalforzejam.com"
+website_url = "https://www.rfjamsummerjam.com/rfjam"
+sources = ["https://www.rfjamsummerjam.com/rfjam"]
+battles = [
+  { name = "7 to Smoke", format = "seven_to_smoke", gender = "mixed", age = "na" },
+  { name = "3v3 Breaking", format = "team", team_size = 3, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "batalha-da-laje-2027"
+name = "Batalha da Laje 2027"
+starts_on = "2027-03-26"
+ends_on = "2027-03-28"
+timezone = "America/Sao_Paulo"
+address = "Vidigal, Rio de Janeiro"
+city = "Rio de Janeiro"
+country = "BR"
+lat = -22.9952
+lng = -43.2409
+instagram_url = "https://www.instagram.com/batalhadalajerj"
+sources = ["https://and8.dance/en/e/5760", "https://and8.dance/en/e/5760/info"]
+battles = [
+  { name = "Top Rock 1x1", format = "team", team_size = 1, gender = "mixed", age = "na" },
+  { name = "Footwork 1x1", format = "team", team_size = 1, gender = "mixed", age = "na" },
+  { name = "B-Boy 1x1", format = "team", team_size = 1, gender = "bboy", age = "na" },
+  { name = "B-Girl 1x1", format = "team", team_size = 1, gender = "bgirl", age = "na" },
+  { name = "Breaking 2x2", format = "team", team_size = 2, gender = "mixed", age = "na" },
+  { name = "Crew x Crew 5x5", format = "team", team_size = 5, gender = "mixed", age = "na", bracket_size = 8 },
+]
+
+[[jams]]
+key = "russian-breaking-championships-2027"
+name = "Russian Breaking Championships 2027"
+starts_on = "2027-04-16"
+ends_on = "2027-04-18"
+timezone = "Europe/Moscow"
+city = "Moscow"
+country = "RU"
+lat = 55.7505
+lng = 37.6175
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803249/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803249/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "battle-europa-2027"
+name = "Battle Europa 2027"
+starts_on = "2027-04-21"
+ends_on = "2027-04-21"
+timezone = "Europe/Paris"
+venue_name = "Salle polyvalente"
+address = "Rue Jean Cristofol, Berre-l'Étang"
+city = "Berre-l'Étang"
+country = "FR"
+lat = 43.4804
+lng = 5.1707
+instagram_url = "https://www.instagram.com/eljberre"
+contact_email = "accueil@eljberre.fr"
+website_url = "https://www.berreletang.fr/battleeuropa"
+sources = ["https://www.berreletang.fr/battleeuropa"]
+battles = [
+  { name = "3v3 Top 8", format = "team", team_size = 3, gender = "mixed", age = "na", bracket_size = 8, starts_at = "2027-04-21T19:00:00" },
+]
+
+[[jams]]
+key = "udo-deutsche-meisterschaft-2027"
+name = "UDO Deutsche Meisterschaft 2027"
+starts_on = "2027-04-24"
+ends_on = "2027-04-25"
+timezone = "Europe/Berlin"
+venue_name = "CongressCentrum Pforzheim"
+address = "Bertha-Benz-Platz 1, 75172 Pforzheim"
+city = "Pforzheim"
+country = "DE"
+lat = 48.8894
+lng = 8.7025
+instagram_url = "https://www.instagram.com/udostreetdance"
+website_url = "https://www.udostreetdance.com/gb_en/events/view/deutsche-meisteschaft-2027-04-2027"
+registration_url = "https://www.udostreetdance.com/gb_en/events/dancer_registration/deutsche-meisteschaft-2027-04-2027"
+sources = ["https://www.udostreetdance.com/gb_en/events/view/deutsche-meisteschaft-2027-04-2027"]
+battles = [
+  { name = "1vs1 Breaking", format = "team", team_size = 1, gender = "mixed", age = "na", starts_at = "2027-04-25T16:00:00" },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "survivor-bboy-battle-2027"
+name = "Survivor Bboy Battle 2027"
+starts_on = "2027-05-01"
+ends_on = "2027-05-02"
+timezone = "America/Monterrey"
+city = "Monterrey"
+country = "MX"
+lat = 25.6802
+lng = -100.3153
+instagram_url = "https://www.instagram.com/survivor_bboy_battle"
+sources = ["https://thelegitsblast.com/en/qualifiers/", "https://thelegitsblast.com/outbreak-europe/qualifiers", "https://www.thelegitsblast.com/outbreak-europe/qualifiers"]
+battles = [
+  { name = "1vs1 B-Boy", format = "team", team_size = 1, gender = "bboy", age = "na" },
+]
+
+[[jams]]
+key = "old-school-night-vol-28-2027"
+name = "OLD SCHOOL NIGHT VOL.28"
+starts_on = "2027-05-02"
+ends_on = "2027-05-03"
+timezone = "Asia/Tokyo"
+venue_name = "Zepp Namba"
+city = "Osaka"
+country = "JP"
+lat = 34.6574
+lng = 135.5013
+instagram_url = "https://www.instagram.com/dancedelight_official"
+website_url = "https://www.dancedelight.net/event/642/"
+sources = ["https://www.dancedelight.net/event/642/", "https://www.dancedelight.net/event/643/", "https://www.dancedelight.net/information/12/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "dc-at-20-2027"
+name = "DC at 20"
+starts_on = "2027-05-08"
+ends_on = "2027-05-08"
+timezone = "Asia/Manila"
+venue_name = "Bamboo Pavilion Cultural Center"
+address = "Fatima Village, Bantayan, Dumaguete City 6200"
+city = "Dumaguete"
+country = "PH"
+lat = 9.3279
+lng = 123.2994
+instagram_url = "https://www.instagram.com/doscentavos.dgt"
+contact_email = "doscentavos2007@gmail.com"
+website_url = "https://pheasant-fx1ts2.my.canva.site/dc2027/"
+sources = ["https://pheasant-fx1ts2.my.canva.site/dc2027/", "https://breakkonnect.com/event/4959"]
+battles = [
+  { name = "3v3 Breaking", format = "team", team_size = 3, gender = "mixed", age = "na" },
+  { name = "7 to Smoke Breaking", format = "seven_to_smoke", gender = "mixed", age = "na" },
+  { name = "1v1 Open Style", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "nonstop-battles-2027"
+name = "Nonstop Battles 2027"
+starts_on = "2027-05-08"
+ends_on = "2027-05-09"
+timezone = "Asia/Nicosia"
+city = "Larnaca"
+country = "CY"
+lat = 34.9236
+lng = 33.6236
+instagram_url = "https://www.instagram.com/nonstopbattles"
+contact_email = "nonstopbattles@gmail.com"
+website_url = "http://www.nonstopbattlescy.com"
+sources = ["https://and8.dance/en/e/5758"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "udo-european-street-dance-championships-2027"
+name = "UDO European Street Dance Championships 2027"
+starts_on = "2027-05-14"
+ends_on = "2027-05-17"
+timezone = "Europe/Berlin"
+venue_name = "Wunderland Kalkar"
+address = "Griether Str. 110-120, 47546 Kalkar"
+city = "Kalkar"
+country = "DE"
+lat = 51.7636
+lng = 6.3261
+instagram_url = "https://www.instagram.com/udostreetdance"
+contact_email = "info@udochampionships.com"
+website_url = "https://www.udostreetdance.com/gb_en/events/view/udo-european-street-dance-championships-2027-05-2027"
+registration_url = "https://www.udostreetdance.com/gb_en/events/dancer_registration/udo-european-street-dance-championships-2027-05-2027"
+sources = ["https://www.udostreetdance.com/gb_en/events/view/udo-european-street-dance-championships-2027-05-2027"]
+battles = [
+  { name = "1v1 Open Breaking", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "breakonstage-2027"
+name = "BreakOnStage 2027"
+starts_on = "2027-05-15"
+ends_on = "2027-05-15"
+timezone = "Europe/Madrid"
+venue_name = "Barakaldo Antzokia"
+city = "Barakaldo"
+country = "ES"
+lat = 43.2969
+lng = -2.9878
+instagram_url = "https://www.instagram.com/breakonstage"
+website_url = "https://www.breakonstage.com"
+sources = ["https://www.breakonstage.com/es/clasificatorias/", "https://www.breakonstage.com/", "https://www.festivalesdeespana.com/festival/breakonstage-festival-internacional-de-danza-urbana-barakaldo-barakaldo"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-breaking-khabarovsk-2027"
+name = "All-Russian Breaking Competition 2027 - Khabarovsk"
+starts_on = "2027-05-22"
+ends_on = "2027-05-23"
+timezone = "Asia/Vladivostok"
+city = "Khabarovsk"
+country = "RU"
+lat = 48.4813
+lng = 135.0763
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803248/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803248/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "world-kidz-breaking-champion-2027"
+name = "World Kidz Breaking Champion 2027"
+starts_on = "2027-06-04"
+ends_on = "2027-06-06"
+timezone = "Europe/Ljubljana"
+city = "Ljubljana"
+country = "SI"
+lat = 46.0511
+lng = 14.5051
+instagram_url = "https://www.instagram.com/world_kidz_breaking_champion"
+contact_email = "hana.drofenik@extrem.si"
+website_url = "https://www.wkbc.world"
+registration_url = "https://and8.dance/en/e/5767"
+sources = ["https://and8.dance/en/e/5767"]
+battles = [
+  { name = "1vs1 B-Girl Kidz U10", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_max = 9 },
+  { name = "1vs1 B-Boy Kidz U10", format = "team", team_size = 1, gender = "bboy", age = "kids", age_max = 9 },
+  { name = "1vs1 WKBC B-Girl U14", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_max = 13 },
+  { name = "1vs1 WKBC B-Boy U14", format = "team", team_size = 1, gender = "bboy", age = "kids", age_max = 13 },
+  { name = "1vs1 WKBC B-Girl U18", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_max = 17 },
+  { name = "1vs1 WKBC B-Boy U18", format = "team", team_size = 1, gender = "bboy", age = "kids", age_max = 17 },
+  { name = "1vs1 Toprock", format = "team", team_size = 1, gender = "mixed", age = "na" },
+  { name = "1vs1 Footwork", format = "team", team_size = 1, gender = "mixed", age = "na" },
+  { name = "1vs1 Time Out Powermove", format = "team", team_size = 1, gender = "mixed", age = "na" },
+  { name = "2vs2 Formless Multiverse", format = "team", team_size = 2, gender = "mixed", age = "na" },
+  { name = "5vs5 Super Kidz", format = "team", team_size = 5, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "breaking-world-cup-moscow-2027-06"
+name = "Breaking World Cup 2027 - Moscow (June)"
+starts_on = "2027-06-18"
+ends_on = "2027-06-21"
+timezone = "Europe/Moscow"
+city = "Moscow"
+country = "RU"
+lat = 55.7505
+lng = 37.6175
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803245/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803245/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "battle-of-the-year-2027-japan"
+name = "BATTLE OF THE YEAR 2027 JAPAN"
+starts_on = "2027-07-19"
+ends_on = "2027-07-19"
+timezone = "Asia/Tokyo"
+venue_name = "CLUB CITTA'"
+city = "Kawasaki"
+country = "JP"
+lat = 35.5278
+lng = 139.6973
+instagram_url = "https://www.instagram.com/dancedelight_official"
+website_url = "https://www.dancedelight.net/event/686/"
+sources = ["https://www.dancedelight.net/event/686/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "the-notorious-ibe-2027"
+name = "The Notorious IBE 2027"
+starts_on = "2027-08-06"
+ends_on = "2027-08-08"
+timezone = "Europe/Amsterdam"
+venue_name = "City of Heerlen"
+address = "Bongerd 18, 6411 Heerlen"
+city = "Heerlen"
+country = "NL"
+lat = 50.8878
+lng = 5.9794
+instagram_url = "https://www.instagram.com/thenotoriousibe"
+contact_email = "info@thenotoriousibe.com"
+website_url = "https://www.thenotoriousibe.com"
+registration_url = "https://www.thenotoriousibe.com/tickets/"
+sources = ["https://and8.dance/en/e/5766", "https://www.thenotoriousibe.com/tickets/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "udo-world-street-dance-championships-2027"
+name = "UDO World Street Dance Championships 2027"
+starts_on = "2027-08-18"
+ends_on = "2027-08-22"
+timezone = "Europe/London"
+venue_name = "Winter Gardens Blackpool"
+address = "97 Church Street, Blackpool, FY1 1HL"
+city = "Blackpool"
+country = "GB"
+lat = 53.8171
+lng = -3.051
+instagram_url = "https://www.instagram.com/udostreetdance"
+contact_email = "hello@theudogroup.com"
+website_url = "https://www.udostreetdance.com/gb_en/events/view/udo-world-street-dance-championships-2027-08-2027"
+registration_url = "https://www.udostreetdance.com/gb_en/events/dancer_registration/udo-world-street-dance-championships-2027-08-2027"
+sources = ["https://www.udostreetdance.com/gb_en/events/view/udo-world-street-dance-championships-2027-08-2027"]
+battles = [
+  { name = "1v1 Open Breaking", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-breaking-kazan-2027-08"
+name = "All-Russian Breaking Competition 2027 - Kazan (August)"
+starts_on = "2027-08-19"
+ends_on = "2027-08-22"
+timezone = "Europe/Moscow"
+city = "Kazan"
+country = "RU"
+lat = 55.7946
+lng = 49.1115
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803244/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803244/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "russia-breaking-novosibirsk-2027"
+name = "All-Russian Breaking Competition 2027 - Novosibirsk"
+starts_on = "2027-10-02"
+ends_on = "2027-10-03"
+timezone = "Asia/Novosibirsk"
+city = "Novosibirsk"
+country = "RU"
+lat = 55.0288
+lng = 82.9227
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803243/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803243/", "https://fdsarr.ru/breaking/actions/future/"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing or news, not the organiser
+[[jams]]
+key = "battle-of-the-year-world-final-2027"
+name = "Battle of the Year World Final 2027"
+starts_on = "2027-11-06"
+ends_on = "2027-11-06"
+timezone = "Europe/Berlin"
+city = "Hannover"
+country = "DE"
+lat = 52.3745
+lng = 9.7386
+instagram_url = "https://www.instagram.com/botyofficial"
+contact_email = "boty@six-step.de"
+website_url = "https://www.battleoftheyear.net"
+sources = ["https://and8.dance/en/e/5768", "https://www.hannover.de/Service/Presse-Medien/Landeshauptstadt-Hannover/Aktuelle-Meldungen-und-Veranstaltungen/Battle-of-the-Year-World-Final-2027-kommt-nach-Hannover"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+[[jams]]
+key = "bring-the-flavor-2027"
+name = "Bring the Flavor 2027"
+starts_on = "2027-11-06"
+ends_on = "2027-11-06"
+timezone = "America/New_York"
+address = "1235 E Fowler Ave, Tampa, FL 33612"
+city = "Tampa"
+country = "US"
+lat = 28.0531
+lng = -82.4475
+instagram_url = "https://www.instagram.com/flavorfest"
+contact_email = "flavorfest@crossoverchurch.org"
+sources = ["https://breakkonnect.com/event/5095"]
+battles = [
+  { name = "1 v 1 Adult Breakin'", format = "team", team_size = 1, gender = "mixed", age = "na", prize_first = 500, prize_currency = "USD" },
+  { name = "1 v 1 Youth Breakin'", format = "team", team_size = 1, gender = "mixed", age = "na", prize_first = 100, prize_currency = "USD" },
+]
+
+[[jams]]
+key = "breaking-world-cup-moscow-2027-11"
+name = "Breaking World Cup and International Competitions 2027 - Moscow (November)"
+starts_on = "2027-11-12"
+ends_on = "2027-11-14"
+timezone = "Europe/Moscow"
+city = "Moscow"
+country = "RU"
+lat = 55.7505
+lng = 37.6175
+contact_email = "info@fdsarr.ru"
+website_url = "https://fdsarr.ru/breaking/actions/future/42803241/"
+sources = ["https://fdsarr.ru/breaking/actions/future/42803241/", "https://fdsarr.ru/breaking/actions/future/"]
 battles = [
   { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
 ]

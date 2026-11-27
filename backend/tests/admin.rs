@@ -197,6 +197,40 @@ async fn the_accounts_tab_lists_each_view(pool: PgPool) {
 }
 
 #[sqlx::test]
+async fn an_account_shows_its_own_dancer_page_and_each_jam_once(pool: PgPool) {
+    let w = world(pool).await;
+    let organizer = sign_up(&w.app, &w.pool, "org@example.com").await;
+    let public = w.draft(&organizer).await;
+    publish(&w.pool, &public).await;
+    w.draft(&organizer).await;
+    let row = || async { w.accounts("q=org@").await.remove(0) };
+    assert_eq!(row().await["display_name"], "Test");
+    assert_eq!(row().await["dancer"], Value::Null);
+
+    // The page made for oneself counts before its claim is approved.
+    let mine = json!({ "dancer_name": "Nova", "country": "CH" });
+    let page = id_of(&send(&w.app, post("/api/dancers/mine", mine, Some(&organizer))).await);
+    let waiting = row().await;
+    assert_eq!(waiting["dancer"]["id"], page);
+    assert_eq!(waiting["dancer"]["dancer_name"], "Nova");
+    assert_eq!(waiting["dancer"]["verified"], false);
+
+    sqlx::query!(
+        "update dancers set verified_at = now(),
+           user_id = (select id from app_users where email = 'org@example.com')
+         where id = $1::text::uuid",
+        page,
+    )
+    .execute(&w.pool)
+    .await
+    .unwrap();
+    let owned = row().await;
+    assert_eq!(owned["dancer"]["verified"], true);
+    assert_eq!(owned["public_jams"], 1);
+    assert_eq!(owned["private_jams"], 1);
+}
+
+#[sqlx::test]
 async fn coming_back_counts_as_seen(pool: PgPool) {
     let w = world(pool).await;
     sqlx::query!("update app_users set last_seen_at = null")

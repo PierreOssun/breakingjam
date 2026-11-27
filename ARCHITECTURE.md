@@ -666,7 +666,7 @@ POST   /api/admin/claims/{id}/approve    admin
 POST   /api/admin/claims/{id}/reject     admin
 POST   /api/admin/dancers/{id}/merge     {into: uuid}      admin
 PUT    /api/admin/users/{id}/role        {role: none|seed_admin|admin}; admins grant seed_admin only, the super admin manages admins; logged (M31)   admin
-GET    /api/admin/accounts               ?view=last_seen|new|unconfirmed|organizers|team&q=<email part>: email, role, dates, own jam counts (M31)   admin
+GET    /api/admin/accounts               ?view=last_seen|new|unconfirmed|organizers|team&q=<email part>: email, display name, role, dates, own jam counts, own dancer page (as `/auth/me` picks it) (M31)   admin
 
 GET    /api/organizers/{id}              organiser page + can_edit; 404 below `organizer` (M12c)
 PUT    /api/organizers/{id}              own page only

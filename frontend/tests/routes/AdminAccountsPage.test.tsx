@@ -15,6 +15,7 @@ const account = (overrides: object) => ({
   last_seen_at: "2026-11-08T18:30:00Z",
   public_jams: 2,
   private_jams: 1,
+  dancer: null,
   team_roles: ["none", "seed_admin", "admin"],
   ...overrides,
 });
@@ -33,7 +34,27 @@ describe("AdminAccountsPage", () => {
       "GET /api/auth/me": SUPER_ADMIN,
       "GET /api/admin/accounts": {
         status: 200,
-        body: { items: [account({})], next_cursor: null },
+        body: {
+          items: [
+            account({}),
+            account({
+              id: "01930000-0000-7000-8000-0000000000c3",
+              email: "kid@example.com",
+              display_name: "Kid",
+              role: "user",
+              public_jams: 0,
+              private_jams: 0,
+              dancer: {
+                id: "01930000-0000-7000-8000-0000000000d1",
+                dancer_name: "B-Boy Kid",
+                country: "CH",
+                deleted: false,
+                verified: false,
+              },
+            }),
+          ],
+          next_cursor: null,
+        },
       },
     });
     const router = renderApp("/admin/accounts");
@@ -46,6 +67,14 @@ describe("AdminAccountsPage", () => {
       screen.getByText("2 public jams · 1 not public yet"),
     ).toBeInTheDocument();
     expect(accountQueries(fetch)[0]).toBe("?view=last_seen");
+    expect(screen.getByText("Display name: Nova")).toBeInTheDocument();
+    expect(screen.getByText("no dancer page")).toBeInTheDocument();
+    expect(screen.getByText("Display name: Kid")).toBeInTheDocument();
+    expect(screen.getByText("Dancer page (not verified):")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "B-Boy Kid" })).toHaveAttribute(
+      "href",
+      "/dancers/01930000-0000-7000-8000-0000000000d1",
+    );
 
     await userEvent.click(screen.getByRole("button", { name: "Unconfirmed" }));
     await waitFor(() =>

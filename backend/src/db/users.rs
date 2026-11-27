@@ -7,7 +7,10 @@ use uuid::Uuid;
 
 use crate::{
     auth::google::Profile,
-    domain::user::{Account, AccountView, Role, User},
+    domain::{
+        dancer::{DancerRef, OwnPage},
+        user::{Account, AccountView, Role, User},
+    },
     mail::Language,
 };
 
@@ -228,26 +231,47 @@ pub async fn accounts(
         AccountView::Organizers => "organizers",
         AccountView::Team => "team",
     };
-    // The team's jams are left out: they are not their enterer's own.
-    sqlx::query_as!(
-        Account,
+    // Each lateral gives one row per account, so the jam counts and the page never multiply.
+    // The page is picked as `dancers::own_page` picks it.
+    let rows = sqlx::query!(
         r#"select u.id, u.email::text as "email!", u.display_name, u.role as "role: Role",
                   u.created_at, u.email_verified_at, u.last_seen_at,
-                  count(e.id) filter (where e.status not in ('draft', 'in_review')) as "public_jams!",
-                  count(e.id) filter (where e.status in ('draft', 'in_review')) as "private_jams!"
+                  j.public_jams as "public_jams!", j.private_jams as "private_jams!",
+                  d.id as "dancer_id?", d.dancer_name as "dancer_name?", d.country as "country?",
+                  d.country2, d.instagram_handle, d.avatar_url, d.avatar,
+                  d.verified as "verified?"
            from app_users u
-           left join events e
-             on e.organizer_id = u.id and e.deleted_at is null and not e.entered_by_team
+           -- The team's jams are left out: they are not their enterer's own.
+           cross join lateral (
+             select count(*) filter (where e.status not in ('draft', 'in_review')) as public_jams,
+                    count(*) filter (where e.status in ('draft', 'in_review')) as private_jams
+             from events e
+             where e.organizer_id = u.id and e.deleted_at is null and not e.entered_by_team
+           ) j
+           left join lateral (
+             select p.id, p.dancer_name, p.country, p.country2, p.instagram_handle,
+                    p.avatar_url, p.avatar, true as verified
+             from dancers p
+             where p.user_id = u.id and p.deleted_at is null and p.merged_into_id is null
+             union all
+             select p.id, p.dancer_name, p.country, p.country2, p.instagram_handle,
+                    p.avatar_url, p.avatar, false
+             from dancers mine
+             join dancers p on p.id = coalesce(mine.merged_into_id, mine.id)
+             where mine.created_by = u.id and mine.source = 'self' and mine.deleted_at is null
+               and p.user_id is null and p.deleted_at is null and p.merged_into_id is null
+             order by verified desc
+             limit 1
+           ) d on true
            where case $1
                    when 'last_seen' then u.last_seen_at is not null
                    when 'new' then u.email_verified_at is not null
                    when 'unconfirmed' then u.email_verified_at is null
                    when 'team' then u.role >= 'seed_admin'
+                   when 'organizers' then j.public_jams + j.private_jams > 0
                    else true
                  end
              and ($2::text is null or u.email::text ilike $2)
-           group by u.id
-           having $1 <> 'organizers' or count(e.id) > 0
            order by case $1
                       when 'last_seen' then u.last_seen_at
                       when 'new' then u.email_verified_at
@@ -260,7 +284,40 @@ pub async fn accounts(
         window.offset,
     )
     .fetch_all(pool)
-    .await
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| {
+            let dancer = match (r.dancer_id, r.dancer_name, r.country, r.verified) {
+                (Some(id), Some(dancer_name), Some(country), Some(verified)) => Some(OwnPage {
+                    dancer: DancerRef {
+                        id,
+                        dancer_name,
+                        country,
+                        country2: r.country2,
+                        instagram_handle: r.instagram_handle,
+                        avatar_url: r.avatar_url,
+                        avatar: r.avatar,
+                        deleted: false,
+                    },
+                    verified,
+                }),
+                _ => None,
+            };
+            Account {
+                id: r.id,
+                email: r.email,
+                display_name: r.display_name,
+                role: r.role,
+                created_at: r.created_at,
+                email_verified_at: r.email_verified_at,
+                last_seen_at: r.last_seen_at,
+                public_jams: r.public_jams,
+                private_jams: r.private_jams,
+                dancer,
+            }
+        })
+        .collect())
 }
 
 /// Whether the user already owns a verified dancer page.

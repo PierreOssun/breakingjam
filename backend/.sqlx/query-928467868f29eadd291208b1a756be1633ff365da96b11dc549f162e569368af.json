@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update dancers set verified_at = now(),\n           user_id = (select id from app_users where email = 'org@example.com')\n         where id = $1::text::uuid",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "928467868f29eadd291208b1a756be1633ff365da96b11dc549f162e569368af"
+}

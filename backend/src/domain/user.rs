@@ -4,6 +4,8 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
+use crate::domain::dancer::OwnPage;
+
 /// Account role; declaration order is privilege order, so `>=` means "at least".
 #[derive(
     Debug,
@@ -104,6 +106,8 @@ pub struct Account {
     pub public_jams: i64,
     /// Its own drafts and jams in review.
     pub private_jams: i64,
+    /// Its own dancer page, verified or waiting for a claim; null when none.
+    pub dancer: Option<OwnPage>,
 }
 
 /// An account as the Accounts tab shows it to one admin, with what that admin may change.

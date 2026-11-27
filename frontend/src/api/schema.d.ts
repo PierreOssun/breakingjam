@@ -1293,6 +1293,7 @@ export interface components {
              * @description Its own drafts and jams in review.
              */
             private_jams: number;
+            dancer?: components["schemas"]["OwnPage"] | null;
         };
         /** @description An account as the Accounts tab shows it to one admin, with what that admin may change. */
         AccountRow: components["schemas"]["Account"] & {
