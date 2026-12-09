@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into entries (id, battle_id, team_name)\n         select gen_random_uuid(), id, 'Walk-in' from battles\n         where event_id = $1 and name in ('1v1 Bboy', '2v2')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d7acc8a7432e8306b82926a4bb243e535f469ae2893aa07cce9189001abdeddc"
+}

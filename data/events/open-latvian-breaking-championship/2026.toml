@@ -1,0 +1,93 @@
+name = "Open Latvian Breaking Championship 2026"
+upcoming = "open-latvian-breaking-championship-2026"
+starts_on = 2026-11-28
+timezone = "Europe/Riga"
+venue = "Daugavpils Olimpiskais centrs"
+city = "Daugavpils"
+country = "LV"
+lat = 55.8788
+lng = 26.5154
+sources = ["https://kepasa.fr/palmares", "https://lvportals.lv/dienaskartiba/397690-atklataja-latvijas-cempionata-breikinga-daugavpiliesiem-cetras-zelta-medalas-2026"]
+judges = ["robb", "funt", "costa-burik"]
+mcs = ["an-juicy"]
+djs = ["jasty-james", "elegant", "dee"]
+
+[[battles]]
+key = "1v1-bboy-pro"
+name = "1v1 Bboy Pro"
+gender = "bboy"
+results = [
+  { entrant = "moras", reached = "winner" },
+  { entrant = "edgar", reached = "top2" },
+]
+
+[[battles]]
+key = "1v1-bgirl-pro"
+name = "1v1 Bgirl Pro"
+gender = "bgirl"
+results = [
+  { entrant = "mona", reached = "winner" },
+  { entrant = "izanami", reached = "top2" },
+]
+
+[[battles]]
+key = "1v1-bboy-u15"
+name = "1v1 Bboy U15"
+gender = "bboy"
+age = "kids"
+results = [
+  { entrant = "ninja-turtle", reached = "winner" },
+  { entrant = "vladlen", reached = "top2" },
+  { entrant = "mini-danik", reached = "top4", rank = 3 },
+]
+
+[[battles]]
+key = "1v1-bgirl-u15"
+name = "1v1 Bgirl U15"
+gender = "bgirl"
+age = "kids"
+results = [
+  { entrant = "attex", reached = "winner" },
+  { entrant = "nonna", reached = "top2" },
+]
+
+[[battles]]
+key = "1v1-bboy-u11"
+name = "1v1 Bboy U11"
+gender = "bboy"
+age = "kids"
+results = [
+  { entrant = "jevrik", reached = "winner" },
+  { entrant = "timvicious", reached = "top2" },
+  { entrant = "tomash-bt", reached = "top4", rank = 3 },
+]
+
+[[battles]]
+key = "1v1-bgirl-u11"
+name = "1v1 Bgirl U11"
+gender = "bgirl"
+age = "kids"
+results = [
+  { entrant = "vertigo-nicka", reached = "winner" },
+  { entrant = "deetz", reached = "top2" },
+  { entrant = "sofija-turkova", reached = "top4", rank = 3 },
+]
+
+[[battles]]
+key = "1v1-bboy-u7"
+name = "1v1 Bboy U7"
+gender = "bboy"
+age = "kids"
+results = [
+  { entrant = "dynamite", reached = "winner" },
+  { entrant = "mid-boy", reached = "top2" },
+]
+
+[[battles]]
+key = "1v1-bgirl-u7"
+name = "1v1 Bgirl U7"
+gender = "bgirl"
+age = "kids"
+results = [
+  { entrant = "katyusha", reached = "winner" },
+]

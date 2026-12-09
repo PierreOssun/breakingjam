@@ -1,0 +1,36 @@
+name = "Dancing Dessau 2026"
+upcoming = "dancing-dessau-2026"
+starts_on = 2026-12-05
+timezone = "Europe/Berlin"
+venue = "Anhalt Arena Dessau"
+city = "Dessau-Roßlau"
+country = "DE"
+lat = 51.8300
+lng = 12.2180
+sources = ["https://www.anhalt-sport.de/news/dancing-dessau-2026-tha-wolfer-gewinnt-vor-1-422-zuschauern.html", "https://kepasa.fr/palmares"]
+judges = ["vartan", "mallekid", "jet-leg"]
+mcs = ["thomas-stark"]
+djs = ["dj-kidcut"]
+
+[[battles]]
+key = "1v1-breaking"
+name = "1v1 Breaking"
+gender = "mixed"
+results = [
+  { entrant = "tha-wolfer", reached = "winner" },
+  { entrant = "joe", reached = "top2" },
+]
+
+[[battles]]
+key = "crew-vs-crew-kids"
+name = "Crew vs Crew Kids"
+gender = "mixed"
+age = "kids"
+bracket_size = 2
+matches = [
+  { round = "final", a = "erfurt", b = "dresden", winner = "erfurt" },
+]
+
+[battles.teams]
+erfurt = { name = "ERFURT" }
+dresden = { name = "DRESDEN" }

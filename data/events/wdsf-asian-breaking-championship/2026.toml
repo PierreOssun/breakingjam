@@ -1,0 +1,60 @@
+name = "2026 WDSF Asian Breaking Championship"
+upcoming = "2026-wdsf-asian-breaking-championship"
+starts_on = 2026-11-21
+ends_on = 2026-11-22
+timezone = "Asia/Hong_Kong"
+venue = "Queen Elizabeth Stadium - Arena"
+city = "Hong Kong"
+country = "HK"
+lat = 22.2751
+lng = 114.1789
+sources = ["https://www.worlddancesport.org/Competitions/FinalBracket/Asian-Championship-Hong-Kong-China-Adult-Breaking-1-vs-1-B-Boys-67833", "https://www.worlddancesport.org/Competitions/Ranking/Asian-Championship-Hong-Kong-China-Adult-Breaking-1-vs-1-B-Boys-67833", "https://www.worlddancesport.org/Competitions/FinalBracket/Asian-Championship-Hong-Kong-China-Adult-Breaking-1-vs-1-B-Girls-67834", "https://www.worlddancesport.org/Competitions/Ranking/Asian-Championship-Hong-Kong-China-Adult-Breaking-1-vs-1-B-Girls-67834"]
+judges = ["kim", "wing-yan", "max", "vicious", "eri", "anxo-flava", "zen"]
+
+[[battles]]
+key = "1v1-bboy"
+name = "1v1 Bboy"
+gender = "bboy"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "hongten", b = "yoga", winner = "hongten" },
+  { round = "top16", a = "monkey-z", b = "hon", winner = "monkey-z" },
+  { round = "top16", a = "quake", b = "dragon-wrist", winner = "quake" },
+  { round = "top16", a = "fe", b = "shihao", winner = "fe" },
+  { round = "top16", a = "lilbom", b = "c-plus", winner = "lilbom" },
+  { round = "top16", a = "rosin", b = "purple-one", winner = "purple-one" },
+  { round = "top16", a = "dongyao", b = "xingchen", winner = "dongyao" },
+  { round = "top16", a = "yosh-magneteck-wave", b = "zujun", winner = "zujun" },
+  { round = "top8", a = "hongten", b = "zujun", winner = "hongten" },
+  { round = "top8", a = "monkey-z", b = "purple-one", winner = "monkey-z" },
+  { round = "top8", a = "quake", b = "dongyao", winner = "quake" },
+  { round = "top8", a = "fe", b = "lilbom", winner = "fe" },
+  { round = "top4", a = "fe", b = "hongten", winner = "hongten" },
+  { round = "top4", a = "quake", b = "monkey-z", winner = "monkey-z" },
+  { round = "final", a = "hongten", b = "monkey-z", winner = "hongten" },
+  { round = "third", a = "quake", b = "fe", winner = "quake" },
+]
+
+[[battles]]
+key = "1v1-bgirl"
+name = "1v1 Bgirl"
+gender = "bgirl"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "riko", b = "eru", winner = "riko" },
+  { round = "top16", a = "ayane", b = "badd", winner = "ayane" },
+  { round = "top16", a = "starry", b = "lili", winner = "starry" },
+  { round = "top16", a = "zitian", b = "barb", winner = "zitian" },
+  { round = "top16", a = "r-ning", b = "fresh-bella", winner = "fresh-bella" },
+  { round = "top16", a = "yell", b = "jinx", winner = "yell" },
+  { round = "top16", a = "ifree", b = "stitch", winner = "ifree" },
+  { round = "top16", a = "kiki", b = "reese", winner = "kiki" },
+  { round = "top8", a = "riko", b = "ifree", winner = "riko" },
+  { round = "top8", a = "kiki", b = "ayane", winner = "ayane" },
+  { round = "top8", a = "fresh-bella", b = "starry", winner = "starry" },
+  { round = "top8", a = "zitian", b = "yell", winner = "zitian" },
+  { round = "top4", a = "starry", b = "riko", winner = "riko" },
+  { round = "top4", a = "zitian", b = "ayane", winner = "ayane" },
+  { round = "final", a = "riko", b = "ayane", winner = "riko" },
+  { round = "third", a = "zitian", b = "starry", winner = "starry" },
+]

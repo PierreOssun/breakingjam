@@ -6,7 +6,7 @@ use anyhow::Context;
 use breakingjam::{
     auth::password,
     config::Secret,
-    dataset::{self, import, upcoming},
+    dataset::{self, Dataset, LoadError, import, upcoming},
     domain::user::Role,
 };
 use sqlx::{PgConnection, PgPool, postgres::PgConnectOptions};
@@ -82,9 +82,11 @@ async fn main() -> anyhow::Result<()> {
     accounts.insert(&mut tx, &ADMIN).await?;
     let team = accounts.insert(&mut tx, &SEED_ADMIN).await?;
     accounts.insert(&mut tx, &ORGANIZER).await?;
-    let imported = import_data(&mut tx, team).await?;
+    let (data, unreadable) = dataset::load(&data_dir());
+    let imported = import_data(&mut tx, &data, &unreadable, team).await?;
     let today = chrono::Utc::now().date_naive();
-    let upcoming = upcoming::insert(&mut tx, &upcoming::load(&data_dir())?, team, today).await?;
+    let jams = upcoming::to_write(&data_dir(), &data)?;
+    let upcoming = upcoming::insert(&mut tx, &jams, team, today).await?;
     tx.commit().await?;
 
     tracing::info!(
@@ -107,12 +109,16 @@ fn data_dir() -> PathBuf {
 }
 
 /// The past jams of `data/` that pass `data check`, owned by the seed admin; the rest is logged.
-async fn import_data(conn: &mut PgConnection, owner: Uuid) -> anyhow::Result<import::Imported> {
-    let (data, unreadable) = dataset::load(&data_dir());
-    for error in &unreadable {
+async fn import_data(
+    conn: &mut PgConnection,
+    data: &Dataset,
+    unreadable: &[LoadError],
+    owner: Uuid,
+) -> anyhow::Result<import::Imported> {
+    for error in unreadable {
         tracing::debug!(%error, "data file left out");
     }
-    let imported = import::insert_all(conn, &data, owner).await?;
+    let imported = import::insert_all(conn, data, owner).await?;
     for why in &imported.skipped {
         tracing::debug!(why, "left out");
     }

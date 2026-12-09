@@ -1,0 +1,29 @@
+name = "Breaking History - 4e édition"
+upcoming = "breaking-history-4e-edition-2026"
+starts_on = 2026-11-21
+timezone = "Europe/Paris"
+venue = "Palais des sports Jacques Chirac"
+city = "Montauban"
+country = "FR"
+lat = 44.0141
+lng = 1.3721
+sources = ["https://kepasa.fr/events/breaking-history-4e-edition-2026-11-21"]
+judges = ["lil-kev", "thias"]
+djs = ["senka"]
+
+[[battles]]
+key = "national-breaking-battle"
+name = "National breaking battle"
+gender = "mixed"
+results = [
+  { entrant = "erwan", reached = "winner" },
+]
+
+[[battles]]
+key = "1v1-kidz"
+name = "1v1 Kidz"
+gender = "mixed"
+age = "kids"
+results = [
+  { entrant = "xavi", reached = "winner" },
+]

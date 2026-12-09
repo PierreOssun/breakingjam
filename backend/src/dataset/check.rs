@@ -7,7 +7,7 @@ use std::{
 
 use chrono::Utc;
 
-use super::{BattleRecord, Dataset, EventRecord, is_key, spelling};
+use super::{BattleRecord, Dataset, EventRecord, battle_name, is_key, spelling};
 use crate::domain::{battle::youtube_id, event::iana_timezone, upper_ascii_code};
 
 /// What `check` found: errors block an import, warnings ask for a human look.
@@ -99,6 +99,7 @@ pub fn check(data: &Dataset) -> Report {
                 message,
             }));
     }
+    report.errors.extend(continued_twice(data));
     report.warnings.extend(unused(data));
     report
 }
@@ -187,6 +188,7 @@ fn check_event(data: &Dataset, key: &str, event: &EventRecord, errors: &mut Vec<
         errors.push("file name must be lower-case words joined by -".into());
     }
     check_event_fields(event, errors);
+    check_upcoming(data, event, errors);
     for (role, keys) in [
         ("judge", &event.judges),
         ("mc", &event.mcs),
@@ -195,9 +197,14 @@ fn check_event(data: &Dataset, key: &str, event: &EventRecord, errors: &mut Vec<
         errors.extend(unknown_dancers(data, keys.iter().map(String::as_str), role));
     }
     let mut battle_keys = BTreeSet::new();
+    let mut battle_names = BTreeSet::new();
     for battle in &event.battles {
         if !battle_keys.insert(&battle.key) {
             errors.push(format!("battle key {} is used twice", battle.key));
+        }
+        // `data refresh` finds a battle on the site by its name.
+        if !battle_names.insert(battle_name(&battle.name)) {
+            errors.push(format!("battle name {} is used twice", battle.name));
         }
         let mut battle_errors = Vec::new();
         check_battle(data, battle, &mut battle_errors);
@@ -207,6 +214,50 @@ fn check_event(data: &Dataset, key: &str, event: &EventRecord, errors: &mut Vec<
                 .map(|e| format!("battle {}: {e}", battle.key)),
         );
     }
+}
+
+/// The upcoming jam a past jam continues: a key of upcoming.toml, with not_held naming none of
+/// the battles whose results the file gives.
+fn check_upcoming(data: &Dataset, event: &EventRecord, errors: &mut Vec<String>) {
+    match &event.upcoming {
+        Some(upcoming) if !is_key(upcoming) => {
+            errors.push("upcoming must be lower-case words joined by -".into());
+        }
+        Some(upcoming) if !data.upcoming.contains(upcoming) => {
+            errors.push(format!("upcoming {upcoming} is not in upcoming.toml"));
+        }
+        None if !event.not_held.is_empty() => {
+            errors.push("not_held names battles of an upcoming jam: set upcoming".into());
+        }
+        _ => {}
+    }
+    let held: BTreeSet<String> = event.battles.iter().map(|b| battle_name(&b.name)).collect();
+    for name in event
+        .not_held
+        .iter()
+        .filter(|n| held.contains(&battle_name(n)))
+    {
+        errors.push(format!("battle {name} is both held and in not_held"));
+    }
+}
+
+/// The jams after the first that continue one upcoming jam: its results would be split.
+fn continued_twice(data: &Dataset) -> Vec<Problem> {
+    let mut first: BTreeMap<&str, &str> = BTreeMap::new();
+    let mut problems = Vec::new();
+    for (key, event) in &data.events {
+        let Some(upcoming) = event.upcoming.as_deref() else {
+            continue;
+        };
+        if let Some(earlier) = first.insert(upcoming, key) {
+            problems.push(Problem {
+                kind: Kind::Event,
+                key: key.clone(),
+                message: format!("upcoming {upcoming} is continued by {earlier} too"),
+            });
+        }
+    }
+    problems
 }
 
 /// The jam's own fields: names, codes, dates and coordinates.

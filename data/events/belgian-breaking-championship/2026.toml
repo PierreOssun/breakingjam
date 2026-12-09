@@ -1,0 +1,114 @@
+name = "Belgian Breaking Championship 2026"
+upcoming = "belgian-breaking-championship-2026"
+starts_on = 2026-11-22
+timezone = "Europe/Brussels"
+venue = "Het Depot"
+city = "Leuven"
+country = "BE"
+lat = 50.8815
+lng = 4.7138
+sources = ["https://and8.dance/en/stats/reports/5713/4703/r/", "https://and8.dance/en/stats/reports/5713/4704/r/", "https://and8.dance/en/stats/reports/5713/4705/r/", "https://and8.dance/en/stats/reports/5713/4706/r/", "https://and8.dance/en/stats/reports/5713/4707/r/", "https://and8.dance/en/stats/reports/5713/4708/r/"]
+
+[[battles]]
+key = "1v1-adult-b-girls"
+name = "1v1 Adult B-Girls"
+gender = "bgirl"
+results = [
+  { entrant = "kato", reached = "winner" },
+  { entrant = "moon", reached = "top2" },
+  { entrant = "lena", reached = "top4" },
+  { entrant = "valentina", reached = "top4" },
+]
+
+[[battles]]
+key = "1v1-adult-b-boys"
+name = "1v1 Adult B-Boys"
+gender = "bboy"
+results = [
+  { entrant = "cis", reached = "winner" },
+  { entrant = "nabs", reached = "top2" },
+  { entrant = "boogyboy37", reached = "top4" },
+  { entrant = "spinx", reached = "top4" },
+  { entrant = "kid-fresh", reached = "top8" },
+  { entrant = "narko", reached = "top8" },
+  { entrant = "nolan", reached = "top8" },
+  { entrant = "rateb", reached = "top8" },
+  { entrant = "deevo", reached = "top16" },
+  { entrant = "gilles", reached = "top16" },
+  { entrant = "maway", reached = "top16" },
+  { entrant = "mike", reached = "top16" },
+  { entrant = "naobiboy", reached = "top16" },
+  { entrant = "rosti-rock", reached = "top16" },
+  { entrant = "sae", reached = "top16" },
+  { entrant = "tutur", reached = "top16" },
+]
+
+[[battles]]
+key = "1v1-u12-b-girls"
+name = "1v1 U12 B-Girls"
+gender = "bgirl"
+age = "kids"
+results = [
+  { entrant = "plume", reached = "winner" },
+  { entrant = "malee", reached = "top2" },
+]
+
+[[battles]]
+key = "1v1-u12-b-boys"
+name = "1v1 U12 B-Boys"
+gender = "bboy"
+age = "kids"
+results = [
+  { entrant = "lion-be", reached = "winner" },
+  { entrant = "wiebels", reached = "top2" },
+  { entrant = "alex-steeze", reached = "top4" },
+  { entrant = "nicola", reached = "top4" },
+  { entrant = "112", reached = "top8" },
+  { entrant = "elyas", reached = "top8" },
+  { entrant = "jules", reached = "top8" },
+  { entrant = "liam", reached = "top8" },
+  { entrant = "alessio", reached = "top16" },
+  { entrant = "bartel", reached = "top16" },
+  { entrant = "briek", reached = "top16" },
+  { entrant = "csr", reached = "top16" },
+  { entrant = "elyon", reached = "top16" },
+  { entrant = "kasse-kou", reached = "top16" },
+  { entrant = "olli", reached = "top16" },
+  { entrant = "sousou", reached = "top16" },
+]
+
+[[battles]]
+key = "1v1-u16-b-girls"
+name = "1v1 U16 B-Girls"
+gender = "bgirl"
+age = "kids"
+results = [
+  { entrant = "mila", reached = "winner" },
+  { entrant = "speedy-feeby", reached = "top2" },
+  { entrant = "ella-ill", reached = "top4" },
+  { entrant = "nastya", reached = "top4" },
+]
+
+[[battles]]
+key = "1v1-u16-b-boys"
+name = "1v1 U16 B-Boys"
+gender = "bboy"
+age = "kids"
+results = [
+  { entrant = "yannick", reached = "winner" },
+  { entrant = "sibe", reached = "top2" },
+  { entrant = "jan", reached = "top4" },
+  { entrant = "kleine-man", reached = "top4" },
+  { entrant = "frank-be", reached = "top8" },
+  { entrant = "miel", reached = "top8" },
+  { entrant = "n-roy", reached = "top8" },
+  { entrant = "peralta", reached = "top8" },
+  { entrant = "air-nest", reached = "top16" },
+  { entrant = "dragon", reached = "top16" },
+  { entrant = "energy-n", reached = "top16" },
+  { entrant = "mael", reached = "top16" },
+  { entrant = "remidy", reached = "top16" },
+  { entrant = "sam-air", reached = "top16" },
+  { entrant = "titi", reached = "top16" },
+  { entrant = "yesbut", reached = "top16" },
+]

@@ -12,7 +12,7 @@ data/
   places/                           # the GeoNames cities a search can name (its own README)
 ```
 
-The dev seed (`cargo run --bin seed`, from `backend/`) imports every jam here that passes `check` into a fresh local or UAT database, then the jams of `upcoming.toml` (below). Production gets them through the **Import data** workflow (`cargo run --bin data -- import OWNER_EMAIL`), which adds only the jams, dancers and crews no earlier run wrote: a new file reaches a database that already has the others, but a fix to a jam already imported does not (fix it on the site, as the team).
+The dev seed (`cargo run --bin seed`, from `backend/`) imports every jam here that passes `check` into a fresh local or UAT database, then the jams of `upcoming.toml` (below). Production gets them through the **Import data** workflow (`cargo run --bin data -- import OWNER_EMAIL`, then `refresh`, below), which adds only the jams, dancers and crews no earlier run wrote: a new file reaches a database that already has the others, but a fix to a jam already imported does not (fix it on the site, as the team).
 
 Check everything, as CI does:
 
@@ -131,7 +131,29 @@ battles = [
 - A jam takes the jam editor's fields (`POST /api/events`), a battle the battle sheet's (`POST /api/events/{id}/battles`): `format` is `team` (with `team_size`), `seven_to_smoke` or `na`; `age` is `kids` (with `age_max` of 17 or less), `adult` (with `age_min` of 18 or more) or `na`.
 - A jam whose categories aren't announced yet gets one battle `{ name = "Battles to be announced", format = "na", gender = "mixed", age = "na" }`.
 - `cargo test` checks the file: a field the API would refuse, a misspelt field name or a key used twice fails it.
-- When a jam here is over and its results are curated into `events/`, the import writes that edition as a new jam: delete the upcoming one on the site (as the team) and its entry here.
+- When a jam here is over, curate its results into `events/` with `upcoming` set to its key (below); keep its entry here.
+
+### Results of a jam that was upcoming
+
+The edition's file says which upcoming jam it continues, and which of that jam's battles weren't held:
+
+```toml
+name = "Belgian Breaking Championship 2026"
+upcoming = "belgian-breaking-championship-2026"   # its key in upcoming.toml
+not_held = ["Battles to be announced"]           # site battles to remove, by name
+starts_on = 2026-11-22
+# … as any jam file
+```
+
+`data refresh OWNER_EMAIL` (the **Import data** workflow runs it after the import) then works on the jam the site already has, instead of writing it twice:
+- files it under the edition's key, so it is refreshed once, and publishes it (a jam kept as a draft while it was to come included); the jam's page, flyer, links and organiser stay as they are;
+- adds the judges, MCs and DJs;
+- writes each battle's results into the site's battle of the same name (case, accents and spacing aside), giving it the file's `bracket_size` if it has none, or adds the battle when the site has none;
+- removes the battles of `not_held`.
+
+A battle someone entered on the site is never touched, and a battle the file leaves out stays as it is: list only the battles whose results are known. `data import` leaves these files to `refresh` while the upcoming jam is on the site; on a fresh database (the seed), or once the site deleted it, it writes them like any other jam. An upcoming jam a file continues is never written again from `upcoming.toml`.
+
+`check` makes sure `upcoming` is a key of `upcoming.toml` that no other file continues, that no two battles of the file share a name, and that no battle is both in the file and in `not_held`.
 - Where each jam comes from, and how sure it is: `reports/upcoming-jams.md`.
 
 ## Describing a series to the drafting tools

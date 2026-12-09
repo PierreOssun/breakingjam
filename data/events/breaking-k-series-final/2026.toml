@@ -1,0 +1,145 @@
+name = "2026 Breaking K Series Final"
+upcoming = "2026-breaking-k-series-final"
+not_held = ["Battles to be announced"]
+starts_on = 2026-11-29
+timezone = "Asia/Seoul"
+venue = "SAC Art Hall (가빈 아트홀)"
+city = "Seoul"
+country = "KR"
+lat = 37.5097
+lng = 127.0555
+sources = ["https://and8.dance/en/stats/reports/5759/4785/r/", "https://and8.dance/en/stats/reports/5759/4786/r/", "https://and8.dance/en/stats/reports/5759/4787/r/", "https://and8.dance/en/stats/reports/5759/4788/r/", "https://and8.dance/en/stats/reports/5759/4789/r/", "https://and8.dance/en/stats/reports/5759/4790/r/", "https://and8.dance/en/stats/reports/5759/4793/r/", "https://and8.dance/en/stats/reports/5759/4794/r/"]
+
+[[battles]]
+key = "bgirl-age-7-12"
+name = "Bgirl (age 7~12)"
+gender = "bgirl"
+age = "kids"
+results = [
+  { entrant = "celina", reached = "winner" },
+  { entrant = "dada", reached = "top2" },
+  { entrant = "luaking", reached = "top4", rank = 3 },
+  { entrant = "koobi", reached = "top4", rank = 4 },
+]
+
+[[battles]]
+key = "bboy-age-7-12"
+name = "Bboy (age 7~12)"
+gender = "bboy"
+age = "kids"
+results = [
+  { entrant = "deton-8", reached = "winner" },
+  { entrant = "jjun", reached = "top2" },
+  { entrant = "jjin", reached = "top4", rank = 3 },
+  { entrant = "taegyu", reached = "top4", rank = 4 },
+]
+
+[[battles]]
+key = "bboy-age-13-15"
+name = "Bboy (age 13~15)"
+gender = "bboy"
+age = "kids"
+results = [
+  { entrant = "squall", reached = "winner" },
+  { entrant = "seohu", reached = "top2" },
+  { entrant = "magang", reached = "top4", rank = 3 },
+  { entrant = "song-minchan", reached = "top4", rank = 4 },
+  { entrant = "bboy-chapter", reached = "top8" },
+  { entrant = "bboy-roman", reached = "top8" },
+  { entrant = "bin", reached = "top8" },
+  { entrant = "lee-dongho", reached = "top8" },
+]
+
+[[battles]]
+key = "bboy-age-16-18"
+name = "Bboy (age 16~18)"
+gender = "bboy"
+age = "kids"
+results = [
+  { entrant = "changhee", reached = "winner" },
+  { entrant = "b1", reached = "top2" },
+  { entrant = "denis", reached = "top4", rank = 3 },
+  { entrant = "bongu", reached = "top4", rank = 4 },
+  { entrant = "doohee-kai", reached = "top8" },
+  { entrant = "dzer0", reached = "top8" },
+  { entrant = "is-roc", reached = "top8" },
+  { entrant = "m-j", reached = "top8" },
+  { entrant = "a-hyun", reached = "top16" },
+  { entrant = "black-duk", reached = "top16" },
+  { entrant = "done", reached = "top16" },
+  { entrant = "han", reached = "top16" },
+  { entrant = "khily", reached = "top16" },
+  { entrant = "park-minjae", reached = "top16" },
+  { entrant = "s-n-d", reached = "top16" },
+  { entrant = "shin", reached = "top16" },
+]
+
+[[battles]]
+key = "bgirl-age-over-16"
+name = "Bgirl (age over 16)"
+gender = "bgirl"
+results = [
+  { entrant = "starry", reached = "winner" },
+  { entrant = "steel8", reached = "top2" },
+  { entrant = "fresh-bella", reached = "top4", rank = 3 },
+  { entrant = "sneaky", reached = "top4", rank = 4 },
+  { entrant = "chuu", reached = "top8" },
+  { entrant = "honeybee", reached = "top8" },
+  { entrant = "toritzy", reached = "top8" },
+  { entrant = "vercy", reached = "top8" },
+]
+
+[[battles]]
+key = "bboy-age-over-16"
+name = "Bboy (age over 16)"
+gender = "bboy"
+results = [
+  { entrant = "leon", reached = "winner" },
+  { entrant = "fe", reached = "top2" },
+  { entrant = "bero", reached = "top4", rank = 3 },
+  { entrant = "madmoon", reached = "top4", rank = 4 },
+  { entrant = "daill", reached = "top8" },
+  { entrant = "kill", reached = "top8" },
+  { entrant = "park-wonbin", reached = "top8" },
+  { entrant = "rush", reached = "top8" },
+  { entrant = "bam", reached = "top16" },
+  { entrant = "bigshot", reached = "top16" },
+  { entrant = "cmi", reached = "top16" },
+  { entrant = "red-the-f-side-rockerz", reached = "top16" },
+  { entrant = "soma", reached = "top16" },
+  { entrant = "split", reached = "top16" },
+  { entrant = "stone", reached = "top16" },
+  { entrant = "vinyl", reached = "top16" },
+]
+
+[[battles]]
+key = "bgirl-age-13-15"
+name = "Bgirl (age 13~15)"
+gender = "bgirl"
+age = "kids"
+results = [
+  { entrant = "kang-ara", reached = "winner" },
+  { entrant = "zua", reached = "top2" },
+  { entrant = "su-jin", reached = "top4", rank = 3 },
+  { entrant = "dain", reached = "top4", rank = 4 },
+  { entrant = "kim-minyoung", reached = "top8" },
+  { entrant = "nari", reached = "top8" },
+  { entrant = "soo-in", reached = "top8" },
+  { entrant = "sowon", reached = "top8" },
+]
+
+[[battles]]
+key = "bgirl-age-16-18"
+name = "Bgirl (age 16~18)"
+gender = "bgirl"
+age = "kids"
+results = [
+  { entrant = "mong", reached = "winner" },
+  { entrant = "lusya", reached = "top2" },
+  { entrant = "kim-bomin", reached = "top4", rank = 3 },
+  { entrant = "jeongmin", reached = "top4", rank = 4 },
+  { entrant = "hoont", reached = "top8" },
+  { entrant = "nahyeon", reached = "top8" },
+  { entrant = "rota", reached = "top8" },
+  { entrant = "soisauce", reached = "top8" },
+]

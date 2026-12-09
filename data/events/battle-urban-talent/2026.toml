@@ -1,0 +1,84 @@
+name = "Battle Urban Talent"
+upcoming = "battle-urban-talent-2026"
+starts_on = 2026-11-22
+timezone = "Europe/Paris"
+venue = "Gymnase Périquoi"
+city = "Fresnes"
+country = "FR"
+lat = 48.7531
+lng = 2.3212
+sources = ["https://kepasa.fr/events/battle-urban-talent-2026-11-22", "https://www.youtube.com/playlist?list=PLVGxzS3__0zM"]
+judges = ["p-ti-lu", "jerem-s", "dy"]
+mcs = ["timox", "playmo"]
+djs = ["arabic-flavor", "ghilas"]
+
+[[battles]]
+key = "1v1-breakdance"
+name = "1v1 Breakdance"
+gender = "mixed"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "takki", b = "gara-21", winner = "takki", video = "https://www.youtube.com/watch?v=lqOGgZ9SXys" },
+  { round = "top8", a = "karla", b = "ramy", winner = "ramy", video = "https://www.youtube.com/watch?v=9Bbdd2YLcXg" },
+  { round = "top8", a = "k-ramel", b = "r-o-h-2-break", winner = "r-o-h-2-break", video = "https://www.youtube.com/watch?v=JOVtt0Ny2FY" },
+  { round = "top8", a = "nadjib", b = "zoon", winner = "zoon", video = "https://www.youtube.com/watch?v=pDxBoVLXKY8" },
+  { round = "top4", a = "zoon", b = "r-o-h-2-break", winner = "zoon", video = "https://www.youtube.com/watch?v=hNqjB_RUDD4" },
+  { round = "top4", a = "takki", b = "ramy", winner = "ramy", video = "https://www.youtube.com/watch?v=oeSro-uJj9M" },
+  { round = "final", a = "zoon", b = "ramy", winner = "ramy", video = "https://www.youtube.com/watch?v=aXNLKXgCc_s" },
+]
+
+[[battles]]
+key = "2v2-hip-hop"
+name = "2v2 Hip Hop"
+gender = "mixed"
+team_size = 2
+bracket_size = 8
+matches = [
+  { round = "top8", a = "sweet-low-l-a", b = "steflon-willem", winner = "sweet-low-l-a", video = "https://www.youtube.com/watch?v=S48JdCHuAQ0" },
+  { round = "top8", a = "axelito-barou", b = "kenny-bled-art-lea", winner = "axelito-barou", video = "https://www.youtube.com/watch?v=oprDPwZ9HnI" },
+  { round = "top8", a = "manu-elvis", b = "giu-ayele", winner = "manu-elvis", video = "https://www.youtube.com/watch?v=u-BDClw2Hrk" },
+  { round = "top8", a = "tonbee-k-ramel", b = "joyson-siana", winner = "joyson-siana", video = "https://www.youtube.com/watch?v=2OmaF0a1AwE" },
+  { round = "top4", a = "axelito-barou", b = "sweet-low-l-a", winner = "sweet-low-l-a", video = "https://www.youtube.com/watch?v=7Y9MLZb6tlE" },
+  { round = "top4", a = "manu-elvis", b = "joyson-siana", winner = "joyson-siana", video = "https://www.youtube.com/watch?v=i1B7OCydlSs" },
+  { round = "final", a = "joyson-siana", b = "sweet-low-l-a", winner = "sweet-low-l-a", video = "https://www.youtube.com/watch?v=3ttb9eQ1heM" },
+]
+
+[battles.teams]
+sweet-low-l-a = { members = ["sweet-low", "l-a"] }
+joyson-siana = { members = ["joyson", "siana"] }
+axelito-barou = { members = ["axelito", "barou"] }
+manu-elvis = { members = ["manu", "elvis"] }
+steflon-willem = { members = ["steflon", "willem"] }
+kenny-bled-art-lea = { members = ["kenny-bled-art", "lea"] }
+giu-ayele = { members = ["giu", "ayele"] }
+tonbee-k-ramel = { members = ["tonbee", "k-ramel"] }
+
+[[battles]]
+key = "1v1-popping"
+name = "1v1 Popping"
+gender = "mixed"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "quan-ten", b = "jeff-wg", winner = "jeff-wg", video = "https://www.youtube.com/watch?v=eShfcH3KgM8" },
+  { round = "top8", a = "zulu-2", b = "krystel", winner = "zulu-2", video = "https://www.youtube.com/watch?v=cUvcU6fAEGE" },
+  { round = "top8", a = "booda", b = "ludo", winner = "booda", video = "https://www.youtube.com/watch?v=menvcdj2FoU" },
+  { round = "top8", a = "migraine", b = "tresty", winner = "tresty", video = "https://www.youtube.com/watch?v=8Ql4kG2GMNg" },
+  { round = "top4", a = "booda", b = "zulu-2", winner = "zulu-2", video = "https://www.youtube.com/watch?v=UqDiEO9Lf_Y" },
+  { round = "top4", a = "tresty", b = "jeff-wg", winner = "jeff-wg", video = "https://www.youtube.com/watch?v=OIq59y7Unbc" },
+  { round = "final", a = "jeff-wg", b = "zulu-2", winner = "jeff-wg", video = "https://www.youtube.com/watch?v=SiiDfbGQTTk" },
+]
+
+[[battles]]
+key = "1v1-all-style-kids-u16"
+name = "1v1 All Style Kids U16"
+gender = "mixed"
+age = "kids"
+results = [
+  { entrant = "donny", reached = "winner" },
+  { entrant = "b-boy-taki", reached = "top2" },
+  { entrant = "amno", reached = "top4" },
+  { entrant = "lu-side", reached = "top4" },
+  { entrant = "adjaa", reached = "top8" },
+  { entrant = "b-boy-leeyo-b", reached = "top8" },
+  { entrant = "sachma", reached = "top8" },
+]

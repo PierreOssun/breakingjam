@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select name,\n                  (select count(*) from entries e where e.battle_id = b.id) as \"entries!\",\n                  (select count(*) from battle_matches m where m.battle_id = b.id) as \"matches!\"\n           from battles b where event_id = $1 order by position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "battles",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "entries!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "matches!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "223cd26574af3f9cae6d7d90c890d161b7da6e6fc9469e66c1322fcbebc5fd21"
+}

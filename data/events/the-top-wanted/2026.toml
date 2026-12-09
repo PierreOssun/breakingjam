@@ -1,0 +1,27 @@
+name = "The Top Wanted 2026"
+upcoming = "the-top-wanted-2026"
+starts_on = 2026-11-22
+timezone = "Asia/Hong_Kong"
+city = "Hong Kong"
+country = "HK"
+lat = 22.2818
+lng = 114.1583
+sources = []
+
+[[battles]]
+key = "2v2"
+name = "2v2"
+gender = "mixed"
+team_size = 2
+bracket_size = 4
+matches = [
+  { round = "top4", a = "winnie-rosin", b = "purple-one-burninroc", winner = "purple-one-burninroc", video = "https://www.youtube.com/watch?v=bq7qRpuEp_k" },
+  { round = "top4", a = "kidashi-b4", b = "fusion-mc", winner = "kidashi-b4", video = "https://www.youtube.com/watch?v=aYOqL6mdZnU" },
+  { round = "final", a = "purple-one-burninroc", b = "kidashi-b4", winner = "purple-one-burninroc", video = "https://www.youtube.com/watch?v=3T10aD9MhnU" },
+]
+
+[battles.teams]
+purple-one-burninroc = { members = ["purple-one", "burninroc"] }
+kidashi-b4 = { members = ["kidashi", "b4"] }
+winnie-rosin = { members = ["winnie", "rosin"] }
+fusion-mc = { name = "Fusion MC" }

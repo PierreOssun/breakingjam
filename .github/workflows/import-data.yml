@@ -2,8 +2,8 @@ name: Import data
 
 # Adds the curated past jams of data/ to a target's database, with their dancers and crews: the
 # ones no earlier run wrote, then the upcoming jams of data/upcoming.toml it doesn't hold yet, in
-# one transaction. What is already there stays as the site left it,
-# so run it by hand from `uat` or `prod` (Actions → Import data → Run workflow) whenever data/
+# one transaction; then the results of the jams that were upcoming (`data refresh`, data/README.md).
+# What is already there stays as the site left it, so run it by hand from `uat` or `prod` (Actions → Import data → Run workflow) whenever data/
 # gains jams. The owner account must exist and be a seed_admin or admin (deploy/README.md).
 on:
   workflow_dispatch:
@@ -42,3 +42,8 @@ jobs:
           # Through the environment, never pasted into the script.
           OWNER: ${{ inputs.owner }}
         run: cargo run --release --bin data -- import "$OWNER"
+      - name: Add the results of the jams that were upcoming
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          OWNER: ${{ inputs.owner }}
+        run: cargo run --release --bin data -- refresh "$OWNER"

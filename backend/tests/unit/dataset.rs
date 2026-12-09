@@ -207,6 +207,28 @@ fn keys_and_spellings() {
     assert!(is_key("hong-10") && !is_key("Hong-10") && !is_key("hong--10") && !is_key(""));
     assert_eq!(spelling("Hong 10"), spelling("Hong10"));
     assert_eq!(spelling("Gdańsk"), "gdansk");
+    assert_eq!(
+        battle_name(" Crew vs  Crew Kidz "),
+        battle_name("crew VS crew kidz")
+    );
+    assert_ne!(battle_name("2v2"), battle_name("2 v 2"));
+}
+
+#[test]
+fn load_reads_the_upcoming_keys_a_past_jam_continues() {
+    let dir = scratch_dir();
+    fs::write(
+        dir.join("upcoming.toml"),
+        "[[jams]]\nkey = \"bc-one-2023\"\nname = \"BC One 2023\"\n",
+    )
+    .unwrap();
+    let event = "name = \"BC One 2023\"\nupcoming = \"bc-one-2023\"\nstarts_on = 2023-10-21\ntimezone = \"Europe/Paris\"\ncity = \"Paris\"\ncountry = \"FR\"\n";
+    fs::write(dir.join("events/bc-one/2023.toml"), event).unwrap();
+
+    let (data, _) = load(&dir);
+    fs::remove_dir_all(&dir).unwrap();
+    assert!(data.upcoming.contains("bc-one-2023"));
+    assert!(data.continues("bc-one-2023") && !data.continues("bc-one-2024"));
 }
 
 #[test]

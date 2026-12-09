@@ -10,6 +10,7 @@ use validator::Validate;
 use super::{
     BattleRecord, Dataset, EventRecord, Standing,
     check::{Kind, Problem, check},
+    upcoming,
 };
 use crate::{
     db,
@@ -63,11 +64,60 @@ pub enum ImportError {
 }
 
 /// Who owns the imported jams, and the ids written so far.
-struct Context<'a> {
-    data: &'a Dataset,
-    organizer: Uuid,
-    dancers: BTreeMap<String, Uuid>,
-    crews: BTreeMap<String, Uuid>,
+pub(super) struct Context<'a> {
+    pub(super) data: &'a Dataset,
+    pub(super) organizer: Uuid,
+    pub(super) dancers: BTreeMap<String, Uuid>,
+    pub(super) crews: BTreeMap<String, Uuid>,
+}
+
+impl<'a> Context<'a> {
+    /// The ids an earlier import wrote, ready to add to.
+    pub(super) async fn new(
+        conn: &mut PgConnection,
+        data: &'a Dataset,
+        organizer: Uuid,
+    ) -> sqlx::Result<Self> {
+        Ok(Self {
+            data,
+            organizer,
+            dancers: db::dataset::dancer_keys(conn).await?,
+            crews: db::dataset::crew_keys(conn).await?,
+        })
+    }
+
+    /// Writes the crews, then the dancers, that `events` need and no import wrote; how many of each.
+    pub(super) async fn write_names(
+        &mut self,
+        conn: &mut PgConnection,
+        events: &[&str],
+        problems: &[Problem],
+    ) -> sqlx::Result<(usize, usize)> {
+        let data = self.data;
+        let (dancer_keys, crew_keys) = needed(self, events, problems);
+        for &key in &crew_keys {
+            let id = db::dataset::insert_crew(conn, key, &data.crews[key]).await?;
+            self.crews.insert(key.to_owned(), id);
+        }
+        for &key in &dancer_keys {
+            let dancer = &data.dancers[key];
+            let id = db::dataset::insert_dancer(conn, key, dancer, self.organizer).await?;
+            for crew in dancer.crews.iter().filter_map(|crew| self.crews.get(crew)) {
+                db::dataset::add_membership(conn, id, *crew).await?;
+            }
+            self.dancers.insert(key.to_owned(), id);
+        }
+        Ok((dancer_keys.len(), crew_keys.len()))
+    }
+}
+
+/// Whether the jam of `event` continues an upcoming jam the site holds (`live`, deleted ones
+/// left out): `data refresh` adds its results there rather than write it twice.
+pub(super) fn continues_upcoming(event: &EventRecord, live: &BTreeSet<String>) -> bool {
+    event
+        .upcoming
+        .as_ref()
+        .is_some_and(|key| live.contains(&upcoming::data_key(key)))
 }
 
 /// Writes every jam that passes `check` and no earlier import wrote, published and owned by
@@ -78,35 +128,34 @@ pub async fn insert_all(
     organizer: Uuid,
 ) -> Result<Imported, ImportError> {
     let before: BTreeSet<String> = db::dataset::event_keys(conn).await?.into_iter().collect();
+    let live: BTreeSet<String> = db::dataset::live_event_keys(conn)
+        .await?
+        .into_iter()
+        .collect();
     let errors = check(data).errors;
-    let (events, skipped) = importable(data, &errors, &before);
+    let mut skipped = Vec::new();
+    let mut fresh = Vec::new();
+    for (key, event) in data.events.iter().filter(|(key, _)| !before.contains(*key)) {
+        if continues_upcoming(event, &live) {
+            skipped.push(format!(
+                "{key}: continues an upcoming jam; `data refresh` writes it"
+            ));
+        } else {
+            fresh.push(key.as_str());
+        }
+    }
+    let (events, refused) = importable(data, &errors, fresh);
+    skipped.extend(refused);
     refuse_unkeyed(conn, data, &events).await?;
-    let mut cx = Context {
-        data,
-        organizer,
-        dancers: db::dataset::dancer_keys(conn).await?,
-        crews: db::dataset::crew_keys(conn).await?,
-    };
-    let (dancer_keys, crew_keys) = needed(&cx, &events, &errors);
+    let mut cx = Context::new(conn, data, organizer).await?;
+    let (new_dancers, crews) = cx.write_names(conn, &events, &errors).await?;
     let mut imported = Imported {
         skipped,
         events_before: data.events.keys().filter(|k| before.contains(*k)).count(),
+        new_dancers,
+        crews,
         ..Imported::default()
     };
-    for key in crew_keys {
-        let id = db::dataset::insert_crew(conn, key, &data.crews[key]).await?;
-        cx.crews.insert(key.to_owned(), id);
-        imported.crews += 1;
-    }
-    for key in dancer_keys {
-        let dancer = &data.dancers[key];
-        let id = db::dataset::insert_dancer(conn, key, dancer, organizer).await?;
-        for crew in dancer.crews.iter().filter_map(|crew| cx.crews.get(crew)) {
-            db::dataset::add_membership(conn, id, *crew).await?;
-        }
-        cx.dancers.insert(key.to_owned(), id);
-        imported.new_dancers += 1;
-    }
     for key in &events {
         match insert_event(conn, key, &cx).await? {
             Written::Event { skipped_battles } => {
@@ -147,12 +196,11 @@ async fn refuse_unkeyed(
     }
 }
 
-/// The jams not written `before`, with no broken rule and naming no dancer or crew with one; the
-/// others not written before, with why.
-fn importable<'a>(
+/// The jams of `keys` with no broken rule and naming no dancer or crew with one; the others, with why.
+pub(super) fn importable<'a>(
     data: &'a Dataset,
     problems: &[Problem],
-    before: &BTreeSet<String>,
+    keys: Vec<&'a str>,
 ) -> (Vec<&'a str>, Vec<String>) {
     let (bad_events, bad_dancers, bad_crews) = (
         broken(problems, Kind::Event),
@@ -160,14 +208,15 @@ fn importable<'a>(
         broken(problems, Kind::Crew),
     );
     let (mut events, mut skipped) = (Vec::new(), Vec::new());
-    for (key, event) in data.events.iter().filter(|(key, _)| !before.contains(*key)) {
+    for key in keys {
+        let event = &data.events[key];
         let bad_dancer = dancers_of(event).find(|d| bad_dancers.contains(d));
         let bad_crew = crews_of(data, event).find(|c| bad_crews.contains(c));
-        match (bad_events.contains(key.as_str()), bad_dancer, bad_crew) {
+        match (bad_events.contains(key), bad_dancer, bad_crew) {
             (true, ..) => skipped.push(format!("{key}: breaks a rule of `data check`")),
             (_, Some(dancer), _) => skipped.push(format!("{key}: dancer {dancer} breaks a rule")),
             (_, _, Some(crew)) => skipped.push(format!("{key}: crew {crew} breaks a rule")),
-            _ => events.push(key.as_str()),
+            _ => events.push(key),
         }
     }
     (events, skipped)
@@ -292,49 +341,83 @@ async fn insert_event(
         .await?
         .id;
     db::dataset::set_imported(conn, id, key, EventStatus::Published).await?;
+    add_staff(conn, id, event, cx).await?;
+    let mut skipped = Vec::new();
+    for battle in &event.battles {
+        skipped.extend(insert_battle(conn, id, battle, cx).await?);
+    }
+    Ok(Written::Event {
+        skipped_battles: skipped,
+    })
+}
+
+/// Adds the jam's judges, MCs and DJs to its staff.
+pub(super) async fn add_staff(
+    conn: &mut PgConnection,
+    event_id: Uuid,
+    event: &EventRecord,
+    cx: &Context<'_>,
+) -> Result<(), ImportError> {
     for (role, keys) in [
         (StaffRole::Judge, &event.judges),
         (StaffRole::Mc, &event.mcs),
         (StaffRole::Dj, &event.djs),
     ] {
         for key in keys {
-            db::dataset::add_staff(conn, id, dancer_id(cx, key)?, role).await?;
+            db::dataset::add_staff(conn, event_id, dancer_id(cx, key)?, role).await?;
         }
     }
+    Ok(())
+}
+
+/// Adds the battle to the jam with its results, unless the battle rules refuse it; what was
+/// left out, with why.
+pub(super) async fn insert_battle(
+    conn: &mut PgConnection,
+    event_id: Uuid,
+    battle: &BattleRecord,
+    cx: &Context<'_>,
+) -> Result<Vec<String>, ImportError> {
+    let fields = battle_fields(battle);
+    if let Err(errors) = fields.validate() {
+        return Ok(vec![format!(
+            "battle {} refused by the battle rules: {errors}",
+            battle.key
+        )]);
+    }
+    let battle_id = db::battles::insert(&mut *conn, event_id, &battle.name, &fields)
+        .await?
+        .id;
+    insert_results(conn, battle_id, battle, cx).await
+}
+
+/// Writes the battle's entries with their results, then its bracket; the entries the result
+/// rules refused, with why.
+pub(super) async fn insert_results(
+    conn: &mut PgConnection,
+    battle_id: Uuid,
+    battle: &BattleRecord,
+    cx: &Context<'_>,
+) -> Result<Vec<String>, ImportError> {
+    // `check` passed, so the bracket holds. Teams may be known by name only, so only the
+    // result rules the schema enforces apply; one refused there would abort the import.
     let mut skipped = Vec::new();
-    for battle in &event.battles {
-        let fields = battle_fields(battle);
-        if let Err(errors) = fields.validate() {
+    let mut entries = BTreeMap::new();
+    for standing in battle.standings().unwrap_or_default() {
+        let entry = entry(battle, &standing, cx)?;
+        let errors = entry.result_errors();
+        if !errors.is_empty() {
             skipped.push(format!(
-                "battle {} refused by the battle rules: {errors}",
+                "an entry of battle {} refused by the result rules: {errors:?}",
                 battle.key
             ));
             continue;
         }
-        let battle_id = db::battles::insert(&mut *conn, id, &battle.name, &fields)
-            .await?
-            .id;
-        // `check` passed, so the bracket holds. Teams may be known by name only, so only the
-        // result rules the schema enforces apply; one refused there would abort the import.
-        let mut entries = BTreeMap::new();
-        for standing in battle.standings().unwrap_or_default() {
-            let entry = entry(battle, &standing, cx)?;
-            let errors = entry.result_errors();
-            if !errors.is_empty() {
-                skipped.push(format!(
-                    "an entry of battle {} refused by the result rules: {errors:?}",
-                    battle.key
-                ));
-                continue;
-            }
-            let entry_id = db::battles::insert_entry(conn, battle_id, &entry).await?;
-            entries.insert(standing.entrant, entry_id);
-        }
-        insert_matches(conn, battle_id, battle, &entries).await?;
+        let entry_id = db::battles::insert_entry(conn, battle_id, &entry).await?;
+        entries.insert(standing.entrant, entry_id);
     }
-    Ok(Written::Event {
-        skipped_battles: skipped,
-    })
+    insert_matches(conn, battle_id, battle, &entries).await?;
+    Ok(skipped)
 }
 
 /// The bracket's matches between the entries written, each at its place in the bracket; a

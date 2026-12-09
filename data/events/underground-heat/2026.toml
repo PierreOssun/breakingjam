@@ -1,0 +1,35 @@
+name = "Underground Heat Vol. 2"
+upcoming = "underground-heat-vol-2-2026"
+starts_on = 2026-11-22
+timezone = "Europe/Berlin"
+venue = "KulturFabrik Löseke (KUFA)"
+city = "Hildesheim"
+country = "DE"
+lat = 52.1618
+lng = 9.9577
+sources = ["https://kepasa.fr/palmares"]
+judges = ["lizzie-lio", "wal-d", "soulex"]
+mcs = ["redchild"]
+djs = ["jango-p-nd"]
+
+[[battles]]
+key = "crew-vs-crew-3-5-dancers"
+name = "Crew vs Crew 3-5 dancers"
+gender = "mixed"
+bracket_size = 2
+matches = [
+  { round = "final", a = "da-millaz-multiverse", b = "chaos-delivery", winner = "da-millaz-multiverse", video = "https://www.youtube.com/watch?v=qSlv8JbrNxM" },
+]
+
+[battles.teams]
+da-millaz-multiverse = { name = "DA MILLAZ MULTIVERSE" }
+chaos-delivery = { name = "CHAOS DELIVERY" }
+
+[[battles]]
+key = "7-to-smoke-1v1"
+name = "7 to Smoke 1v1"
+gender = "mixed"
+format = "seven_to_smoke"
+results = [
+  { entrant = "harold", reached = "winner" },
+]

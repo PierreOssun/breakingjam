@@ -1,0 +1,44 @@
+name = "WIBA 2026 - World Final"
+upcoming = "wiba-2026-world-final"
+starts_on = 2026-11-20
+ends_on = 2026-11-21
+timezone = "Europe/Paris"
+venue = "Anova / La Luciole"
+city = "Alençon"
+country = "FR"
+lat = 48.4317
+lng = 0.0668
+sources = ["https://kepasa.fr/events/wiba-last-qualification-2026-11-20", "https://kepasa.fr/palmares", "https://kepasa.fr/events/wiba-world-final-2026-11-21"]
+judges = ["issue", "flavor", "ismael", "mogwhy", "isma"]
+mcs = ["youval", "djazzy-djam-s"]
+djs = ["dj-abe"]
+
+[[battles]]
+key = "2v2-last-qualification"
+name = "2v2 Last Qualification"
+gender = "mixed"
+team_size = 2
+results = [
+  { entrant = "ground-madness", reached = "winner" },
+  { entrant = "legiteam-obstruxion", reached = "top2" },
+  { entrant = "footzbeul", reached = "top4" },
+  { entrant = "l2k", reached = "top8" },
+]
+
+[battles.teams]
+ground-madness = { name = "GROUND MADNESS" }
+legiteam-obstruxion = { name = "LEGITEAM OBSTRUXION" }
+footzbeul = { name = "Footzbeul" }
+l2k = { name = "L2K" }
+
+[[battles]]
+key = "2v2-world-final"
+name = "2v2 World Final"
+gender = "mixed"
+team_size = 2
+results = [
+  { entrant = "green-panda", reached = "winner" },
+]
+
+[battles.teams]
+green-panda = { name = "GREEN PANDA" }

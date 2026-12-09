@@ -118,6 +118,67 @@ pub async fn event_keys(conn: &mut PgConnection) -> sqlx::Result<Vec<String>> {
         .await
 }
 
+/// The keys of the jams an earlier import wrote that the site hasn't deleted.
+pub async fn live_event_keys(conn: &mut PgConnection) -> sqlx::Result<Vec<String>> {
+    sqlx::query_scalar!(
+        r#"select data_key as "key!" from events where data_key is not null and deleted_at is null"#
+    )
+    .fetch_all(conn)
+    .await
+}
+
+/// The live jam an import wrote under `key`.
+pub async fn live_event(conn: &mut PgConnection, key: &str) -> sqlx::Result<Option<Uuid>> {
+    sqlx::query_scalar!(
+        "select id from events where data_key = $1 and deleted_at is null",
+        key
+    )
+    .fetch_optional(conn)
+    .await
+}
+
+/// Gives the battle the bracket size its results need, unless the site set one.
+pub async fn set_bracket_size(
+    conn: &mut PgConnection,
+    battle_id: Uuid,
+    size: i16,
+) -> sqlx::Result<()> {
+    sqlx::query!(
+        "update battles set bracket_size = coalesce(bracket_size, $2) where id = $1",
+        battle_id,
+        size
+    )
+    .execute(conn)
+    .await?;
+    Ok(())
+}
+
+/// A battle as a refresh sees it: its id, name and whether anyone entered it on the site.
+pub struct SiteBattle {
+    /// Primary key.
+    pub id: Uuid,
+    /// Display name.
+    pub name: String,
+    /// Whether it has entries, which a refresh never replaces.
+    pub entered: bool,
+}
+
+/// The jam's battles in display order.
+pub async fn site_battles(
+    conn: &mut PgConnection,
+    event_id: Uuid,
+) -> sqlx::Result<Vec<SiteBattle>> {
+    sqlx::query_as!(
+        SiteBattle,
+        r#"select b.id, b.name,
+                  exists (select 1 from entries e where e.battle_id = b.id) as "entered!"
+           from battles b where b.event_id = $1 order by b.position, b.id"#,
+        event_id
+    )
+    .fetch_all(conn)
+    .await
+}
+
 /// The name and first day of every live jam without a key: written by hand, or imported before
 /// jams had keys.
 pub async fn unkeyed_events(

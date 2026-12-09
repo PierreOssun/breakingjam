@@ -1,0 +1,32 @@
+name = "The Vortex Jam 2026"
+upcoming = "the-vortex-jam-2026"
+starts_on = 2026-12-05
+timezone = "Europe/Paris"
+venue = "Le Grand Clos"
+city = "Saint-Domineuc"
+country = "FR"
+lat = 48.3724
+lng = -1.8708
+sources = ["https://kepasa.fr/events/the-vortex-jam-2026-12-05"]
+mcs = ["kassy", "admir"]
+djs = ["ma-yo", "dj-flaya", "6killz", "derecksow"]
+
+[[battles]]
+key = "2v2-breaking"
+name = "2v2 Breaking"
+gender = "mixed"
+team_size = 2
+results = [
+  { entrant = "fujigasaki-salmar", reached = "winner" },
+]
+
+[battles.teams]
+fujigasaki-salmar = { members = ["fujigasaki", "salmar"] }
+
+[[battles]]
+key = "1v1-hip-hop-freestyle"
+name = "1v1 Hip Hop Freestyle"
+gender = "mixed"
+results = [
+  { entrant = "boomclap", reached = "winner" },
+]

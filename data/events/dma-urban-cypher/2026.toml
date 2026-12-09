@@ -1,0 +1,53 @@
+name = "DMA Urban Cypher 2026"
+upcoming = "dma-urban-cypher-2026"
+starts_on = 2026-11-21
+timezone = "Europe/Berlin"
+venue = "DMA Dance Studios"
+city = "Augsburg"
+country = "DE"
+lat = 48.3682
+lng = 10.9167
+sources = ["https://kepasa.fr/palmares"]
+judges = ["mauricio-2", "artform", "montree"]
+mcs = ["xs"]
+djs = ["dj-f-one"]
+
+[[battles]]
+key = "2v2-breaking"
+name = "2v2 Breaking"
+gender = "mixed"
+team_size = 2
+results = [
+  { entrant = "caribes", reached = "winner" },
+  { entrant = "chaotic-tribe", reached = "top2" },
+  { entrant = "laxi-taxi", reached = "top4" },
+  { entrant = "tzoky-mk", reached = "top4" },
+  { entrant = "bakerzz", reached = "top8" },
+  { entrant = "izme-luisa", reached = "top8" },
+  { entrant = "quill-simplex", reached = "top8" },
+  { entrant = "trucru", reached = "top8" },
+  { entrant = "7-minutes", reached = "top16" },
+  { entrant = "breakwaves", reached = "top16" },
+  { entrant = "gang-gangrena", reached = "top16" },
+  { entrant = "kerido-felipe", reached = "top16" },
+  { entrant = "nobody-knows", reached = "top16" },
+  { entrant = "vatos-locos", reached = "top16" },
+  { entrant = "vita-david", reached = "top16" },
+]
+
+[battles.teams]
+caribes = { name = "CARIBES" }
+chaotic-tribe = { name = "CHAOTIC TRIBE" }
+laxi-taxi = { name = "Laxi Taxi" }
+tzoky-mk = { name = "Tzoky MK" }
+trucru = { name = "TruCru" }
+izme-luisa = { name = "IzMe Luisa" }
+bakerzz = { name = "BakerZz" }
+quill-simplex = { name = "Quill Simplex" }
+vita-david = { name = "Vita David" }
+kerido-felipe = { name = "Kerido Felipe" }
+vatos-locos = { name = "Vatos Locos" }
+nobody-knows = { name = "Nobody Knows" }
+7-minutes = { name = "7 Minutes" }
+breakwaves = { name = "Breakwaves" }
+gang-gangrena = { name = "Gang Gangrena" }

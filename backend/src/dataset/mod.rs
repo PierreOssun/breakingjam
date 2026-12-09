@@ -3,6 +3,7 @@
 pub mod check;
 pub mod draft;
 pub mod import;
+pub mod refresh;
 pub mod upcoming;
 pub mod wikipedia;
 pub mod wikitext;
@@ -33,6 +34,28 @@ pub struct Dataset {
     pub series: BTreeMap<String, SeriesRecord>,
     /// `data/events/<series>/<edition>.toml`, keyed `<series>/<edition>`.
     pub events: BTreeMap<String, EventRecord>,
+    /// The keys of `data/upcoming.toml`'s jams, which a past jam's `upcoming` names.
+    pub upcoming: BTreeSet<String>,
+}
+
+impl Dataset {
+    /// Whether a jam of `events/` continues the upcoming jam of `key`: its results go there.
+    pub fn continues(&self, key: &str) -> bool {
+        self.events
+            .values()
+            .any(|event| event.upcoming.as_deref() == Some(key))
+    }
+}
+
+/// `upcoming.toml` read for its keys alone; `dataset::upcoming` reads the rest.
+#[derive(Deserialize)]
+struct UpcomingKeys {
+    jams: Vec<UpcomingKey>,
+}
+
+#[derive(Deserialize)]
+struct UpcomingKey {
+    key: String,
 }
 
 /// One line of `dancers.toml`.
@@ -122,6 +145,12 @@ pub struct EventRecord {
     /// Dancer keys of the DJs.
     #[serde(default)]
     pub djs: Vec<String>,
+    /// The `upcoming.toml` key of the jam this one continues: `data refresh` adds its results to
+    /// that jam on the site instead of writing it twice.
+    pub upcoming: Option<String>,
+    /// Battles of that jam on the site that weren't held, by name: `data refresh` removes them.
+    #[serde(default)]
+    pub not_held: Vec<String>,
     /// The jam's battles, in display order.
     #[serde(default)]
     pub battles: Vec<BattleRecord>,
@@ -563,6 +592,16 @@ pub fn load(dir: &Path) -> (Dataset, Vec<LoadError>) {
         crews: keep(read_toml(&dir.join("crews.toml")), errors).unwrap_or_default(),
         ..Dataset::default()
     };
+    // A folder without upcoming.toml has no upcoming jams.
+    let upcoming = dir.join("upcoming.toml");
+    if upcoming.exists() {
+        let keys = keep(read_toml::<UpcomingKeys>(&upcoming), errors);
+        data.upcoming = keys
+            .into_iter()
+            .flat_map(|f| f.jams)
+            .map(|j| j.key)
+            .collect();
+    }
     for path in keep(toml_files(&dir.join("series")), errors).unwrap_or_default() {
         if let Some(series) = keep(read_toml(&path), errors) {
             data.series.insert(stem(&path), series);
@@ -635,6 +674,11 @@ pub fn is_key(key: &str) -> bool {
                     .bytes()
                     .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
         })
+}
+
+/// A battle name reduced to compare it with another: case, accents and spacing aside.
+pub fn battle_name(name: &str) -> String {
+    fold(&name.split_whitespace().collect::<Vec<_>>().join(" "))
 }
 
 /// A name reduced to compare spellings: `Hong 10`, `Hong10` and `hong-10` all give `hong10`.

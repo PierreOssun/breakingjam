@@ -1,0 +1,115 @@
+name = "BreakSM26"
+upcoming = "breaksm26-2026"
+starts_on = 2026-11-22
+timezone = "Europe/Helsinki"
+venue = "Tiivistämö"
+city = "Helsinki"
+country = "FI"
+lat = 60.1870
+lng = 24.9730
+sources = ["https://kepasa.fr/palmares", "https://www.youtube.com/@suomenbreikkiliitto8991"]
+judges = ["san-andrea", "pluto", "robb"]
+mcs = ["baya", "soul-valpio"]
+djs = ["mishas", "rsisdj2"]
+
+[[battles]]
+key = "1v1-bboy"
+name = "1v1 Bboy"
+gender = "bboy"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "sneaky-art", b = "marks", winner = "marks", video = "https://www.youtube.com/watch?v=APP43qMInfM" },
+  { round = "top16", a = "hugofm", b = "semyr", winner = "semyr", video = "https://www.youtube.com/watch?v=CEc8PdzUerA" },
+  { round = "top16", a = "samtastic", b = "ofi", winner = "ofi", video = "https://www.youtube.com/watch?v=Eka-B4z3Kfw" },
+  { round = "top16", a = "lil-tim-2", b = "ogonek", winner = "ogonek", video = "https://www.youtube.com/watch?v=KnU2o2jEazY" },
+  { round = "top16", a = "benji", b = "iskander", winner = "iskander", video = "https://www.youtube.com/watch?v=LQIgSiuJ8zE" },
+  { round = "top16", a = "obi-what", b = "narektheshow", winner = "obi-what", video = "https://www.youtube.com/watch?v=f4eLtOKYiBI" },
+  { round = "top16", a = "the-r", b = "rhythm-box", winner = "rhythm-box", video = "https://www.youtube.com/watch?v=ifl8FuUMCz8" },
+  { round = "top16", a = "leon-2", b = "tupla-a", winner = "tupla-a", video = "https://www.youtube.com/watch?v=piJNuN1Ldbs" },
+  { round = "top8", a = "obi-what", b = "rhythm-box", winner = "rhythm-box", video = "https://www.youtube.com/watch?v=6bP4MRAVBJs" },
+  { round = "top8", a = "tupla-a", b = "marks", winner = "tupla-a", video = "https://www.youtube.com/watch?v=FqUAvSdr0B4" },
+  { round = "top8", a = "ofi", b = "iskander", winner = "ofi", video = "https://www.youtube.com/watch?v=HupGYgz_vsc" },
+  { round = "top8", a = "semyr", b = "ogonek", winner = "ogonek", video = "https://www.youtube.com/watch?v=KjKBN6rVaLk" },
+  { round = "top4", a = "rhythm-box", b = "ofi", winner = "rhythm-box", video = "https://www.youtube.com/watch?v=ZoRI99h8VV0" },
+  { round = "top4", a = "tupla-a", b = "ogonek", winner = "ogonek", video = "https://www.youtube.com/watch?v=rSUhvZYRhq8" },
+  { round = "final", a = "rhythm-box", b = "ogonek", winner = "rhythm-box", video = "https://www.youtube.com/watch?v=7aBn3a-09m0" },
+]
+
+[[battles]]
+key = "1v1-bgirl"
+name = "1v1 Bgirl"
+gender = "bgirl"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "strawbie", b = "alexa", winner = "strawbie", video = "https://www.youtube.com/watch?v=38IrXD_ypHU" },
+  { round = "top8", a = "elli", b = "kira", winner = "kira", video = "https://www.youtube.com/watch?v=4yZDRf0f5Vs" },
+  { round = "top8", a = "milka", b = "nanna", winner = "nanna", video = "https://www.youtube.com/watch?v=H8t4fH-d5vI" },
+  { round = "top8", a = "mily", b = "izanami", winner = "izanami", video = "https://www.youtube.com/watch?v=tz0mRwpmXk8" },
+  { round = "top4", a = "izanami", b = "strawbie", winner = "izanami", video = "https://www.youtube.com/watch?v=2DhAfJwKoYo" },
+  { round = "top4", a = "kira", b = "nanna", winner = "kira", video = "https://www.youtube.com/watch?v=w5MGXUI-mVc" },
+  { round = "final", a = "kira", b = "izanami", winner = "izanami", video = "https://www.youtube.com/watch?v=GelKOt3mGKI" },
+]
+
+[[battles]]
+key = "1v1-youth-12-17"
+name = "1v1 Youth 12-17"
+gender = "mixed"
+age = "kids"
+results = [
+  { entrant = "white-beard", reached = "winner" },
+  { entrant = "drama", reached = "top2" },
+  { entrant = "alexa", reached = "top4" },
+  { entrant = "oiva", reached = "top4" },
+  { entrant = "elario", reached = "top8" },
+  { entrant = "kid-periera", reached = "top8" },
+  { entrant = "leon-2", reached = "top8" },
+  { entrant = "witcher", reached = "top8" },
+  { entrant = "kasi", reached = "top16" },
+  { entrant = "mir", reached = "top16" },
+  { entrant = "misi", reached = "top16" },
+  { entrant = "nosebleed", reached = "top16" },
+  { entrant = "ob", reached = "top16" },
+  { entrant = "search", reached = "top16" },
+  { entrant = "sreawbie", reached = "top16" },
+  { entrant = "valle", reached = "top16" },
+]
+
+[[battles]]
+key = "1v1-kids-u11"
+name = "1v1 Kids U11"
+gender = "mixed"
+age = "kids"
+results = [
+  { entrant = "pepe", reached = "winner" },
+  { entrant = "batko", reached = "top2" },
+  { entrant = "andrey", reached = "top4" },
+  { entrant = "jugin", reached = "top4" },
+  { entrant = "atomic", reached = "top8" },
+  { entrant = "rai", reached = "top8" },
+  { entrant = "timserious", reached = "top8" },
+  { entrant = "vertigo-nika", reached = "top8" },
+  { entrant = "fly-2", reached = "top16" },
+  { entrant = "impo", reached = "top16" },
+  { entrant = "jambo", reached = "top16" },
+  { entrant = "kikaboy", reached = "top16" },
+  { entrant = "kira", reached = "top16" },
+  { entrant = "mily", reached = "top16" },
+  { entrant = "timvicious", reached = "top16" },
+]
+
+[[battles]]
+key = "crew-vs-crew-4"
+name = "Crew vs Crew 4+"
+gender = "mixed"
+bracket_size = 4
+matches = [
+  { round = "top4", a = "flowborn", b = "flex-mex", winner = "flowborn", video = "https://www.youtube.com/watch?v=Cm4oS-laDgM" },
+  { round = "top4", a = "kookoocee", b = "f-the-floor", winner = "f-the-floor", video = "https://www.youtube.com/watch?v=J0MdeW-zzJQ" },
+  { round = "final", a = "flowborn", b = "f-the-floor", winner = "flowborn", video = "https://www.youtube.com/watch?v=TNk89-l6x1A" },
+]
+
+[battles.teams]
+flowborn = { name = "FLOWBORN" }
+f-the-floor = { name = "F. The Floor" }
+flex-mex = { name = "Flex Mex" }
+kookoocee = { name = "Kookoocee" }

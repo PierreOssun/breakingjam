@@ -9,7 +9,7 @@ use thiserror::Error;
 use uuid::Uuid;
 use validator::Validate;
 
-use super::is_key;
+use super::{Dataset, is_key};
 use crate::{
     db,
     domain::{
@@ -82,6 +82,14 @@ pub fn load(dir: &Path) -> Result<Vec<UpcomingJam>, UpcomingError> {
     Ok(jams)
 }
 
+/// The jams of `dir`'s `upcoming.toml` that no jam of `data/events` continues: once over, the
+/// results file holds the jam, and a refresh may have filed it under another key.
+pub fn to_write(dir: &Path, data: &Dataset) -> Result<Vec<UpcomingJam>, UpcomingError> {
+    let mut jams = load(dir)?;
+    jams.retain(|jam| !data.continues(&jam.key));
+    Ok(jams)
+}
+
 impl UpcomingJam {
     /// What the API would refuse in this jam or its battles, if anything (but for its timezone,
     /// which only Postgres knows).
@@ -109,14 +117,15 @@ impl UpcomingJam {
         Ok(())
     }
 
-    /// The jam's `events.data_key`: a past jam's key holds a `/`, never a `:`, so the two never meet.
-    fn data_key(&self) -> String {
-        format!("upcoming:{}", self.key)
-    }
-
     fn starts_during_the_jam(&self, fields: &BattleFields) -> bool {
         battle::starts_during(fields.starts_at, self.fields.starts_on, self.fields.ends_on)
     }
+}
+
+/// The `events.data_key` of the upcoming jam of `key`: a past jam's key holds a `/`, never a `:`,
+/// so the two never meet.
+pub fn data_key(key: &str) -> String {
+    format!("upcoming:{key}")
 }
 
 /// Writes the jams not over by `today` that no earlier import wrote, owned by `team`: published
@@ -132,7 +141,7 @@ pub async fn insert(
     let mut added = Added::default();
     for jam in jams.iter().filter(|jam| jam.fields.ends_on >= today) {
         jam.check().map_err(UpcomingError::Invalid)?;
-        let key = jam.data_key();
+        let key = data_key(&jam.key);
         if before.contains(&key) {
             added.already += 1;
             continue;

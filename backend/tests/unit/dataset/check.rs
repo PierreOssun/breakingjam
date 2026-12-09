@@ -55,6 +55,8 @@ fn dataset() -> Dataset {
             judges: vec!["storm".into()],
             mcs: Vec::new(),
             djs: Vec::new(),
+            upcoming: None,
+            not_held: Vec::new(),
             battles: vec![top4()],
         },
     );
@@ -110,6 +112,64 @@ fn a_jam_that_is_not_over_is_an_error() {
     assert_eq!(
         errors_of(&data),
         ["events/bc-one/2023.toml: the jam is not over yet: data/ holds past jams only"]
+    );
+}
+
+#[test]
+fn the_upcoming_jam_continued_is_named_by_its_key() {
+    let mut data = dataset();
+    event(&mut data).not_held = vec!["2v2".into()];
+    assert_eq!(
+        errors_of(&data),
+        ["events/bc-one/2023.toml: not_held names battles of an upcoming jam: set upcoming"]
+    );
+    event(&mut data).upcoming = Some("BC One 2023".into());
+    assert_eq!(
+        errors_of(&data),
+        ["events/bc-one/2023.toml: upcoming must be lower-case words joined by -"]
+    );
+    event(&mut data).upcoming = Some("bc-one-2023".into());
+    assert_eq!(
+        errors_of(&data),
+        ["events/bc-one/2023.toml: upcoming bc-one-2023 is not in upcoming.toml"]
+    );
+    data.upcoming.insert("bc-one-2023".into());
+    assert_eq!(errors_of(&data), Vec::<String>::new());
+}
+
+#[test]
+fn a_battle_found_by_name_is_named_once_and_held_or_not() {
+    let mut data = dataset();
+    data.upcoming.insert("bc-one-2023".into());
+    event(&mut data).upcoming = Some("bc-one-2023".into());
+    event(&mut data).not_held = vec!["1V1  BBOY".into()];
+    let mut twin = event(&mut data).battles[0].clone();
+    twin.key = "twin".into();
+    twin.name = "1v1 bboy".into();
+    event(&mut data).battles.push(twin);
+
+    let errors = errors_of(&data);
+    for expected in [
+        "events/bc-one/2023.toml: battle 1V1  BBOY is both held and in not_held",
+        "events/bc-one/2023.toml: battle name 1v1 bboy is used twice",
+    ] {
+        assert!(
+            errors.iter().any(|e| e == expected),
+            "{expected} not in {errors:?}"
+        );
+    }
+}
+
+#[test]
+fn two_jams_cannot_continue_one_upcoming_jam() {
+    let mut data = dataset();
+    data.upcoming.insert("bc-one-2023".into());
+    event(&mut data).upcoming = Some("bc-one-2023".into());
+    let twin = event(&mut data).clone();
+    data.events.insert("bc-one/2023-bis".into(), twin);
+    assert_eq!(
+        errors_of(&data),
+        ["events/bc-one/2023-bis.toml: upcoming bc-one-2023 is continued by bc-one/2023 too"]
     );
 }
 

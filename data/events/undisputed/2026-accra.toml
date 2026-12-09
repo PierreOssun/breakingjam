@@ -1,0 +1,40 @@
+name = "FUJIFILM instax Undisputed Accra"
+upcoming = "fujifilm-instax-undisputed-accra-2026"
+starts_on = 2026-11-21
+timezone = "Africa/Accra"
+venue = "Accra Mall"
+city = "Accra"
+country = "GH"
+lat = 5.6222
+lng = -0.1729
+sources = ["https://and8.dance/en/stats/reports/5709/4696/r/", "https://and8.dance/en/stats/reports/5709/4697/r/"]
+
+[[battles]]
+key = "1v1-bgirl"
+name = "1v1 Bgirl"
+gender = "bgirl"
+results = [
+  { entrant = "courtnae-paul", reached = "winner" },
+  { entrant = "assiba", reached = "top2" },
+  { entrant = "keisha-keesh", reached = "top4" },
+  { entrant = "yallmeetcruxy", reached = "top4" },
+  { entrant = "kris", reached = "top8" },
+  { entrant = "sandrine", reached = "top8" },
+  { entrant = "tris", reached = "top8" },
+  { entrant = "vicky", reached = "top8" },
+]
+
+[[battles]]
+key = "1v1-bboy"
+name = "1v1 Bboy"
+gender = "bboy"
+results = [
+  { entrant = "smith", reached = "winner" },
+  { entrant = "gidnasty", reached = "top2" },
+  { entrant = "lucas-flex", reached = "top4" },
+  { entrant = "zeluss-ma", reached = "top4" },
+  { entrant = "lil-vic", reached = "top8" },
+  { entrant = "matt", reached = "top8" },
+  { entrant = "rodi", reached = "top8" },
+  { entrant = "small", reached = "top8" },
+]

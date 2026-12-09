@@ -1,0 +1,21 @@
+name = "Montbéliard Bboy Series 4"
+upcoming = "montbeliard-bboy-series-4-2026"
+starts_on = 2026-11-21
+timezone = "Europe/Paris"
+venue = "Le Jules Verne"
+city = "Montbéliard"
+country = "FR"
+lat = 47.4993
+lng = 6.7954
+sources = ["https://kepasa.fr/events/montbeliard-bboy-series-4-2026-11-21"]
+judges = ["john-smith"]
+mcs = ["majid"]
+djs = ["victaz"]
+
+[[battles]]
+key = "1v1-break"
+name = "1v1 Break"
+gender = "mixed"
+results = [
+  { entrant = "morphyx", reached = "winner" },
+]

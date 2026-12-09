@@ -1,0 +1,47 @@
+name = "FN JAM 2026"
+upcoming = "fn-jam-2026"
+starts_on = 2026-12-06
+timezone = "Asia/Tokyo"
+venue = "Murasaki Park Tachikawa Tachihi"
+city = "Tachikawa"
+country = "JP"
+lat = 35.7115
+lng = 139.4175
+sources = []
+
+[[battles]]
+key = "crew-5v5"
+name = "Crew 5v5"
+gender = "mixed"
+team_size = 5
+bracket_size = 2
+matches = [
+  { round = "final", a = "kansai-hot-sour", b = "97mentality", winner = "97mentality", video = "https://www.youtube.com/watch?v=gSb2FoI5S5M" },
+]
+
+[battles.teams]
+kansai-hot-sour = { name = "KANSAI HOT SOUR" }
+97mentality = { name = "97Mentality" }
+
+[[battles]]
+key = "1v1-toprock"
+name = "1v1 Toprock"
+gender = "mixed"
+bracket_size = 2
+matches = [
+  { round = "final", a = "doggy-b", b = "a-won", winner = "doggy-b", video = "https://www.youtube.com/watch?v=bjqW8sDsaPo" },
+]
+
+[[battles]]
+key = "2v2-footwork-skill"
+name = "2v2 Footwork + Skill"
+gender = "mixed"
+team_size = 2
+bracket_size = 2
+matches = [
+  { round = "final", a = "shin-bow-ko-taro", b = "harry-hybrid-so-ta", winner = "harry-hybrid-so-ta", video = "https://www.youtube.com/watch?v=jL3XGlX3cHI" },
+]
+
+[battles.teams]
+shin-bow-ko-taro = { members = ["shin-bow", "ko-taro"] }
+harry-hybrid-so-ta = { members = ["harry-hybrid", "so-ta"] }

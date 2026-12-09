@@ -1,0 +1,42 @@
+name = "Castle Rock Jam - Kids Edition 2026"
+upcoming = "castle-rock-jam-kids-edition-2026"
+starts_on = 2026-11-28
+timezone = "Europe/Berlin"
+venue = "movetoohot Dance Studios"
+city = "Burghausen"
+country = "DE"
+lat = 48.1732
+lng = 12.8298
+sources = ["https://and8.dance/en/stats/reports/5735/4744/r/", "https://and8.dance/en/stats/reports/5735/4745/r/"]
+
+[[battles]]
+key = "1v1-breaking-kids-beginner-u15"
+name = "1v1 Breaking Kids Beginner U15"
+gender = "mixed"
+age = "kids"
+results = [
+  { entrant = "coldice", reached = "winner" },
+  { entrant = "iva", reached = "top2" },
+  { entrant = "sandra", reached = "top4", rank = 3 },
+  { entrant = "chrisy", reached = "top4", rank = 4 },
+  { entrant = "jojo", reached = "top8" },
+  { entrant = "paula", reached = "top8" },
+  { entrant = "sebki", reached = "top8" },
+  { entrant = "theo", reached = "top8" },
+]
+
+[[battles]]
+key = "1v1-breaking-kids-advanced-u15"
+name = "1v1 Breaking Kids Advanced U15"
+gender = "mixed"
+age = "kids"
+results = [
+  { entrant = "t-rex", reached = "winner" },
+  { entrant = "madmax-2", reached = "top2" },
+  { entrant = "chicoreva", reached = "top4", rank = 3 },
+  { entrant = "maria", reached = "top4", rank = 4 },
+  { entrant = "fex", reached = "top8" },
+  { entrant = "julian", reached = "top8" },
+  { entrant = "spirit-tiger", reached = "top8" },
+  { entrant = "zeraora", reached = "top8" },
+]

@@ -1,0 +1,38 @@
+name = "Breaking Connexion Series II"
+upcoming = "breaking-connexion-series-ii-2026"
+starts_on = 2026-11-28
+timezone = "Europe/Paris"
+venue = "Gymnase Bourran"
+city = "Mérignac"
+country = "FR"
+lat = 44.8378
+lng = -0.6349
+sources = ["https://kepasa.fr/events/breaking-connexion-series-ii-2026-11-28"]
+judges = ["san-andrea", "nuts", "kenny"]
+mcs = ["el-pistolero", "ilyes-zoo"]
+djs = ["davy-jones"]
+
+[[battles]]
+key = "3v3-breaking-u16"
+name = "3v3 Breaking U16"
+gender = "mixed"
+age = "kids"
+team_size = 3
+results = [
+  { entrant = "jacky-xan-sky-smyce", reached = "winner" },
+]
+
+[battles.teams]
+jacky-xan-sky-smyce = { members = ["jacky-xan", "sky", "smyce"] }
+
+[[battles]]
+key = "2v2-breaking-16"
+name = "2v2 Breaking 16+"
+gender = "mixed"
+team_size = 2
+results = [
+  { entrant = "fanny-rafy", reached = "winner" },
+]
+
+[battles.teams]
+fanny-rafy = { members = ["fanny", "rafy"] }

@@ -1,4 +1,4 @@
-# Jams still to come, found on 15 Nov 2026 and 26 Nov 2026 (sources and confidence: reports/upcoming-jams.md).
+# Jams still to come, found on 15 Nov, 26 Nov and 8 Dec 2026 (sources and confidence: reports/upcoming-jams.md).
 # The seed and `data import` (the Import data workflow) write those not over yet that the database
 # doesn't hold, as the team, as the API would receive them; then they live on the site. See data/README.md.
 
@@ -3466,3 +3466,320 @@ sources = ["https://fdsarr.ru/breaking/actions/future/42803241/", "https://fdsar
 battles = [
   { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
 ]
+
+# Found on 8 Dec 2026 (Switzerland, France, Germany): reports/upcoming-jams.md.
+
+# high: the organiser states the date (Flow Fusion Dance ticket page on eventfrog)
+[[jams]]
+key = "flow-noel-battles-2026"
+name = "Flow Noël – Battles & Clôture 2026"
+starts_on = "2026-12-20"
+ends_on = "2026-12-20"
+timezone = "Europe/Zurich"
+venue_name = "Espace Gruyère"
+address = "Centre Polyvalent, 1630 Bulle"
+city = "Bulle"
+country = "CH"
+lat = 46.6147
+lng = 7.0492
+instagram_url = "https://www.instagram.com/flowfusion_dance"
+contact_email = "info@flow-fusion.ch"
+website_url = "https://www.flow-fusion.ch"
+registration_url = "https://eventfrog.ch/de/p/kinderveranstaltungen/familienveranstaltungen/flow-noel-battles-cloture-bulle-7527358291732636305.html"
+sources = ["https://eventfrog.ch/de/p/kinderveranstaltungen/familienveranstaltungen/flow-noel-battles-cloture-bulle-7527358291732636305.html"]
+battles = [
+  { name = "Go With The Flow – Breaking Kids", format = "na", gender = "mixed", age = "kids", age_max = 17 },
+]
+
+# high: the organiser states the date (Move in Arts website and its eventfrog ticket page)
+[[jams]]
+key = "mia-battle-2027"
+name = "M.I.A Battle 2027"
+starts_on = "2027-01-30"
+ends_on = "2027-01-30"
+timezone = "Europe/Zurich"
+venue_name = "WÄBEREI Eventlocation"
+address = "Eichenweg 1, 4410 Liestal"
+city = "Liestal"
+country = "CH"
+lat = 47.4915
+lng = 7.7271
+instagram_url = "https://www.instagram.com/move.in.arts"
+website_url = "https://www.move-in-arts.ch"
+registration_url = "https://eventfrog.ch/de/p/tanz/tanzsport/m-i-a-battle-liestal-7528842594991746128.html"
+sources = ["https://eventfrog.ch/de/p/tanz/tanzsport/m-i-a-battle-liestal-7528842594991746128.html", "https://www.move-in-arts.ch"]
+battles = [
+  { name = "Breaking 1vs1", format = "team", team_size = 1, gender = "mixed", age = "na", prize_first = 500, prize_currency = "CHF" },
+]
+
+# high: the organiser states the date (D.POINT.C ticket page on eventfrog; organiser's and8 page)
+[[jams]]
+key = "dpc-jam-world-final-2027"
+name = "DPC Jam World Final 2027"
+starts_on = "2027-10-09"
+ends_on = "2027-10-09"
+timezone = "Europe/Zurich"
+venue_name = "GZ Heuried"
+address = "Döltschiweg 130, 8055 Zürich"
+city = "Zürich"
+country = "CH"
+lat = 47.3673
+lng = 8.5038
+instagram_url = "https://www.instagram.com/dpcjam"
+contact_email = "contact@dpcacademy.ch"
+website_url = "https://www.dpcjam.com"
+registration_url = "https://and8.dance/en/e/5773"
+sources = ["https://and8.dance/en/e/5773", "https://eventfrog.ch/de/p/tanz/tanz/dpc-jam-2027-international-breaking-event-zuerich-7512120778747290255.html"]
+battles = [
+  { name = "2vs2 Breaking Kids U10", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 9 },
+  { name = "2vs2 Breaking Kids U16", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 15 },
+  { name = "2vs2 Breaking Adults", format = "team", team_size = 2, gender = "mixed", age = "na", bracket_size = 16 },
+]
+
+# medium: kepasa.fr listing (organiser's Facebook event linked from it, not read)
+[[jams]]
+key = "final-kidz-grand-est-2026"
+name = "Final Kidz Grand Est 2026"
+starts_on = "2026-12-13"
+ends_on = "2026-12-13"
+timezone = "Europe/Paris"
+venue_name = "MJC La Pépinière"
+address = "30 Rue de la Pépinière, 57970 Yutz"
+city = "Yutz"
+country = "FR"
+lat = 49.3470
+lng = 6.1903
+instagram_url = "https://www.instagram.com/ramses571"
+website_url = "https://www.facebook.com/events/1130777022694123/"
+sources = ["https://kepasa.fr/events/final-kidz-grand-est-2026-12-13"]
+battles = [
+  { name = "Crew vs Crew Kids", format = "na", gender = "mixed", age = "kids", age_max = 17 },
+]
+
+# medium: kepasa.fr listing
+[[jams]]
+key = "glitch-battle-13-2027"
+name = "Glitch Battle 13e édition 2027"
+starts_on = "2027-01-09"
+ends_on = "2027-01-09"
+timezone = "Europe/Paris"
+venue_name = "Steppe Bar"
+address = "7 quai Antoine Riboud, 69002 Lyon"
+city = "Lyon"
+country = "FR"
+lat = 45.7428
+lng = 4.8168
+instagram_url = "https://www.instagram.com/glitchfromhell"
+sources = ["https://kepasa.fr/events/glitch-battle-13e-edition-2027-01-09"]
+battles = [
+  { name = "2v2 Breaking", format = "team", team_size = 2, gender = "mixed", age = "na" },
+  { name = "Seven to Drink", format = "seven_to_smoke", gender = "mixed", age = "na" },
+]
+
+# medium: kepasa.fr listing
+[[jams]]
+key = "battle-tattoo-43-break-2027"
+name = "Battle Tattoo 43 Break 2027"
+starts_on = "2027-01-10"
+ends_on = "2027-01-10"
+timezone = "Europe/Paris"
+venue_name = "Centre socio-culturel de Blavozy"
+address = "8 place Félix Tempère, 43700 Blavozy"
+city = "Blavozy"
+country = "FR"
+lat = 45.0566
+lng = 3.9806
+instagram_url = "https://www.instagram.com/salontattoo43"
+contact_email = "productiondirecte@gmail.com"
+sources = ["https://kepasa.fr/events/battle-tattoo-43-break-2027-01-10"]
+battles = [
+  { name = "1v1 Kids U13", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 12 },
+  { name = "1v1 Kids U17", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 16 },
+  { name = "1v1 Adultes", format = "team", team_size = 1, gender = "mixed", age = "adult", age_min = 18, prize_first = 100, prize_currency = "EUR" },
+]
+
+# medium: kepasa.fr listing
+[[jams]]
+key = "battle-happy-break-day-2027"
+name = "Battle Happy Break Day 2027"
+starts_on = "2027-01-16"
+ends_on = "2027-01-16"
+timezone = "Indian/Mayotte"
+venue_name = "Aire de jeux d'Hapandzo"
+address = "Hapandzo, 97670 Ouangani, Mayotte"
+city = "Ouangani"
+country = "FR"
+lat = -12.8348
+lng = 45.1324
+instagram_url = "https://www.instagram.com/feedback_976"
+sources = ["https://kepasa.fr/events/battle-happy-break-day-2027-01-16"]
+battles = [
+  { name = "4v4 Break", format = "team", team_size = 4, gender = "mixed", age = "na" },
+]
+
+# medium: kepasa.fr listing
+[[jams]]
+key = "battle-back-to-basics-vol-4-2027"
+name = "Battle Back To Basics Vol. 4 2027"
+starts_on = "2027-01-16"
+ends_on = "2027-01-16"
+timezone = "Europe/Paris"
+venue_name = "Espace Charles Vanel"
+address = "Boulevard du Maréchal Galliéni, 77400 Lagny-sur-Marne"
+city = "Lagny-sur-Marne"
+country = "FR"
+lat = 48.8762
+lng = 2.7068
+instagram_url = "https://www.instagram.com/battle.backtobasics"
+sources = ["https://kepasa.fr/events/battle-back-to-basics-vol-4-2027-01-16"]
+battles = [
+  { name = "2v2 Espoir Débutants U16", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 15 },
+  { name = "2v2 Espoir Confirmés U16", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 15 },
+  { name = "4v4 Advanced 16+", format = "team", team_size = 4, gender = "mixed", age = "na" },
+]
+
+# medium: kepasa.fr listing
+[[jams]]
+key = "battle-chill-on-the-beat-5-2027"
+name = "Battle Chill On The Beat 5e édition 2027"
+starts_on = "2027-01-24"
+ends_on = "2027-01-24"
+timezone = "Europe/Paris"
+venue_name = "Espace Danse ChoreA"
+address = "Boulevard Meyniel, 47200 Marmande"
+city = "Marmande"
+country = "FR"
+lat = 44.5030
+lng = 0.1616
+instagram_url = "https://www.instagram.com/chillonthebeat_"
+sources = ["https://kepasa.fr/events/battle-chill-on-the-beat-5e-edition-2027-01-24"]
+battles = [
+  { name = "4v4", format = "team", team_size = 4, gender = "mixed", age = "na", bracket_size = 8 },
+  { name = "4v4 U18", format = "team", team_size = 4, gender = "mixed", age = "kids", age_max = 17, bracket_size = 8 },
+  { name = "1v1 Débutants", format = "team", team_size = 1, gender = "mixed", age = "na", bracket_size = 8 },
+  { name = "1v1 Intermédiaires U15", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 14, bracket_size = 8 },
+]
+
+# medium: kepasa.fr listing (organiser's Facebook event and Shotgun tickets linked from it, not read)
+[[jams]]
+key = "cold-sweat-hip-hop-jam-2027"
+name = "Cold Sweat Hip-Hop Jam & Party 2027"
+starts_on = "2027-01-29"
+ends_on = "2027-01-31"
+timezone = "Europe/Paris"
+venue_name = "La Fabulerie"
+address = "10 Boulevard Garibaldi, 13001 Marseille"
+city = "Marseille"
+country = "FR"
+lat = 43.2970
+lng = 5.3810
+instagram_url = "https://www.instagram.com/moveonup_jam"
+website_url = "https://www.facebook.com/events/3746932875454570/"
+registration_url = "https://shotgun.live/fr/events/cold-sweat-hiphop-jam-party-2027"
+sources = ["https://kepasa.fr/events/cold-sweat-hip-hop-jam-party-2027-2027-01-29"]
+battles = [
+  { name = "Stomp Your Feet 1v1 Footwork", format = "team", team_size = 1, gender = "mixed", age = "na", bracket_size = 4 },
+  { name = "Old To The New 2v2 Breaking", format = "team", team_size = 2, gender = "mixed", age = "na" },
+]
+
+# medium: kepasa.fr listing
+[[jams]]
+key = "battle-breaking-agora-2027"
+name = "Battle Breaking Agora 2027"
+starts_on = "2027-01-30"
+ends_on = "2027-01-30"
+timezone = "Europe/Paris"
+venue_name = "Salle culturelle L'Étincelle"
+address = "23 rue du Lavoir, 69330 Jonage"
+city = "Jonage"
+country = "FR"
+lat = 45.7910
+lng = 5.0503
+instagram_url = "https://www.instagram.com/battleagora"
+sources = ["https://kepasa.fr/events/battle-breaking-agora-2027-01-30"]
+battles = [
+  { name = "2v2 Kids Breaking", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 17 },
+  { name = "1v1 Adulte Breaking", format = "team", team_size = 1, gender = "mixed", age = "adult", age_min = 18, prize_first = 150, prize_currency = "EUR" },
+]
+
+# medium: kepasa.fr listing; exact venue not announced yet, pin on the city
+[[jams]]
+key = "road-to-sixty-one-finale-2027"
+name = "Road to Sixty One 2027 - Finale nationale"
+starts_on = "2027-01-31"
+ends_on = "2027-01-31"
+timezone = "Europe/Paris"
+city = "Argentan"
+country = "FR"
+lat = 48.7429
+lng = -0.0223
+instagram_url = "https://www.instagram.com/sixtybattle"
+sources = ["https://kepasa.fr/events/road-to-sixty-one-2027-finale-nationale-2027-01-31"]
+battles = [
+  { name = "4v4 Breaking Kids", format = "team", team_size = 4, gender = "mixed", age = "kids", age_max = 17, bracket_size = 8 },
+  { name = "1v1 Breaking (invitation)", format = "team", team_size = 1, gender = "mixed", age = "na", bracket_size = 8 },
+]
+
+# medium: kepasa.fr listing
+[[jams]]
+key = "trocke-dance-battle-15-2027"
+name = "tROCKé Dance Battle #15 2027"
+starts_on = "2027-03-06"
+ends_on = "2027-03-06"
+timezone = "Europe/Paris"
+venue_name = "tROCKé"
+address = "8 avenue Jean Larrieu, 33170 Gradignan"
+city = "Gradignan"
+country = "FR"
+lat = 44.7737
+lng = -0.6171
+instagram_url = "https://www.instagram.com/le_trocke"
+sources = ["https://kepasa.fr/events/trocke-dance-battle-15-2027-03-06"]
+battles = [
+  { name = "5v5 Breakdance", format = "team", team_size = 5, gender = "mixed", age = "na" },
+  { name = "1v1 Footwork", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+# high: the organiser states the date (organiser's own and8.dance event page, with categories and contact)
+[[jams]]
+key = "battle-toys-29th-anniversary-2026"
+name = "29th Battle Toys Anniversary 2026"
+starts_on = "2026-12-18"
+ends_on = "2026-12-19"
+timezone = "Europe/Berlin"
+city = "Plochingen"
+country = "DE"
+lat = 48.7215
+lng = 9.4165
+instagram_url = "https://www.instagram.com/battle_toys"
+contact_email = "thomas_battletoys@t-online.de"
+website_url = "http://www.battletoys.de"
+sources = ["https://and8.dance/en/e/5771"]
+battles = [
+  { name = "2vs2 Breaking (Battle Toys Anniversary)", format = "team", team_size = 2, gender = "mixed", age = "na" },
+  { name = "2vs2 Breaking Kids (The Session)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 17 },
+]
+
+# high: the organiser states the date (organiser's own and8.dance event page, registration on and8)
+[[jams]]
+key = "castle-rock-jam-vol-9-winter-edition-2027"
+name = "Castle Rock Jam Vol. 9 - Winter Edition 2027"
+starts_on = "2027-02-20"
+ends_on = "2027-02-20"
+timezone = "Europe/Berlin"
+venue_name = "movetoohot Dance Studios"
+address = "Marktler Str. 45, 84489 Burghausen"
+city = "Burghausen"
+country = "DE"
+lat = 48.1732
+lng = 12.8298
+instagram_url = "https://www.instagram.com/castlerockjam"
+contact_email = "events@movetoohot.com"
+website_url = "https://www.castlerockjam.de"
+registration_url = "https://and8.dance/en/e/5784/register"
+sources = ["https://and8.dance/en/e/5784"]
+battles = [
+  { name = "1vs1 Breaking Kids Beginners (1-2 years experience, up to 15)", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 15 },
+  { name = "1vs1 Breaking Kids Advanced (2+ years experience, up to 15)", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 15 },
+]
+

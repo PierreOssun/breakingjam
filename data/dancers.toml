@@ -1531,3 +1531,358 @@ twizter = { name = "Twizter", country = "ZZ" }
 wilson = { name = "Wilson", country = "ZZ" }
 wizard = { name = "Wizard", country = "ZZ" }
 wolf = { name = "Wolf", country = "ZZ" }
+vortechs = { name = "Vortechs", country = "ZZ", look = "bgirl" }
+blondie = { name = "Blondie", country = "ZZ", look = "bgirl" }
+rawberry = { name = "Rawberry", country = "ZZ", look = "bgirl" }
+stray-curt = { name = "Stray Curt", country = "ZZ", look = "bboy" }
+casavaz = { name = "Casavaz", country = "ZZ", look = "bboy" }
+billy = { name = "Billy", country = "ZZ", look = "bboy" }
+prevail = { name = "Prevail", country = "ZZ" }
+boxcutta = { name = "Boxcutta", country = "ZZ" }
+hongten = { name = "Hongten", country = "KR", look = "bboy" }
+yoga = { name = "Yoga", country = "TW", look = "bboy" }
+hon = { name = "Hon", country = "CN", look = "bboy" }
+dragon-wrist = { name = "Dragon Wrist", country = "TW", look = "bboy" }
+shihao = { name = "Shihao", country = "CN", look = "bboy" }
+lilbom = { name = "Lilbom", country = "JP", look = "bboy" }
+c-plus = { name = "C Plus", country = "HK", look = "bboy" }
+rosin = { name = "Rosin", country = "TW", look = "bboy" }
+xingchen = { name = "Xingchen", country = "CN", look = "bboy" }
+yosh-magneteck-wave = { name = "Yosh Magneteck Wave", country = "JP", look = "bboy" }
+zujun = { name = "Zujun", country = "CN", look = "bboy" }
+eru = { name = "Eru", country = "TW", look = "bgirl" }
+badd = { name = "Badd", country = "PH", look = "bgirl" }
+lili = { name = "Lili", country = "ID", look = "bgirl" }
+barb = { name = "BarB", country = "IN", look = "bgirl" }
+r-ning = { name = "R ning", country = "TW", look = "bgirl" }
+jinx = { name = "Jinx", country = "TW", look = "bgirl" }
+ifree = { name = "IFree", country = "HK", look = "bgirl" }
+stitch = { name = "Stitch", country = "TW", look = "bgirl" }
+kiki = { name = "Kiki", country = "TW", look = "bgirl" }
+reese = { name = "Reese", country = "MY", look = "bgirl" }
+quicksilver = { name = "Quicksilver", country = "CN", look = "bboy" }
+alessandra-chillemi = { name = "Alessandra Chillemi", country = "IT", look = "bgirl" }
+burninroc = { name = "BurninRoc", country = "CN" }
+kidashi = { name = "Kidashi", country = "VN" }
+b4 = { name = "B4", country = "VN" }
+winnie = { name = "Winnie", country = "ZZ" }
+leon-2 = { name = "Leon", country = "ZZ", look = "bboy" }
+doggy-b = { name = "DOGGY-B", country = "ZZ" }
+a-won = { name = "A-WON", country = "ZZ" }
+shin-bow = { name = "Shin-Bow", country = "ZZ" }
+harry-hybrid = { name = "HARRY HYBRID", country = "ZZ" }
+erwan = { name = "Erwan", country = "ZZ" }
+xavi = { name = "Xavi", country = "ZZ" }
+morphyx = { name = "Morphyx", country = "ZZ" }
+takki = { name = "Takki", country = "ZZ" }
+r-o-h-2-break = { name = "R.O.H.2 Break", country = "ZZ" }
+gara-21 = { name = "Gara 21", country = "ZZ" }
+k-ramel = { name = "K Ramel", country = "ZZ" }
+nadjib = { name = "Nadjib", country = "ZZ" }
+sweet-low = { name = "Sweet Low", country = "ZZ" }
+l-a = { name = "L A", country = "ZZ" }
+joyson = { name = "Joyson", country = "ZZ" }
+siana = { name = "Siana", country = "ZZ" }
+axelito = { name = "Axelito", country = "ZZ" }
+barou = { name = "Barou", country = "ZZ" }
+manu = { name = "Manu", country = "ZZ" }
+elvis = { name = "Elvis", country = "ZZ" }
+steflon = { name = "Steflon", country = "ZZ" }
+willem = { name = "Willem", country = "ZZ" }
+kenny-bled-art = { name = "Kenny Bled'Art", country = "ZZ" }
+lea = { name = "Lea", country = "ZZ" }
+giu = { name = "Giu", country = "ZZ" }
+ayele = { name = "Ayele", country = "ZZ" }
+tonbee = { name = "Tonbee", country = "ZZ" }
+jeff-wg = { name = "Jeff WG", country = "ZZ" }
+zulu-2 = { name = "Zulu", country = "ZZ" }
+booda = { name = "Booda", country = "ZZ" }
+tresty = { name = "Tresty", country = "ZZ" }
+quan-ten = { name = "Quan Ten", country = "ZZ" }
+krystel = { name = "Krystel", country = "ZZ" }
+ludo = { name = "Ludo", country = "ZZ" }
+migraine = { name = "Migraine", country = "ZZ" }
+donny = { name = "Donny", country = "ZZ" }
+b-boy-taki = { name = "B Boy Taki", country = "ZZ" }
+lu-side = { name = "Lu Side", country = "ZZ" }
+amno = { name = "Amno", country = "ZZ" }
+sachma = { name = "Sachma", country = "ZZ" }
+adjaa = { name = "Adjaa", country = "ZZ" }
+b-boy-leeyo-b = { name = "B Boy Leeyo B", country = "ZZ" }
+jacky-xan = { name = "Jacky Xan", country = "ZZ" }
+sky = { name = "Sky", country = "ZZ" }
+smyce = { name = "Smyce", country = "ZZ" }
+rafy = { name = "Rafy", country = "ZZ" }
+fujigasaki = { name = "Fujigasaki", country = "ZZ" }
+salmar = { name = "Salmar", country = "ZZ" }
+boomclap = { name = "Boomclap", country = "ZZ" }
+fly-2 = { name = "Fly", country = "ZZ" }
+harold = { name = "Harold", country = "ZZ" }
+tha-wolfer = { name = "Tha Wolfer", country = "ZZ" }
+joe = { name = "Joe", country = "ZZ" }
+ogonek = { name = "Ogonek", country = "ZZ", look = "bboy" }
+ofi = { name = "Ofi", country = "ZZ", look = "bboy" }
+tupla-a = { name = "Tupla-A", country = "ZZ", look = "bboy" }
+obi-what = { name = "Obi What", country = "ZZ", look = "bboy" }
+marks = { name = "Marks", country = "ZZ", look = "bboy" }
+iskander = { name = "Iskander", country = "ZZ", look = "bboy" }
+semyr = { name = "Semyr", country = "ZZ", look = "bboy" }
+sneaky-art = { name = "Sneaky Art", country = "ZZ", look = "bboy" }
+hugofm = { name = "HugoFM", country = "ZZ", look = "bboy" }
+samtastic = { name = "Samtastic", country = "ZZ", look = "bboy" }
+lil-tim-2 = { name = "Lil Tim", country = "ZZ", look = "bboy" }
+benji = { name = "Benji", country = "ZZ", look = "bboy" }
+narektheshow = { name = "NarekTheShow", country = "ZZ", look = "bboy" }
+the-r = { name = "The R", country = "ZZ", look = "bboy" }
+kira = { name = "Kira", country = "ZZ", look = "bgirl" }
+nanna = { name = "Nanna", country = "ZZ", look = "bgirl" }
+elli = { name = "Elli", country = "ZZ", look = "bgirl" }
+milka = { name = "Milka", country = "ZZ", look = "bgirl" }
+mily = { name = "Mily", country = "ZZ", look = "bgirl" }
+white-beard = { name = "White Beard", country = "ZZ" }
+drama = { name = "Drama", country = "ZZ" }
+oiva = { name = "Oiva", country = "ZZ" }
+elario = { name = "Elario", country = "ZZ" }
+kid-periera = { name = "Kid Periera", country = "ZZ" }
+witcher = { name = "Witcher", country = "ZZ" }
+nosebleed = { name = "Nosebleed", country = "ZZ" }
+misi = { name = "Misi", country = "ZZ" }
+valle = { name = "Valle", country = "ZZ" }
+mir = { name = "Mir", country = "ZZ" }
+kasi = { name = "Kasi", country = "ZZ" }
+sreawbie = { name = "Sreawbie", country = "ZZ" }
+search = { name = "Search", country = "ZZ" }
+ob = { name = "OB", country = "ZZ" }
+pepe = { name = "Pepe", country = "ZZ" }
+batko = { name = "Batko", country = "ZZ" }
+andrey = { name = "Andrey", country = "ZZ" }
+jugin = { name = "Jugin", country = "ZZ" }
+vertigo-nika = { name = "Vertigo Nika", country = "ZZ" }
+atomic = { name = "Atomic", country = "ZZ" }
+timserious = { name = "TimSerious", country = "ZZ" }
+rai = { name = "Rai", country = "ZZ" }
+impo = { name = "Impo", country = "ZZ" }
+timvicious = { name = "TimVicious", country = "LV", look = "bboy" }
+kikaboy = { name = "Kikaboy", country = "ZZ" }
+jambo = { name = "Jambo", country = "ZZ" }
+daan = { name = "Daan", country = "ZZ" }
+moras = { name = "Moras", country = "ZZ", look = "bboy" }
+ninja-turtle = { name = "Ninja Turtle", country = "ZZ", look = "bboy" }
+vladlen = { name = "Vladlen", country = "ZZ", look = "bboy" }
+mini-danik = { name = "Mini Danik", country = "ZZ", look = "bboy" }
+attex = { name = "Attex", country = "LT", look = "bgirl" }
+nonna = { name = "Nonna", country = "ZZ", look = "bgirl" }
+jevrik = { name = "Jevrik", country = "ZZ", look = "bboy" }
+tomash-bt = { name = "Tomash BT", country = "ZZ", look = "bboy" }
+vertigo-nicka = { name = "Vertigo Nicka", country = "ZZ", look = "bgirl" }
+deetz = { name = "Deetz", country = "ZZ", look = "bgirl" }
+sofija-turkova = { name = "Sofija Turkova", country = "ZZ", look = "bgirl" }
+dynamite = { name = "Dynamite", country = "ZZ", look = "bboy" }
+mid-boy = { name = "Mid Boy", country = "ZZ", look = "bboy" }
+katyusha = { name = "Katyusha", country = "ZZ", look = "bgirl" }
+courtnae-paul = { name = "Courtnaé Paul", country = "ZA", look = "bgirl" }
+assiba = { name = "Assiba", country = "BJ", look = "bgirl" }
+keisha-keesh = { name = "Keisha keesh", country = "ZA", look = "bgirl" }
+yallmeetcruxy = { name = "Yallmeetcruxy", country = "NG", look = "bgirl" }
+vicky = { name = "Vicky", country = "NG", look = "bgirl" }
+kris = { name = "Kris", country = "NG", look = "bgirl" }
+sandrine = { name = "Sandrine", country = "BJ", look = "bgirl" }
+tris = { name = "Tris", country = "GH", look = "bgirl" }
+smith = { name = "Smith", country = "BJ", look = "bboy" }
+gidnasty = { name = "Gidnasty", country = "NG", look = "bboy" }
+lucas-flex = { name = "Lucas flex", country = "CD", look = "bboy" }
+zeluss-ma = { name = "Zeluss", country = "MA", look = "bboy" }
+matt = { name = "Matt", country = "NG", look = "bboy" }
+rodi = { name = "Rodi", country = "TG", look = "bboy" }
+small = { name = "Small", country = "TZ", look = "bboy" }
+lil-vic = { name = "Lil Vic", country = "NG", look = "bboy" }
+boogyboy37 = { name = "Boogyboy37", country = "BE", look = "bboy" }
+spinx = { name = "Spinx", country = "BE", look = "bboy" }
+nolan = { name = "Nolan", country = "BE", look = "bboy" }
+maway = { name = "Maway", country = "BE", look = "bboy" }
+sae = { name = "Saé", country = "BE", look = "bboy" }
+gilles = { name = "Gilles", country = "BE", look = "bboy" }
+naobiboy = { name = "Naobiboy", country = "BE", look = "bboy" }
+tutur = { name = "Tutur", country = "BE", look = "bboy" }
+deevo = { name = "DeeVo", country = "BE", look = "bboy" }
+rosti-rock = { name = "Rosti Rock", country = "BE", look = "bboy" }
+plume = { name = "Plume", country = "BE", look = "bgirl" }
+malee = { name = "Malee", country = "BE", look = "bgirl" }
+lion-be = { name = "Lion", country = "BE", look = "bboy" }
+wiebels = { name = "Wiebels", country = "BE", look = "bboy" }
+alex-steeze = { name = "Alex Steeze", country = "BE", look = "bboy" }
+nicola = { name = "Nicola", country = "BE", look = "bboy" }
+112 = { name = "112", country = "BE", look = "bboy" }
+jules = { name = "Jules", country = "BE", look = "bboy" }
+elyas = { name = "Elyas", country = "BE", look = "bboy" }
+elyon = { name = "Elyon", country = "BE", look = "bboy" }
+alessio = { name = "Alessio", country = "BE", look = "bboy" }
+bartel = { name = "Bartel", country = "BE", look = "bboy" }
+briek = { name = "Briek", country = "BE", look = "bboy" }
+kasse-kou = { name = "Kasse Kou", country = "BE", look = "bboy" }
+sousou = { name = "Sousou", country = "BE", look = "bboy" }
+csr = { name = "CSR", country = "BE", look = "bboy" }
+olli = { name = "Olli", country = "BE", look = "bboy" }
+speedy-feeby = { name = "Speedy Feeby", country = "BE", look = "bgirl" }
+ella-ill = { name = "Ella-Ill", country = "BE", look = "bgirl" }
+yannick = { name = "Yannick", country = "BE", look = "bboy" }
+sibe = { name = "Sibe", country = "BE", look = "bboy" }
+jan = { name = "Jan", country = "BE", look = "bboy" }
+kleine-man = { name = "Kleine Man", country = "BE", look = "bboy" }
+frank-be = { name = "Frank", country = "BE", look = "bboy" }
+n-roy = { name = "N-Roy", country = "BE", look = "bboy" }
+miel = { name = "Miel", country = "BE", look = "bboy" }
+peralta = { name = "Peralta", country = "BE", look = "bboy" }
+yesbut = { name = "YesBut", country = "BE", look = "bboy" }
+dragon = { name = "Dragon", country = "BE", look = "bboy" }
+energy-n = { name = "Energy N", country = "BE", look = "bboy" }
+air-nest = { name = "Air’nest", country = "BE", look = "bboy" }
+mael = { name = "Maël", country = "BE", look = "bboy" }
+remidy = { name = "Remidy", country = "BE", look = "bboy" }
+sam-air = { name = "Sam-Air", country = "BE", look = "bboy" }
+titi = { name = "Titi", country = "BE", look = "bboy" }
+coldice = { name = "ColdIce", country = "DE" }
+iva = { name = "Iva", country = "DE" }
+sandra = { name = "Sandra", country = "DE" }
+chrisy = { name = "Chrisy", country = "DE" }
+paula = { name = "Paula", country = "DE" }
+sebki = { name = "Sebki", country = "DE" }
+theo = { name = "Theo", country = "DE" }
+t-rex = { name = "T-Rex", country = "DE" }
+chicoreva = { name = "Chicoreva", country = "DE" }
+maria = { name = "Maria", country = "DE" }
+julian = { name = "Julian", country = "DE" }
+fex = { name = "Fex", country = "DE" }
+spirit-tiger = { name = "Spirit Tiger", country = "DE" }
+zeraora = { name = "Zeraora", country = "DE" }
+celina = { name = "celina", country = "KR", look = "bgirl" }
+dada = { name = "DaDa", country = "KR", look = "bgirl" }
+luaking = { name = "Luaking", country = "KR", look = "bgirl" }
+koobi = { name = "KOOBI", country = "KR", look = "bgirl" }
+deton-8 = { name = "DETON-8", country = "KR", look = "bboy" }
+jjun = { name = "JJUN", country = "KR", look = "bboy" }
+jjin = { name = "JJIN", country = "KR", look = "bboy" }
+taegyu = { name = "태규", country = "KR", look = "bboy" }
+squall = { name = "squall", country = "KR", look = "bboy" }
+seohu = { name = "seohu", country = "KR", look = "bboy" }
+magang = { name = "Magang", country = "KR", look = "bboy" }
+song-minchan = { name = "송민찬", country = "KR", look = "bboy" }
+bin = { name = "Bin", country = "KR", look = "bboy" }
+bboy-roman = { name = "비보이로만", country = "KR", look = "bboy" }
+bboy-chapter = { name = "bboy_chapter", country = "KR", look = "bboy" }
+lee-dongho = { name = "이동호", country = "KR", look = "bboy" }
+changhee = { name = "CHANGHEE", country = "KR", look = "bboy" }
+denis = { name = "Denis", country = "KR", look = "bboy" }
+bongu = { name = "Bongu", country = "KR", look = "bboy" }
+doohee-kai = { name = "두희카이", country = "KR", look = "bboy" }
+is-roc = { name = "IS ROC", country = "KR", look = "bboy" }
+dzer0 = { name = "Dzer0", country = "KR", look = "bboy" }
+m-j = { name = "M.J", country = "KR", look = "bboy" }
+black-duk = { name = "black duk", country = "KR", look = "bboy" }
+a-hyun = { name = "A-hyun", country = "KR", look = "bboy" }
+s-n-d = { name = "S.N.D", country = "KR", look = "bboy" }
+shin = { name = "SHIN", country = "KR", look = "bboy" }
+han = { name = "Han", country = "KR", look = "bboy" }
+khily = { name = "Khily", country = "KR", look = "bboy" }
+done = { name = "done", country = "KR", look = "bboy" }
+park-minjae = { name = "박민재", country = "KR", look = "bboy" }
+steel8 = { name = "Steel8", country = "KR", look = "bgirl" }
+sneaky = { name = "sneaky", country = "KR", look = "bgirl" }
+vercy = { name = "Vercy", country = "KR", look = "bgirl" }
+toritzy = { name = "Toritzy", country = "KR", look = "bgirl" }
+honeybee = { name = "HoneyBee", country = "KR", look = "bgirl" }
+chuu = { name = "CHUU", country = "KR", look = "bgirl" }
+bero = { name = "베로", country = "KR", look = "bboy" }
+madmoon = { name = "Madmoon", country = "KR", look = "bboy" }
+daill = { name = "DAILL", country = "KR", look = "bboy" }
+park-wonbin = { name = "박원빈", country = "KR", look = "bboy" }
+vinyl = { name = "VINYL", country = "KR", look = "bboy" }
+bigshot = { name = "BIGSHOT", country = "KR", look = "bboy" }
+stone = { name = "Stone", country = "KR", look = "bboy" }
+bam = { name = "BAM", country = "KR", look = "bboy" }
+cmi = { name = "cmi", country = "KR", look = "bboy" }
+red-the-f-side-rockerz = { name = "Red the F-side rockerz", country = "KR", look = "bboy" }
+soma = { name = "SOMA", country = "KR", look = "bboy" }
+split = { name = "split", country = "KR", look = "bboy" }
+kang-ara = { name = "강아라", country = "KR", look = "bgirl" }
+zua = { name = "Zua", country = "KR", look = "bgirl" }
+su-jin = { name = "SU JIN", country = "KR", look = "bgirl" }
+dain = { name = "다인", country = "KR", look = "bgirl" }
+sowon = { name = "sowon", country = "KR", look = "bgirl" }
+kim-minyoung = { name = "김민영", country = "KR", look = "bgirl" }
+nari = { name = "NARI", country = "KR", look = "bgirl" }
+soo-in = { name = "SOO IN", country = "KR", look = "bgirl" }
+mong = { name = "mOng", country = "KR", look = "bgirl" }
+lusya = { name = "LusyA", country = "KR", look = "bgirl" }
+kim-bomin = { name = "김보민", country = "KR", look = "bgirl" }
+jeongmin = { name = "정민", country = "KR", look = "bgirl" }
+nahyeon = { name = "나현", country = "KR", look = "bgirl" }
+soisauce = { name = "soisauce", country = "KR", look = "bgirl" }
+rota = { name = "Rota", country = "KR", look = "bgirl" }
+hoont = { name = "Hoont", country = "KR", look = "bgirl" }
+gizmo = { name = "Gizmo", country = "ZZ" }
+amjad-khan = { name = "Amjad Khan", country = "ZZ" }
+urban-action-figure = { name = "Urban Action Figure", country = "ZZ" }
+ivan-the-urban-action-figure = { name = "Ivan the Urban Action Figure", country = "ZZ" }
+serko-fu = { name = "Serko Fu", country = "ZZ" }
+wing-yan = { name = "WING YAN", country = "HK" }
+anxo-flava = { name = "Anxo Flava", country = "ES" }
+zen = { name = "Zen", country = "IT" }
+flavor = { name = "Flavor", country = "ZZ" }
+ismael = { name = "Ismaël", country = "ZZ" }
+mogwhy = { name = "MogWhy", country = "ZZ" }
+isma = { name = "Isma", country = "ZZ" }
+youval = { name = "Youval", country = "ZZ" }
+djazzy-djam-s = { name = "Djazzy Djam's", country = "ZZ" }
+dj-abe = { name = "DJ Abé", country = "ZZ" }
+thias = { name = "Thias", country = "ZZ" }
+senka = { name = "Senka", country = "ZZ" }
+john-smith = { name = "John Smith", country = "ZZ" }
+majid = { name = "Majid", country = "ZZ" }
+p-ti-lu = { name = "P'ti Lu", country = "ZZ" }
+jerem-s = { name = "Jerem's", country = "ZZ" }
+dy = { name = "Dy", country = "ZZ" }
+timox = { name = "Timox", country = "ZZ" }
+arabic-flavor = { name = "Arabic Flavor", country = "ZZ" }
+ghilas = { name = "Ghilas", country = "ZZ" }
+kenny = { name = "Kenny", country = "ZZ" }
+el-pistolero = { name = "El Pistolero", country = "ZZ" }
+davy-jones = { name = "Davy Jones", country = "ZZ" }
+kassy = { name = "Kassy", country = "ZZ" }
+ma-yo = { name = "Ma-Yo", country = "ZZ" }
+dj-flaya = { name = "DJ Flaya", country = "ZZ" }
+6killz = { name = "6killz", country = "ZZ" }
+derecksow = { name = "Derecksow", country = "ZZ" }
+hill-2 = { name = "Hill", country = "ZZ" }
+kill-2 = { name = "Kill", country = "ZZ" }
+punisher-2 = { name = "Punisher", country = "ZZ" }
+lil-amok = { name = "Lil Amok", country = "ZZ" }
+omar-2 = { name = "Omar", country = "ZZ" }
+salo-2 = { name = "Salo", country = "ZZ" }
+ludi = { name = "Ludi", country = "ZZ" }
+kid-cut = { name = "Kid Cut", country = "ZZ" }
+mauricio-2 = { name = "Mauricio", country = "ZZ" }
+montree = { name = "Montree", country = "ZZ" }
+xs = { name = "XS", country = "ZZ" }
+dj-f-one = { name = "DJ F-One", country = "ZZ" }
+lizzie-lio = { name = "Lizzie Lio", country = "ZZ" }
+wal-d = { name = "Wal-D", country = "ZZ" }
+soulex = { name = "Soulex", country = "ZZ" }
+jango-p-nd = { name = "Jango P. Nd", country = "ZZ" }
+vartan = { name = "Vartan", country = "ZZ" }
+thomas-stark = { name = "Thomas Stark", country = "ZZ" }
+dj-kidcut = { name = "DJ Kidcut", country = "ZZ" }
+baya = { name = "Baya", country = "ZZ" }
+soul-valpio = { name = "Soul Valpio", country = "ZZ" }
+mishas = { name = "Mishas", country = "ZZ" }
+rsisdj2 = { name = "RSISDJ2", country = "ZZ" }
+carlos-rocha = { name = "Carlos Rocha", country = "ZZ" }
+denden-karadeniz = { name = "Denden Karadeniz", country = "ZZ" }
+wolf-pax = { name = "Wolf Pax", country = "ZZ" }
+l-locke = { name = "L Locke", country = "ZZ" }
+funt = { name = "Funt", country = "ZZ" }
+costa-burik = { name = "Costa Burik", country = "ZZ" }
+an-juicy = { name = "An-Juicy", country = "ZZ" }
+jasty-james = { name = "Jasty James", country = "ZZ" }
+elegant = { name = "Elegant", country = "ZZ" }
+dee = { name = "Dee", country = "ZZ" }

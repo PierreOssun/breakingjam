@@ -1,0 +1,60 @@
+name = "WDSF World Championships Breaking & Hip-Hop Freestyle Paris 2026"
+upcoming = "wdsf-world-championships-breaking-hip-hop-freestyle-paris-2026"
+starts_on = 2026-12-04
+ends_on = 2026-12-06
+timezone = "Europe/Paris"
+venue = "Adidas Arena"
+city = "Paris"
+country = "FR"
+lat = 48.8996
+lng = 2.3607
+sources = ["https://www.worlddancesport.org/Competitions/FinalBracket/World-Championships-Paris-Adult-Breaking-1-vs-1-B-Boys-67871", "https://www.worlddancesport.org/Competitions/Ranking/World-Championships-Paris-Adult-Breaking-1-vs-1-B-Boys-67871", "https://www.worlddancesport.org/Competitions/FinalBracket/World-Championships-Paris-Adult-Breaking-1-vs-1-B-Girls-67872", "https://www.worlddancesport.org/Competitions/Ranking/World-Championships-Paris-Adult-Breaking-1-vs-1-B-Girls-67872"]
+judges = ["frost", "gombi", "kowloon", "at", "madman", "kazuhiro", "lagaet", "pluto", "poe-one"]
+
+[[battles]]
+key = "1v1-bboy"
+name = "1v1 Bboy"
+gender = "bboy"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "x-rain", b = "shigekix", winner = "shigekix" },
+  { round = "top16", a = "enzo", b = "hiro10", winner = "hiro10" },
+  { round = "top16", a = "monkey-z", b = "tsukki", winner = "monkey-z" },
+  { round = "top16", a = "quicksilver", b = "holy-rain", winner = "holy-rain" },
+  { round = "top16", a = "marlone", b = "issin", winner = "issin" },
+  { round = "top16", a = "yassif", b = "quake", winner = "quake" },
+  { round = "top16", a = "jasper", b = "hongten", winner = "hongten" },
+  { round = "top16", a = "cis", b = "purple-one", winner = "cis" },
+  { round = "top8", a = "hongten", b = "shigekix", winner = "shigekix" },
+  { round = "top8", a = "issin", b = "hiro10", winner = "hiro10" },
+  { round = "top8", a = "quake", b = "monkey-z", winner = "monkey-z" },
+  { round = "top8", a = "holy-rain", b = "cis", winner = "holy-rain" },
+  { round = "top4", a = "holy-rain", b = "shigekix", winner = "shigekix" },
+  { round = "top4", a = "monkey-z", b = "hiro10", winner = "hiro10" },
+  { round = "final", a = "shigekix", b = "hiro10", winner = "shigekix", video = "https://www.youtube.com/watch?v=bPCYqZkN2bc" },
+  { round = "third", a = "holy-rain", b = "monkey-z", winner = "monkey-z" },
+]
+
+[[battles]]
+key = "1v1-bgirl"
+name = "1v1 Bgirl"
+gender = "bgirl"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "royal", b = "vanessa", winner = "royal" },
+  { round = "top16", a = "alessandra-chillemi", b = "nicka", winner = "nicka" },
+  { round = "top16", a = "yell", b = "india", winner = "india" },
+  { round = "top16", a = "stefani", b = "yoyo", winner = "stefani" },
+  { round = "top16", a = "riko", b = "mirei", winner = "mirei" },
+  { round = "top16", a = "ayumi", b = "starry", winner = "ayumi" },
+  { round = "top16", a = "anti", b = "ayane", winner = "ayane" },
+  { round = "top16", a = "jinx", b = "carlota", winner = "carlota" },
+  { round = "top8", a = "royal", b = "carlota", winner = "royal" },
+  { round = "top8", a = "nicka", b = "ayane", winner = "nicka" },
+  { round = "top8", a = "india", b = "ayumi", winner = "india" },
+  { round = "top8", a = "stefani", b = "mirei", winner = "stefani" },
+  { round = "top4", a = "india", b = "royal", winner = "royal" },
+  { round = "top4", a = "nicka", b = "stefani", winner = "nicka" },
+  { round = "final", a = "nicka", b = "royal", winner = "royal" },
+  { round = "third", a = "stefani", b = "india", winner = "india" },
+]

@@ -1,0 +1,22 @@
+name = "Autumn Breaks 2026"
+upcoming = "autumn-breaks-2026"
+starts_on = 2026-11-22
+timezone = "Europe/Amsterdam"
+venue = "Verkadefabriek"
+city = "'s-Hertogenbosch"
+country = "NL"
+lat = 51.6958
+lng = 5.2978
+sources = ["https://kepasa.fr/palmares"]
+judges = ["carlos-rocha", "denden-karadeniz", "shane"]
+mcs = ["arjuna", "wolf-pax"]
+djs = ["l-locke"]
+
+[[battles]]
+key = "1v1-breaking"
+name = "1v1 Breaking"
+gender = "mixed"
+results = [
+  { entrant = "cis", reached = "winner" },
+  { entrant = "daan", reached = "top2" },
+]

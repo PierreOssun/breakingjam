@@ -1,0 +1,98 @@
+name = "Red Bull BC One Camp Toronto 2026"
+upcoming = "red-bull-bc-one-camp-toronto-2026"
+not_held = ["2v2"]
+starts_on = 2026-11-26
+ends_on = 2026-11-28
+timezone = "America/Toronto"
+venue = "The Great Hall"
+city = "Toronto"
+country = "CA"
+lat = 43.6433
+lng = -79.4221
+sources = ["https://and8.dance/en/stats/reports/5688/4638", "https://www.redbull.com/ca-en/events/red-bull-bc-one-world-final-toronto/red-bull-bc-one-world-final-toronto-last-chance-cypher", "https://kepasa.fr/palmares", "https://and8.dance/en/stats/reports/5688/4639"]
+judges = ["jey", "luma", "fleau", "ronnie", "sick"]
+mcs = ["ivan-the-urban-action-figure", "serko-fu"]
+djs = ["dj-one-up"]
+
+[[battles]]
+key = "1v1-bgirl"
+name = "1v1 Bgirl"
+gender = "bgirl"
+results = [
+  { entrant = "cocoa", reached = "winner" },
+  { entrant = "kimie", reached = "top2" },
+  { entrant = "alessandrina", reached = "top4" },
+  { entrant = "stefani", reached = "top4" },
+  { entrant = "blondie", reached = "top8" },
+  { entrant = "carla", reached = "top8" },
+  { entrant = "celestia", reached = "top8" },
+  { entrant = "riva", reached = "top8" },
+  { entrant = "cha-ja", reached = "top16" },
+  { entrant = "jana", reached = "top16" },
+  { entrant = "konatsu", reached = "top16" },
+  { entrant = "lola", reached = "top16" },
+  { entrant = "madmax", reached = "top16" },
+  { entrant = "mini-japa", reached = "top16" },
+  { entrant = "rawberry", reached = "top16" },
+  { entrant = "vinilla", reached = "top16" },
+]
+
+[[battles]]
+key = "1v1-bboy"
+name = "1v1 Bboy"
+gender = "bboy"
+results = [
+  { entrant = "victor", reached = "winner" },
+  { entrant = "blaze", reached = "top2" },
+  { entrant = "marlone", reached = "top4" },
+  { entrant = "noneski", reached = "top4" },
+  { entrant = "liam", reached = "top8" },
+  { entrant = "millie-mil", reached = "top8" },
+  { entrant = "sheku", reached = "top8" },
+  { entrant = "stray-curt", reached = "top8" },
+  { entrant = "aleon", reached = "top16" },
+  { entrant = "billy", reached = "top16" },
+  { entrant = "casavaz", reached = "top16" },
+  { entrant = "flo", reached = "top16" },
+  { entrant = "gimnast", reached = "top16" },
+  { entrant = "grazy", reached = "top16" },
+  { entrant = "the-wolfer", reached = "top16" },
+  { entrant = "tiro", reached = "top16" },
+]
+
+[[battles]]
+key = "4v4-breaking"
+name = "4v4 Breaking"
+gender = "mixed"
+team_size = 4
+results = [
+  { entrant = "red-bull-all-stars", reached = "winner" },
+  { entrant = "sb-breaking", reached = "top2" },
+  { entrant = "born-dias-kalmius-prevail", reached = "top4" },
+  { entrant = "kill-the-beat", reached = "top4" },
+  { entrant = "flow-lords", reached = "top8" },
+]
+
+[battles.teams]
+sb-breaking = { name = "SB Breaking" }
+red-bull-all-stars = { name = "Red Bull All Stars" }
+born-dias-kalmius-prevail = { members = ["born", "dias", "kalmius", "prevail"] }
+kill-the-beat = { name = "Kill The Beat" }
+flow-lords = { name = "Flow Lords" }
+
+[[battles]]
+key = "footwork-1v1"
+name = "Footwork 1v1"
+gender = "mixed"
+results = [
+  { entrant = "boxcutta", reached = "winner" },
+]
+
+[[battles]]
+key = "kill-the-beat"
+name = "Kill The Beat"
+gender = "mixed"
+bracket_size = 2
+matches = [
+  { round = "final", a = "icey-ives", b = "babalu", winner = "babalu", video = "https://www.youtube.com/watch?v=e90w9Cq3ytc" },
+]

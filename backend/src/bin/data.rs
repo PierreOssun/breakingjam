@@ -1,5 +1,6 @@
 //! The `data/` tool: `check` validates the files; `draft-*` draft new ones from Wikipedia or
-//! YouTube; `import` adds the jams to the database; `places` loads the GeoNames cities into it.
+//! YouTube; `import` adds the jams to the database, `refresh` the results of jams that were
+//! upcoming; `places` loads the GeoNames cities into it.
 
 use std::{
     collections::BTreeMap,
@@ -15,11 +16,11 @@ use breakingjam::dataset::{
     youtube::{self, Video},
 };
 use breakingjam::{
-    dataset::{import, upcoming},
+    dataset::{import, refresh, upcoming},
     db,
     domain::{
         place::{NewPlace, parse_geonames_line},
-        user::Role,
+        user::{Role, User},
     },
 };
 
@@ -31,6 +32,8 @@ const USAGE: &str = "usage: data check [DIR]
        data import OWNER_EMAIL [DIR]       add DIR's jams that no earlier import wrote to the database
                                            (DATABASE_URL), then its upcoming.toml jams not there yet,
                                            owned by that seed_admin or admin account
+       data refresh OWNER_EMAIL [DIR]      add the results of DIR's jams that continue an upcoming
+                                           jam to that jam in the database, as that account
        data places [FILE]                  replace the database's places (DATABASE_URL) with FILE,
                                            by default data/places/cities15000.tsv
 DIR defaults to the repository's data/.";
@@ -70,6 +73,7 @@ fn main() -> anyhow::Result<()> {
             write_draft(&dir, series, youtube::draft(&videos, &record, source))
         }
         ["import", owner, ..] if args.len() <= 3 => import_data(&dir(args.get(2)), owner),
+        ["refresh", owner, ..] if args.len() <= 3 => refresh_data(&dir(args.get(2)), owner),
         ["places", ..] if args.len() <= 2 => {
             let default = repo_data.join("places/cities15000.tsv");
             import_places(&args.get(1).map_or(default, PathBuf::from))
@@ -83,21 +87,9 @@ fn main() -> anyhow::Result<()> {
 /// already there stays as the site left it.
 fn import_data(dir: &Path, owner: &str) -> anyhow::Result<()> {
     let (data, unreadable) = dataset::load(dir);
-    let jams_to_come = upcoming::load(dir)?;
-    dotenvy::dotenv().ok();
-    let url = std::env::var("DATABASE_URL").context("DATABASE_URL must be set")?;
+    let jams_to_come = upcoming::to_write(dir, &data)?;
     tokio::runtime::Runtime::new()?.block_on(async {
-        let pool = sqlx::PgPool::connect(&url).await?;
-        let owner = db::users::find_credentials(&pool, owner)
-            .await?
-            .with_context(|| format!("no account {owner}: sign up with it first"))?
-            .user;
-        // The jams are past, so locked for an ordinary organiser; the team keeps them editable.
-        ensure!(
-            owner.role >= Role::SeedAdmin,
-            "{} must be a seed_admin or admin to own the jams",
-            owner.email
-        );
+        let (pool, owner) = connect_as_team(owner).await?;
         let mut tx = pool.begin().await?;
         let imported = import::insert_all(&mut tx, &data, owner.id).await?;
         let today = chrono::Utc::now().date_naive();
@@ -115,6 +107,51 @@ fn import_data(dir: &Path, owner: &str) -> anyhow::Result<()> {
         );
         anyhow::Ok(())
     })
+}
+
+/// Adds the results of the jams of `dir` that continue an upcoming jam to that jam, in one
+/// transaction; a jam refreshed before is left as the site has it.
+fn refresh_data(dir: &Path, owner: &str) -> anyhow::Result<()> {
+    let (data, unreadable) = dataset::load(dir);
+    tokio::runtime::Runtime::new()?.block_on(async {
+        let (pool, owner) = connect_as_team(owner).await?;
+        let mut tx = pool.begin().await?;
+        let refreshed = refresh::refresh_all(&mut tx, &data, owner.id).await?;
+        tx.commit().await?;
+        for error in &unreadable {
+            println!("left out: {error}");
+        }
+        for why in &refreshed.skipped {
+            println!("left out: {why}");
+        }
+        println!(
+            "{} jams got their results ({} battles added, {} removed), {} dancers, {} crews",
+            refreshed.events,
+            refreshed.battles_added,
+            refreshed.battles_removed,
+            refreshed.new_dancers,
+            refreshed.crews,
+        );
+        anyhow::Ok(())
+    })
+}
+
+/// The database at `DATABASE_URL` (the environment, else `backend/.env`) and the account of
+/// `owner`, which must be the team's: the jams it writes are past, so locked for an organiser.
+async fn connect_as_team(owner: &str) -> anyhow::Result<(sqlx::PgPool, User)> {
+    dotenvy::dotenv().ok();
+    let url = std::env::var("DATABASE_URL").context("DATABASE_URL must be set")?;
+    let pool = sqlx::PgPool::connect(&url).await?;
+    let owner = db::users::find_credentials(&pool, owner)
+        .await?
+        .with_context(|| format!("no account {owner}: sign up with it first"))?
+        .user;
+    ensure!(
+        owner.role >= Role::SeedAdmin,
+        "{} must be a seed_admin or admin to own the jams",
+        owner.email
+    );
+    Ok((pool, owner))
 }
 
 /// What the import of past jams wrote and left out.

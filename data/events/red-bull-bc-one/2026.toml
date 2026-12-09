@@ -1,0 +1,43 @@
+name = "Red Bull BC One World Final Toronto 2026"
+upcoming = "red-bull-bc-one-world-final-toronto-2026"
+starts_on = 2026-11-29
+timezone = "America/Toronto"
+venue = "Mattamy Athletic Centre"
+city = "Toronto"
+country = "CA"
+lat = 43.6622
+lng = -79.3803
+sources = ["https://and8.dance/en/e/5326", "https://www.redbull.com/int-en/red-bull-bc-one-world-final-toronto-2026-winners-recap", "https://kepasa.fr/palmares"]
+judges = ["brahim", "gizmo", "kate", "ken-swift", "lil-g"]
+mcs = ["amjad-khan", "admir", "urban-action-figure"]
+djs = ["dj-khanfu"]
+
+[[battles]]
+key = "1v1-bgirl"
+name = "1v1 Bgirl"
+gender = "bgirl"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "riko", b = "vortechs", winner = "riko", video = "https://www.youtube.com/watch?v=8u8W6viV5f4" },
+  { round = "top8", a = "india", b = "carla", winner = "india", video = "https://www.youtube.com/watch?v=RwqEMYj4QC4" },
+  { round = "top8", a = "emma", b = "kimie", winner = "emma", video = "https://www.youtube.com/watch?v=0M9hQOlOroo" },
+  { round = "top8", a = "syssy", b = "cocoa", winner = "syssy", video = "https://www.youtube.com/watch?v=xayokZI0CWk" },
+  { round = "top4", a = "india", b = "riko", winner = "india", video = "https://www.youtube.com/watch?v=wcinH8wgR38" },
+  { round = "top4", a = "syssy", b = "emma", winner = "syssy", video = "https://www.youtube.com/watch?v=OEdz-ESJoWM" },
+  { round = "final", a = "syssy", b = "india", winner = "syssy", video = "https://www.youtube.com/watch?v=E87bJMeKfx8" },
+]
+
+[[battles]]
+key = "1v1-bboy"
+name = "1v1 Bboy"
+gender = "bboy"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "jet-leg", b = "noneski", winner = "jet-leg", video = "https://www.youtube.com/watch?v=U4LuQjAZG2g" },
+  { round = "top8", a = "phil-wizard", b = "victor", winner = "phil-wizard", video = "https://www.youtube.com/watch?v=caKWfc73vQc" },
+  { round = "top8", a = "issin", b = "blaze", winner = "issin", video = "https://www.youtube.com/watch?v=Yt-L72dpvfc" },
+  { round = "top8", a = "hiro10", b = "marlone", winner = "hiro10", video = "https://www.youtube.com/watch?v=_50SrZ0kajc" },
+  { round = "top4", a = "jet-leg", b = "phil-wizard", winner = "jet-leg", video = "https://www.youtube.com/watch?v=SfiI_28qxJw" },
+  { round = "top4", a = "hiro10", b = "issin", winner = "hiro10", video = "https://www.youtube.com/watch?v=P1bPDSH0uZE" },
+  { round = "final", a = "jet-leg", b = "hiro10", winner = "jet-leg", video = "https://www.youtube.com/watch?v=aFEpu3LuUoM" },
+]

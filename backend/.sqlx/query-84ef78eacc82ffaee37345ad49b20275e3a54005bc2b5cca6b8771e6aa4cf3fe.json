@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update battles set bracket_size = coalesce(bracket_size, $2) where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "84ef78eacc82ffaee37345ad49b20275e3a54005bc2b5cca6b8771e6aa4cf3fe"
+}

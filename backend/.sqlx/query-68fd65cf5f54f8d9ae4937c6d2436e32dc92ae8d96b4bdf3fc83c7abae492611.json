@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select data_key as \"key!\" from events where data_key is not null and deleted_at is null",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "key!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "events",
+            "name": "data_key"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "68fd65cf5f54f8d9ae4937c6d2436e32dc92ae8d96b4bdf3fc83c7abae492611"
+}
