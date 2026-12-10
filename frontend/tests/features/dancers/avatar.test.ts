@@ -1,11 +1,14 @@
 import golden from "../../../../milestones/avatar-rework/avatar-fixtures.json";
 import {
+  AVATAR_OPTIONS,
   type AvatarRender,
   type AvatarSpec,
   avatarSpec,
   type FxPixel,
+  randomAvatar,
   renderAvatar,
 } from "../../../src/features/dancers/avatar";
+import { seededAvatar } from "../../../src/features/dancers/avatarSeed";
 
 type Fixture = AvatarRender & { name: string; spec: Partial<AvatarSpec> };
 
@@ -36,4 +39,19 @@ describe("pixel avatar renderer", () => {
       ]);
     },
   );
+});
+
+describe("randomAvatar", () => {
+  it("draws a valid avatar every time", () => {
+    const slots = Object.keys(seededAvatar("seed")).sort();
+    const options: Record<string, readonly string[]> = AVATAR_OPTIONS;
+    for (let n = 0; n < 200; n++) {
+      const avatar = randomAvatar();
+      expect(Object.keys(avatar).sort()).toEqual(slots);
+      for (const [slot, value] of Object.entries(avatar)) {
+        if (slot in options) expect(options[slot]).toContain(value);
+        else expect(typeof value).toBe("boolean");
+      }
+    }
+  });
 });
