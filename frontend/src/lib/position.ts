@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 export type LngLat = { lng: number; lat: number };
 
 /** The device's position; rejects when the browser has none or the visitor says no. */
@@ -23,4 +25,16 @@ export async function positionAllowed(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** The position the visitor already shares, read without prompting, and a setter for one they
+ * share later. */
+export function useSharedPosition() {
+  const [position, setPosition] = useState<LngLat | null>(null);
+  useEffect(() => {
+    void positionAllowed().then((allowed) => {
+      if (allowed) currentPosition().then(setPosition, () => undefined);
+    });
+  }, []);
+  return [position, setPosition] as const;
 }

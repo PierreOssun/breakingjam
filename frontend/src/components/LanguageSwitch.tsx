@@ -7,12 +7,23 @@ import { LANGUAGES, setLanguage } from "../i18n";
 import { buttonClasses } from "./buttonClasses";
 import { useMenu } from "./useMenu";
 
+// Below 360px the code alone, so the header's menu button still fits.
+const BAR_BUTTON = `${buttonClasses("ghost", "sm")} max-[359px]:min-w-11 max-[359px]:px-2`;
+const SHEET_ROW =
+  "flex h-14 w-full cursor-pointer items-center gap-3 rounded-md px-3 text-title transition-colors duration-fast hover:bg-surface-raised";
+
 /**
  * Globe + code button opening a listbox of languages, each named in its own language
- * (DESIGN.md §4.6). Arrows move, Enter or Space picks, Esc closes.
+ * (DESIGN.md §4.6); in the menu sheet, a full row with the language's name. Arrows move, Enter
+ * or Space picks, Esc closes.
  */
-export function LanguageSwitch() {
+export function LanguageSwitch({
+  layout = "bar",
+}: {
+  layout?: "bar" | "sheet";
+}) {
   const { t, i18n } = useTranslation();
+  const sheet = layout === "sheet";
   const current =
     LANGUAGES.find((l) => l.code === i18n.resolvedLanguage) ?? LANGUAGES[0];
   const me = useMe().data;
@@ -43,20 +54,19 @@ export function LanguageSwitch() {
         onClick={() =>
           menu.toggle(LANGUAGES.findIndex((l) => l.code === current.code))
         }
-        // Below 360px the code alone, so the header's menu button still fits.
-        className={`${buttonClasses("ghost", "sm")} max-[359px]:min-w-11 max-[359px]:px-2`}
+        className={sheet ? SHEET_ROW : BAR_BUTTON}
       >
         <Globe
-          size={16}
+          size={sheet ? 20 : 16}
           weight="bold"
-          className="max-[359px]:hidden"
+          className={sheet ? "" : "max-[359px]:hidden"}
           aria-hidden
         />
-        <span>{current.code.toUpperCase()}</span>
+        <span>{sheet ? current.name : current.code.toUpperCase()}</span>
         <CaretDown
           size={16}
           weight="bold"
-          className="hidden lg:block"
+          className={sheet ? "" : "hidden lg:block"}
           aria-hidden
         />
       </button>
@@ -67,7 +77,7 @@ export function LanguageSwitch() {
           aria-label={t("nav.language", { name: current.name })}
           onKeyDown={menu.onKeyDown}
           onKeyUp={menu.onKeyUp}
-          className="absolute top-full right-0 z-50 mt-2 w-[200px] rounded-lg border border-border-strong bg-surface-raised p-1 shadow-lg"
+          className={`absolute top-full z-50 mt-2 w-[200px] rounded-lg border border-border-strong bg-surface-raised p-1 shadow-lg ${sheet ? "left-0" : "right-0"}`}
         >
           {LANGUAGES.map((language, index) => {
             const selected = language.code === current.code;

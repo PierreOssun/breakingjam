@@ -1,7 +1,10 @@
 import {
   cardCountdown,
+  countryAt,
+  nearCountries,
   nextUp,
   referencePoint,
+  weekendLink,
 } from "../../../src/features/landing/landing";
 import type { MapJam } from "../../../src/features/map/jams";
 
@@ -46,6 +49,51 @@ describe("landing", () => {
     expect(swiss.lng).toBeCloseTo(8.2, 0);
     expect(swiss.lat).toBeCloseTo(46.8, 0);
     expect(referencePoint(null, null)).toBeNull();
+  });
+
+  it("finds a position's country by the smallest box around it", () => {
+    expect(countryAt(ZURICH)).toBe("CH");
+    expect(countryAt({ lng: 4.84, lat: 45.76 })).toBe("FR");
+    expect(countryAt({ lng: -30, lat: 40 })).toBeNull();
+  });
+
+  it("puts the IP's country first, then the countries of jams just across a border", () => {
+    const mulhouse = { lng: 7.34, lat: 47.75 };
+    const withCountry = (j: MapJam, country: string) => ({ ...j, country });
+    const freiburg = withCountry(jam("Freiburg", [7.85, 47.99]), "DE");
+    const bale = jam("Basel", [7.59, 47.56]);
+    const local = withCountry(jam("Mulhouse", [7.34, 47.75]), "FR");
+    const marseille = withCountry(jam("Marseille", [5.37, 43.3]), "FR");
+    const stuttgart = withCountry(jam("Stuttgart", [9.18, 48.78]), "DE");
+    const gone = withCountry(
+      jam("Over", [7.6, 47.9], "2029-10-01", "past"),
+      "DE",
+    );
+
+    // France's box holds Mulhouse: France first, then Basel (28 km), then Freiburg (44 km).
+    expect(nearCountries(mulhouse, "FR", [freiburg, local, bale])).toEqual([
+      "FR",
+      "CH",
+      "DE",
+    ]);
+    // Zurich: no French jam near, so no France; Stuttgart (125 km) is too far.
+    expect(nearCountries(ZURICH, "CH", [marseille, stuttgart])).toEqual(["CH"]);
+    // A past jam brings nothing.
+    expect(nearCountries(mulhouse, "FR", [gone])).toEqual(["FR"]);
+    // An IP from elsewhere (a VPN, travel): the position's own country comes first.
+    expect(nearCountries(mulhouse, "US", [])).toEqual(["CH"]);
+    // At sea, the IP's country still.
+    expect(nearCountries({ lng: -30, lat: 40 }, "PT", [])).toEqual(["PT"]);
+    // Without a shared position, the IP's alone.
+    expect(nearCountries(null, "FR", [freiburg])).toEqual(["FR"]);
+    expect(nearCountries(null, null, [])).toEqual([]);
+  });
+
+  it("links the weekend's jams in those countries", () => {
+    expect(weekendLink(["CH", "DE", "FR"])).toBe(
+      "/jams?when=weekend&countries=CH,DE,FR",
+    );
+    expect(weekendLink([])).toBe("/jams?when=weekend");
   });
 
   it("lists Next up soonest first, near jams before far ones", () => {

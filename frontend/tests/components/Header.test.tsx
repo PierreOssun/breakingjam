@@ -186,6 +186,76 @@ describe("Header", () => {
     expect(bar.queryByRole("link", { name: "My jams" })).toBeNull();
   });
 
+  it("offers Sign up to logged-out visitors, back to the page they were on", async () => {
+    mockApi({ "GET /api/auth/me": LOGGED_OUT });
+    renderApp("/jams/paris-cypher-3f9a1c");
+
+    expect(
+      await (await header()).findByRole("link", { name: "Sign up" }),
+    ).toHaveAttribute("href", "/register?next=%2Fjams%2Fparis-cypher-3f9a1c");
+  });
+
+  it("passes the return page on from log in to sign up", async () => {
+    mockApi({ "GET /api/auth/me": LOGGED_OUT });
+    renderApp("/login?next=%2Fmap");
+
+    expect(
+      await (await header()).findByRole("link", { name: "Sign up" }),
+    ).toHaveAttribute("href", "/register?next=%2Fmap");
+  });
+
+  it("passes the return page on from the code entry and the password reset", async () => {
+    mockApi({ "GET /api/auth/me": LOGGED_OUT });
+    renderApp("/forgot-password?next=%2Fjams%2Fx");
+
+    expect(
+      await (await header()).findByRole("link", { name: "Sign up" }),
+    ).toHaveAttribute("href", "/register?next=%2Fjams%2Fx");
+  });
+
+  it("skips the welcome step a code entry carries when logging in", async () => {
+    mockApi({ "GET /api/auth/me": LOGGED_OUT });
+    renderApp(
+      `/verify-email?next=${encodeURIComponent("/welcome?next=/jams/x")}`,
+    );
+
+    expect(
+      await (await header()).findByRole("link", { name: "Log in" }),
+    ).toHaveAttribute("href", "/login?next=%2Fjams%2Fx");
+  });
+
+  it("keeps Sign up, Log in and the language in the menu sheet", async () => {
+    mockApi({ "GET /api/auth/me": LOGGED_OUT });
+    renderApp("/");
+
+    await userEvent.click(
+      await (await header()).findByRole("button", { name: "Open menu" }),
+    );
+    const sheet = within(screen.getByRole("dialog", { name: "Menu" }));
+    expect(sheet.getByRole("link", { name: "Log in" })).toBeInTheDocument();
+    expect(sheet.getByRole("link", { name: "Sign up" })).toHaveAttribute(
+      "href",
+      "/register?next=%2F",
+    );
+    await userEvent.click(
+      sheet.getByRole("button", { name: "Language: English" }),
+    );
+    await userEvent.click(sheet.getByRole("option", { name: "Deutsch" }));
+    expect(
+      await sheet.findByRole("link", { name: "Registrieren" }),
+    ).toBeInTheDocument();
+  });
+
+  it("has no Sign up for an account", async () => {
+    mockApi({ "GET /api/auth/me": { status: 200, body: LIL_G } });
+    renderApp("/");
+
+    await (await header()).findByRole("button", { name: "Account menu" });
+    expect(
+      screen.queryByRole("link", { name: "Sign up", hidden: true }),
+    ).toBeNull();
+  });
+
   it("sends the log-in link back to the current page", async () => {
     mockApi({ "GET /api/auth/me": LOGGED_OUT });
     renderApp("/jams/paris-cypher-3f9a1c");

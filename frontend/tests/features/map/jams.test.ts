@@ -6,10 +6,12 @@ import {
   byDate,
   chipsOf,
   clusterLabel,
+  countriesOf,
   distanceKm,
   filtersOf,
   firstView,
   inBounds,
+  inCountries,
   jamsLink,
   jamsOf,
   matchesFilters,
@@ -21,6 +23,7 @@ import {
   otherJams,
   rangeOf,
   withChips,
+  writeCountries,
   writeFilters,
   writeMapView,
 } from "../../../src/features/map/jams";
@@ -265,6 +268,25 @@ describe("map jams", () => {
     // No jam in Austria: its box and the three nearest jams, not Seoul.
     expect(firstView(jams, "AT")).toEqual([2.35, 46.3, 17.2, 52.52]);
     expect(firstView([], "AT")).toEqual([9.5, 46.3, 17.2, 49.1]);
+  });
+
+  it("narrows the jam list to up to three countries, kept in the URL", () => {
+    expect(jamsLink({ when: "weekend" }, ["CH", "DE", "FR"])).toBe(
+      "/jams?when=weekend&countries=CH,DE,FR",
+    );
+    // Codes only, each once, three at most.
+    expect(
+      countriesOf(new URLSearchParams("countries=CH,ch,Suisse,CH,DE,FR,IT")),
+    ).toEqual(["CH", "DE", "FR"]);
+    expect(countriesOf(new URLSearchParams(""))).toEqual([]);
+
+    const params = new URLSearchParams("q=zurich&countries=CH");
+    writeCountries(params, []);
+    expect(params.toString()).toBe("q=zurich");
+
+    expect(inCountries(jam({ country: "FR" }), ["CH", "FR"])).toBe(true);
+    expect(inCountries(jam({ country: "IT" }), ["CH", "FR"])).toBe(false);
+    expect(inCountries(jam({ country: "IT" }), [])).toBe(true);
   });
 
   it("reads and writes the /jams filters in the URL", () => {

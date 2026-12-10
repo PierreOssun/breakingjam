@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { calls, LOGGED_OUT, mockApi, renderApp } from "../support/app";
+import i18n from "../../src/i18n";
+import { calls, LIL_G, LOGGED_OUT, mockApi, renderApp } from "../support/app";
 import { freezeToday, geojson, jamFeature } from "../support/jams";
 
 // Map opens /map, whose map needs WebGL, which jsdom lacks.
@@ -26,31 +27,44 @@ const JAMS = geojson(
   }),
 );
 
+const NOVA = {
+  ...LIL_G,
+  dancer: {
+    id: "01920000-0000-7000-8000-0000000000aa",
+    dancer_name: "Nova",
+    country: "FR",
+    country2: null,
+    instagram_handle: "nova",
+    avatar_url: null,
+    avatar: null,
+    deleted: false,
+    verified: true,
+  },
+};
+
 const main = async () => within(await screen.findByRole("main"));
 
 describe("LandingPage", () => {
   beforeEach(() => freezeToday());
+  afterEach(() => Reflect.deleteProperty(navigator, "geolocation"));
 
-  it("opens on a title, a subtitle and the search, which goes to /search", async () => {
+  it("opens on a title and the search, which goes to /search", async () => {
     mockApi({ "GET /api/auth/me": LOGGED_OUT });
     const router = renderApp("/");
     const page = await main();
 
-    // The title, its subtitle, the search, then Register a jam: the page's only heading once the sections
+    // The title, the search, then the tiles: the page's only heading once the sections
     // below, which hold their place while loading, find nothing to show.
     const title = page.getByRole("heading", {
       level: 1,
       name: "Find your next jam",
     });
     expect(title).not.toHaveClass("sr-only");
-    expect(title.nextElementSibling).toHaveTextContent(
-      "All of breaking, in one search",
+    // No subtitle: the search comes right after.
+    expect(title.nextElementSibling).toContainElement(
+      page.getByRole("searchbox", { name: "Search jams and people" }),
     );
     await waitFor(() => expect(page.getAllByRole("heading")).toHaveLength(1));
-    expect(page.getByRole("link", { name: "Register a jam" })).toHaveAttribute(
-      "href",
-      "/org/jams/new",
-    );
     expect(document.title).toBe("BreakingJam");
 
     await userEvent.type(
@@ -171,6 +185,13 @@ describe("LandingPage", () => {
     ).toBeInTheDocument();
     // One "Loading…" each for the cards, the results and the counts.
     expect(page.getAllByText("Loading…")).toHaveLength(3);
+    // Until the account and the country are known, neither Sign up nor a weekend link: a
+    // dancer would sign up again, a tap would lead to the whole world.
+    expect(page.queryByRole("link", { name: /Sign up/ })).toBeNull();
+    expect(page.queryByRole("link", { name: /weekend/ })).toBeNull();
+    expect(
+      page.getByRole("link", { name: /Register a jam/ }),
+    ).toBeInTheDocument();
   });
 
   it("hides Next up when no jam is upcoming", async () => {
@@ -262,27 +283,23 @@ describe("LandingPage", () => {
     expect(within(section).queryByRole("link")).toBeNull();
   });
 
-  it("leads the quick filters to the map and to filtered jam lists", async () => {
+  const quickFilters = async () =>
+    within(
+      await (await main()).findByRole("navigation", { name: "Quick filters" }),
+    );
+
+  it("has two quick filters: the map and this weekend in the visitor's country", async () => {
     mockApi({
       "GET /api/auth/me": LOGGED_OUT,
       "GET /api/geo": { status: 200, body: { country: "CH" } },
     });
     const router = renderApp("/");
-    const filters = within(
-      await (await main()).findByRole("navigation", { name: "Quick filters" }),
-    );
+    const filters = await quickFilters();
 
-    const hrefs = filters
-      .getAllByRole("link")
-      .map((link) => [link.textContent, link.getAttribute("href")]);
-    expect(hrefs).toEqual([
-      ["Map", "/map"],
-      ["This weekend", "/jams?when=weekend"],
-      ["1v1", "/jams?battles=one_v_one"],
-      ["2v2", "/jams?battles=two_v_two"],
-      ["Bgirl", "/jams?battles=bgirl"],
-      ["Kids", "/jams?battles=kids"],
-    ]);
+    expect(
+      await filters.findByRole("link", { name: "This weekend in Switzerland" }),
+    ).toHaveAttribute("href", "/jams?when=weekend&countries=CH");
+    expect(filters.getAllByRole("link")).toHaveLength(2);
 
     // Straight to the map, without asking for the position: the map opens on the country.
     await userEvent.click(filters.getByRole("link", { name: "Map" }));
@@ -291,6 +308,117 @@ describe("LandingPage", () => {
         router.state.location.pathname + router.state.location.search,
       ).toBe("/map"),
     );
+  });
+
+  it("says only this weekend when the country is unknown", async () => {
+    const fetch = mockApi({
+      "GET /api/auth/me": LOGGED_OUT,
+      "GET /api/geo": { status: 200, body: { country: null } },
+    });
+    renderApp("/");
+    const filters = await quickFilters();
+
+    await waitFor(() => expect(calls(fetch)).toContain("GET /api/geo"));
+    expect(
+      await filters.findByRole("link", { name: "This weekend" }),
+    ).toHaveAttribute("href", "/jams?when=weekend");
+    expect(filters.queryByRole("img")).toBeNull();
+  });
+
+  it("drops the preposition in French: the flag stands alone", async () => {
+    await i18n.changeLanguage("fr");
+    mockApi({
+      "GET /api/auth/me": LOGGED_OUT,
+      "GET /api/geo": { status: 200, body: { country: "CH" } },
+    });
+    renderApp("/");
+
+    const filters = within(
+      await (
+        await main()
+      ).findByRole("navigation", { name: "Filtres rapides" }),
+    );
+    expect(
+      await filters.findByRole("link", { name: "Ce week-end Suisse" }),
+    ).toHaveAttribute("href", "/jams?when=weekend&countries=CH");
+  });
+
+  it("adds the countries of jams just across the border once the position is shared", async () => {
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: {
+        getCurrentPosition: (ok: PositionCallback) =>
+          ok({
+            // Mulhouse, where France, Germany and Switzerland meet.
+            coords: { longitude: 7.34, latitude: 47.75 },
+          } as GeolocationPosition),
+      },
+    });
+    mockApi({
+      "GET /api/auth/me": LOGGED_OUT,
+      "GET /api/geo": { status: 200, body: { country: "FR" } },
+      "GET /api/events.geojson": geojson(
+        jamFeature(1, "Basel Bounce", { coordinates: [7.59, 47.56] }),
+        jamFeature(2, "Freiburg Freeze", {
+          country: "DE",
+          coordinates: [7.85, 47.99],
+        }),
+        jamFeature(3, "Lyon Footwork Fest", {
+          country: "FR",
+          coordinates: [4.84, 45.76],
+        }),
+      ),
+    });
+    renderApp("/");
+    const filters = await quickFilters();
+    await filters.findByRole("link", { name: "This weekend in France" });
+
+    await userEvent.click(
+      await (await main()).findByRole("button", { name: "change" }),
+    );
+
+    expect(
+      await filters.findByRole("link", {
+        name: "This weekend in France Switzerland Germany",
+      }),
+    ).toHaveAttribute("href", "/jams?when=weekend&countries=FR,CH,DE");
+  });
+
+  it("asks a logged-out visitor to create their page or register a jam", async () => {
+    mockApi({ "GET /api/auth/me": LOGGED_OUT });
+    renderApp("/");
+    const page = await main();
+
+    expect(
+      await page.findByRole("link", {
+        name: "Dancer? Get your page Sign up",
+      }),
+    ).toHaveAttribute("href", "/register");
+    expect(
+      page.getByRole("link", {
+        name: "Organiser? Free Register a jam Start",
+      }),
+    ).toHaveAttribute("href", "/org/jams/new");
+  });
+
+  it("opens the account's own page from the dancer tile", async () => {
+    mockApi({ "GET /api/auth/me": { status: 200, body: NOVA } });
+    renderApp("/");
+
+    expect(
+      await (await main()).findByRole("link", { name: "Dancer Nova Open" }),
+    ).toHaveAttribute("href", `/dancers/${NOVA.dancer.id}`);
+  });
+
+  it("sends an account without a page to the dancer search", async () => {
+    mockApi({ "GET /api/auth/me": { status: 200, body: LIL_G } });
+    renderApp("/");
+
+    expect(
+      await (
+        await main()
+      ).findByRole("link", { name: "Dancer? Get your page Search" }),
+    ).toHaveAttribute("href", "/dancers");
   });
 
   const RESULT = {

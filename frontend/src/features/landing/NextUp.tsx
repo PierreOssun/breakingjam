@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Flag } from "../../components/Flag";
@@ -8,11 +7,7 @@ import { useToast } from "../../components/useToast";
 import { VideosChip } from "../../components/VideosChip";
 import { countryName } from "../../lib/countries";
 import { formatDateRange, formatShortDateRange } from "../../lib/dates";
-import {
-  currentPosition,
-  type LngLat,
-  positionAllowed,
-} from "../../lib/position";
+import { currentPosition, type LngLat } from "../../lib/position";
 import { CountdownChip } from "../jams/CountdownChip";
 import { tellsVisitors } from "../jams/jamDetail";
 import { JamFlyer } from "../jams/JamFlyer";
@@ -26,20 +21,19 @@ const cell = "w-[232px] shrink-0 snap-start lg:w-auto";
 
 /**
  * "Next up near you": the soonest jams around the visitor's position or IP country, soonest
- * first; hidden when none is upcoming.
+ * first; hidden when none is upcoming. "change" shares the position, which the hero follows too.
  */
-export function NextUp() {
+export function NextUp({
+  position,
+  onPosition,
+}: {
+  position: LngLat | null;
+  onPosition: (position: LngLat) => void;
+}) {
   const { t, i18n } = useTranslation();
   const toast = useToast();
   const jams = useMapJams();
   const country = useVisitorCountry();
-  const [position, setPosition] = useState<LngLat | null>(null);
-  useEffect(() => {
-    // Never prompts on load: only a position the visitor already shares is read.
-    void positionAllowed().then((allowed) => {
-      if (allowed) currentPosition().then(setPosition, () => undefined);
-    });
-  }, []);
   const section = {
     id: "next-title",
     title: t("landing.next.title"),
@@ -71,7 +65,7 @@ export function NextUp() {
   const next = nextUp(jams.data, referencePoint(position, visitor));
   if (next.length === 0) return null;
   const locate = () =>
-    currentPosition().then(setPosition, () =>
+    currentPosition().then(onPosition, () =>
       toast({ kind: "error", message: t("map.locateError") }),
     );
   // Without any location, the line goes: the cards are simply the soonest anywhere.

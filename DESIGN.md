@@ -290,12 +290,13 @@ Base: `inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full border text-capt
   2. Nav: ghost sm links **Map** (`/map`), **Jams** (`/jams`), **Dancers** (`/dancers`); French **Carte**, **Jams**, **Danseurs**. Page titles and `<h1>`s use the same words. The active link gets `aria-current="page"` and a 2px `primary-text` underline inset at the bottom.
   3. Spacer
   4. Language switch: ghost sm with `Globe` + ISO code + `CaretDown`
-  5. Account: ghost sm muted **Log in** when logged out; when logged in, the **avatar button** opening the account menu (§4.34)
+  5. Account: ghost sm muted **Log in** then a primary sm **Sign up** (44px) when logged out; when logged in, the **avatar button** opening the account menu (§4.34)
+  - **Sign up** and **Log in** carry the current page as `?next=`, so the visitor comes back to it. From log in, sign up, the code entry and the password reset, their own `next` passes on instead, without the welcome step.
   - **Register a jam** is not in the bar: it sits in the landing hero (§4.41, §6), and in the menu sheets below `xl`.
 - **Avatar button** (logged in, ≥ xl): a 44px round button, `rounded-full border border-border bg-surface`, hover `bg-surface-raised`, open `border-border-strong`, with the visible focus ring. It holds only the dancer page's avatar (36px, `rounded-[11px]`), else a `User` icon in a `bg-surface-raised` square of the same size, 4px from the button's edge. Without a visible name, its accessible name is "Account menu, <name>" and its `title` is the name: the dancer name, else the account's name or its email's local part. `aria-haspopup="menu"`, `aria-expanded`.
 - **Review dot:** for an admin with items to review, a 10px `bg-primary` dot at the button's top-right with a 2px `bg` ring, so "N to review" (§4.34) still gets noticed with the menu closed. Decorative, hidden from assistive tech: the badge in the menu says the count.
 - **Below 360px** (iPhone SE and the like) the bar tightens so the menu button stays on screen: 4px gaps, the wordmark at 15px, and the language switch shows the code alone (no `Globe`, `px-2`, 44px wide).
-- **< xl, logged out:** the home link, then the language switch (`Globe` + code), then a menu icon button. The menu opens a full-height sheet with the three nav links (`h-14 text-title`), then Log in, and a full-width primary **Register a jam**.
+- **< xl, logged out:** the home link, then a primary **Sign up** (40px high, `px-4`; `px-3` below 360px), then a menu icon button. Below 400px the home link is the J mark alone: the words don't fit next to "Registrieren". The menu opens a full-height sheet with the three nav links (`h-14 text-title`), then Log in and Sign up, then the language switch as a row of the same height (`Globe`, the language's name, `CaretDown`), and a full-width primary **Register a jam**.
 - **< xl, logged in:** the menu icon button becomes the **avatar button**: the 40px avatar (`rounded-[12px]`) or the `User` square, in a 44px target, named "Account menu". It opens the account menu as a top sheet (§4.34).
 - **Language menu:**
   - Menu box: `w-[200px] rounded-lg border border-border-strong bg-surface-raised shadow-lg p-1`, `role="listbox"`.
@@ -765,17 +766,23 @@ The admin area (`/admin`): `<h1>` "Admin", then one filter-chip-shaped tab per t
   - a primary sm **Set team role**, only when the viewer may change it (the API's `team_roles`): never on the viewer's own card or one above them. It opens a short dialog, "Team role of <email>": a select of the roles allowed (**Not on the team**, **Seed admin**, **Admin**), a muted line saying what the chosen one does (taking someone off the team says their team jams pass to you), and **Save**, disabled until the choice changes. A toast confirms: "<email>: Seed admin."
 - **History**, under the queues of **Jams** and **Claims**: an `<h3>` "History" in `display-sm`, then the decisions, newest first, as lighter rows (`rounded-lg border p-3`, no fill): the jam or page as a bold link, a meta tag (**Approved**, **Sent back**, **Rejected**), then in muted `body-sm` "<date> by <admin email>" and, for a jam, its organiser's email, for a claim who asked. A rejection's note follows in `body-sm`. A claim the site withdrew (its handle changed during review) says so instead of an admin.
 
-### 4.40 Quick filter chip *(landing v4)*
+### 4.40 Quick filter chip *(landing v5)*
 
-- `h-9 px-3.5 rounded-full border border-border bg-surface text-[14px] font-bold`, icons 15px in `primary-text`; hover `bg-surface-raised`. Each is a link; the hit area is extended to 44px.
-- In a `nav` named "Quick filters": **Map** (`MapTrifold`) → `/map`, which opens on the visitor's country without asking for the position; **This weekend** (`CalendarBlank`) → `/jams?when=weekend`; **1v1**, **2v2**, **Bgirl**, **Kids** → `/jams?battles=…` (§6 Jams).
-- The row wraps, centred, from lg; below, it scrolls sideways without a scrollbar, bleeding to the screen's edges.
+- `h-11 px-4 rounded-full border border-border bg-surface text-[14px] font-bold`, icons 15px in `primary-text`; hover `bg-surface-raised`. Each is a link.
+- In a `nav` named "Quick filters", exactly two:
+  - **Map** (`MapTrifold`) → `/map`, which opens on the visitor's country without asking for the position.
+  - **This weekend in** + flags (`CalendarBlank`; §4.10 flags, each named after its country, so it reads "This weekend in Switzerland") → `/jams?when=weekend&countries=…`. French and German drop the preposition ("Ce week-end" + flags, "Dieses Wochenende" + flags). The countries follow Next up, up to three. Without a shared position, the IP's. With one, the IP's first when its box holds the position (else the position's own, the smallest box holding it, else the IP's), then the countries of upcoming jams within 75 km, nearest first (Mulhouse: France, then Switzerland and Germany when Basel and Freiburg have jams). Until the IP's country is known, the chip holds its place, not a link, with a skeleton flag. Several flags overlap by 6px (10px below 360px). None known: plain **This weekend** → `/jams?when=weekend`.
+- Below lg, Map keeps its width and the weekend chip fills the rest of the row; below 400px both tighten (`px-3 gap-1`), and below 360px the weekend chip drops its icon. From lg both keep their width, centred.
+- The battle chips (1v1, 2v2, Bgirl, Kids) stay on the map and jam list only.
 
-### 4.41 Register button, large *(landing v4)*
+### 4.41 Dancer and organiser tiles *(landing v5)*
 
-- `h-[52px] pl-2 pr-[26px] gap-3 rounded-full text-[17px] font-extrabold text-white`, background `linear-gradient(120deg, primary, accent)`, no border, shadow `0 10px 24px` in `accent` at 35%.
-- On the left a 36px `bg-white/20` circle holding a white `Plus` 18. Hover: `brightness-110`. Focus: the standard ring.
-- Alone and centred under the quick filters, no helper text; full width below lg.
+- Two equal tiles side by side at every width, under the quick filters: the column's width with a 10px gap below lg; from lg centred, as wide as the search (760px), 16px gap.
+- Each tile is one link: `rounded-[20px]`, white (`on-primary`) text, padding 16/14/14px (22px from lg), a soft shadow in its own colour, hover `brightness-110`, the standard focus ring. Same height; the pills sit on one line at the foot.
+- Colours, the same in both themes: dancer `#002FA7`; organiser `linear-gradient(135deg, #4326C9, #6D3AF5)`.
+- Inside: a label (11px, 800, caps, `.1em`, white at 85%); a title (`font-display` 800, 17/22, 22/28 from lg); no explaining line; a white pill (36px, 14px 800, `ArrowRight`) in the tile's colour. Below 400px the pill tightens (13px, `px-3`); below 360px it drops the arrow.
+- **Dancer**, while the account loads: the tile's colour alone, no link. Logged out: "Dancer?", "Get your page", **Sign up** → `/register`. Logged in with a dancer page: "Dancer", the stage name, **Open** → the page. Without one: "Dancer?", "Get your page", **Search** → `/dancers`.
+- **Organiser**, for everyone: "Organiser?" with a white "Free" pill (22px, text `#4326C9`) on the right, "Register a jam", **Start** → `/org/jams/new`.
 
 ### 4.42 Stats band *(landing v4)*
 
@@ -919,10 +926,9 @@ While a handle moves, the map, list and counts follow about every 150 ms and onc
 **Landing** (v4; order is the same on every viewport):
 
 1. **Header** (§4.6).
-2. **Hero**, one centred column on every viewport (`pt-10 pb-12`, `pt-20 pb-24` from lg): title, subtitle, search, quick filters, Register. No map card (§4.27).
+2. **Hero**, one centred column on every viewport (`pt-10 pb-12`, `pt-20 pb-24` from lg): title, search, quick filters, the two tiles. No map card (§4.27).
    - **Title**, the page's only `<h1>`: "Find your next jam", `font-display` 800, 60/64 on desktop and 32/38 on mobile, `text-wrap: balance`.
-   - **Subtitle** (`<p>`): "All of breaking, in one search", Manrope 500, muted, 20/30 on desktop and 17/26 on mobile.
-   - The hero search (§4.26, landing size), the quick filter chips (§4.40), then the large Register button (§4.41).
+   - The hero search (§4.26, landing size), the quick filter chips (§4.40), then the dancer and organiser tiles (§4.41).
    - One `.rings` (1120px desktop, 560px mobile) centred behind the whole block, clipped by the section (no sideways scroll).
    - The largest element of the first screen is the title or the search.
 3. **Next up near you**, under a `border-t`, `py-16` (`py-7` mobile).
@@ -950,9 +956,10 @@ The organisers' pitch moves to a future `/register` landing; dancers find themse
 - While loading, the sections hold their place with placeholders (§4.29).
 
 **Jams** (`/jams`): every jam as a list, for those who don't want the map.
-- Reading column (`max-w-prose`): `display-lg`/`display-xl` title, the search field, the filter chips (§5, wrapped as in the side panel), the result count.
+- Reading column (`max-w-prose`): `display-lg`/`display-xl` title, the search field, the filter chips (§5, wrapped as in the side panel), the countries, the result count.
+- **Countries:** a select "Countries" whose blank option reads "Add a country"; each pick adds one, up to three; then the hint "Up to 3 countries." shows and a pick does nothing (the select stays enabled, so the focus stays on it). The chosen ones follow as removable chips (§4.20) with their flag and name. A jam in any of them passes.
 - Jam rows (§4.14), live and upcoming soonest first; **Past jams** shows the ones that are over, most recent first. 30 at a time, then **Show more**.
-- The search lives in the URL (`?q=`), like the map's, and so do the filters: `?when=weekend|month|past` and `?battles=one_v_one,two_v_two,crew,seven_to_smoke,bgirl,kids`. The landing's quick filters (§4.40) and "All results" link here.
+- The search lives in the URL (`?q=`), like the map's, and so do the filters: `?when=weekend|month|past` and `?battles=one_v_one,two_v_two,crew,seven_to_smoke,bgirl,kids` and `?countries=CH,DE,FR`. The landing's quick filters (§4.40) and "All results" link here.
 - Jams keeps its time chips, **Next 30 days** included; only the map has the dates (§4.48).
 
 **Map** (`/map`, dates in M33): the jams of the chosen dates, the next 12 months by default (§4.48). The time chips are **This weekend**, which sets the dates to the coming Saturday and Sunday (no preset lit then; off again, the default), and **Past jams**; **Next 30 days** is the dates' job. A search follows the dates too, so past jams come only with **Past jams**. The dates, the battles and Past jams live in the URL (`?from=&to=`, only off the default; `?battles=`; `?when=past`); a From in the past is today and a To beyond a year a year.
@@ -1104,7 +1111,7 @@ The organisers' pitch moves to a future `/register` landing; dancers find themse
 - **Do** keep shapes rounded: pills for anything you press, 20px corners for containers, 12px for fields and thumbnails.
 - **Do** let the flyer carry the colour on cards and detail pages; the UI around it stays ink and white.
 - **Do** use the thin outlined rings (`.rings`) as the only decoration: at most one per screen, behind a hero or empty state, never behind body text. *The landing's stats band (§4.42) has its own faint white rings.*
-- **Don't** use gradients, glows, neon, or blue-to-violet blends. *Agreed exceptions: on the landing (v4), the large Register button (§4.41) and the stats band (§4.42), which also keeps `#002FA7` in dark mode; and the avatar builder's stage (§4.44).*
+- **Don't** use gradients, glows, neon, or blue-to-violet blends. *Agreed exceptions: on the landing, the organiser tile (§4.41) and the stats band (§4.42), which, like the dancer tile, keep their colours in dark mode; and the avatar builder's stage (§4.44).*
 - **Don't** tilt, rotate or sticker-shadow anything. Don't use graffiti or distressed fonts.
 - **Don't** set Unbounded below 16px, or use it for buttons, labels or body text.
 - **Don't** put white text on violet or blue fills except through `on-primary`. Don't use `#002FA7` in dark mode.

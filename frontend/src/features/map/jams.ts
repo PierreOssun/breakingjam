@@ -136,17 +136,42 @@ export function writeFilters(params: URLSearchParams, filters: Filters) {
   else params.delete("battles");
 }
 
-/** A `/jams` link with these filters on. */
-export function jamsLink(filters: Partial<Filters>): string {
+/** How many countries the jam list narrows to at once. */
+export const MAX_COUNTRIES = 3;
+
+/** The countries a `/jams` link asks for: `?countries=CH,DE,FR`, at most three, each once. */
+export function countriesOf(params: URLSearchParams): string[] {
+  const asked = (params.get("countries") ?? "")
+    .split(",")
+    .filter((code) => /^[A-Z]{2}$/.test(code));
+  return [...new Set(asked)].slice(0, MAX_COUNTRIES);
+}
+
+/** Writes `countries` the way `countriesOf` reads them; other parameters stay. */
+export function writeCountries(params: URLSearchParams, countries: string[]) {
+  if (countries.length > 0) params.set("countries", countries.join(","));
+  else params.delete("countries");
+}
+
+/** Any one of `countries` is enough; none chosen lets every jam through. */
+export function inCountries(
+  jam: Pick<MapJam, "country">,
+  countries: string[],
+): boolean {
+  return countries.length === 0 || countries.includes(jam.country);
+}
+
+/** A `/jams` link with these filters on, narrowed to `countries` when there are any. */
+export function jamsLink(
+  filters: Partial<Filters>,
+  countries: string[] = [],
+): string {
   const params = new URLSearchParams();
   writeFilters(params, { ...NO_FILTERS, ...filters });
+  writeCountries(params, countries);
   // Commas read better in a link than `%2C`, and URLSearchParams reads them back as they are.
   const search = params.toString().replaceAll("%2C", ",");
   return search ? `/jams?${search}` : "/jams";
-}
-
-export function isFiltered(filters: Filters): boolean {
-  return filters.when !== null || filters.categories.length > 0;
 }
 
 /** Lower case without accents, for matching what people type. */

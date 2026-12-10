@@ -1,21 +1,25 @@
-import { CalendarBlank, MapTrifold, Plus } from "@phosphor-icons/react";
-import type { ReactNode } from "react";
+import { CalendarBlank, MapTrifold } from "@phosphor-icons/react";
+import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { Flag } from "../../components/Flag";
 import { HeroSearch } from "../../components/HeroSearch";
+import { Skeleton } from "../../components/Skeleton";
+import type { LngLat } from "../../lib/position";
 import { useMediaQuery } from "../../lib/useMediaQuery";
-import { type Category, jamsLink } from "../map/jams";
-
-/** The battle chips, in the map's order. */
-const BATTLES: Category[] = ["one_v_one", "two_v_two", "bgirl", "kids"];
+import { useMapJams, useVisitorCountry } from "../map/queries";
+import { HeroTiles } from "./HeroTiles";
+import { nearCountries, weekendLink } from "./landing";
 
 /**
- * The landing's hero (DESIGN.md §6 Landing), centred: title, subtitle, search, quick filters,
- * then Register a jam.
+ * The landing's hero (DESIGN.md §6 Landing), centred: title, search, the Map and
+ * weekend chips, then the dancer and organiser tiles.
  */
-export function Hero() {
+export function Hero({ position }: { position: LngLat | null }) {
   const { t } = useTranslation();
   const wide = useMediaQuery("(min-width: 1024px)");
+  const country = useVisitorCountry();
+  const jams = useMapJams();
   return (
     <section className="relative overflow-hidden">
       <div
@@ -26,9 +30,6 @@ export function Hero() {
         <h1 className="text-center font-display text-[32px] leading-[38px] font-extrabold text-balance lg:text-[60px] lg:leading-[64px]">
           {t("landing.heading")}
         </h1>
-        <p className="mt-2 text-center text-[17px] leading-[26px] font-medium text-muted lg:mt-3 lg:text-[20px] lg:leading-[30px]">
-          {t("landing.subtitle")}
-        </p>
         <div className="mt-6 flex w-full justify-center lg:mt-9">
           <HeroSearch
             size="landing"
@@ -42,67 +43,79 @@ export function Hero() {
             to="/search"
           />
         </div>
-        <QuickFilters />
-        <RegisterJam />
+        <QuickFilters
+          countries={
+            country.isPending
+              ? null
+              : nearCountries(position, country.data ?? null, jams.data ?? [])
+          }
+        />
+        <HeroTiles />
       </div>
     </section>
   );
 }
 
 const CHIP =
-  // A 36px chip in a 44px hit area (§8).
-  "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 text-[14px] font-bold whitespace-nowrap text-text transition-colors duration-fast after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] hover:bg-surface-raised focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid";
+  "inline-flex h-11 min-w-0 items-center justify-center gap-1.5 rounded-full border border-border bg-surface px-4 text-[14px] font-bold whitespace-nowrap text-text transition-colors duration-fast hover:bg-surface-raised max-[399px]:gap-1 max-[399px]:px-3 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid";
 
-/** Shortcuts into the map and the jam list: a centred row that wraps from lg, scrolls edge to
- * edge below. */
-function QuickFilters() {
+/** Map and "This weekend in <flags>" (§4.40): the weekend chip fills the row below lg, both keep
+ * their width and centre from lg. `null` while the visitor's country loads. */
+function QuickFilters({ countries }: { countries: string[] | null }) {
   const { t } = useTranslation();
-  const icon = (glyph: ReactNode) => (
-    <span aria-hidden className="text-primary-text">
-      {glyph}
-    </span>
-  );
   return (
     <nav
       aria-label={t("landing.quickFilters")}
-      className="-mx-4 mt-4 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:-mx-6 md:w-[calc(100%+3rem)] md:px-6 lg:mx-0 lg:mt-5 lg:w-auto lg:flex-wrap lg:justify-center lg:overflow-visible lg:px-0"
+      className="mt-4 flex w-full gap-2 lg:mt-5 lg:w-auto lg:justify-center"
     >
-      <Link to="/map" className={CHIP}>
-        {icon(<MapTrifold size={15} weight="bold" />)}
+      <Link to="/map" className={`${CHIP} shrink-0`}>
+        <span aria-hidden className="text-primary-text">
+          <MapTrifold size={15} weight="bold" />
+        </span>
         {t("landing.map")}
       </Link>
-      <Link to={jamsLink({ when: "weekend" })} className={CHIP}>
-        {icon(<CalendarBlank size={15} weight="bold" />)}
-        {t("map.weekend")}
-      </Link>
-      {BATTLES.map((category) => (
+      {countries ? (
         <Link
-          key={category}
-          to={jamsLink({ categories: [category] })}
-          className={CHIP}
+          to={weekendLink(countries)}
+          className={`${CHIP} flex-1 lg:flex-none`}
         >
-          {t(`map.categories.${category}`)}
+          <CalendarIcon />
+          {countries.length > 0 ? (
+            <>
+              {/* French and German change the preposition with the country: the flags stand
+                  without one there. */}
+              <span className="truncate">{t("landing.weekendIn")}</span>
+              {/* Several overlap a little, so three still fit next to the German words. */}
+              <span className="flex shrink-0 -space-x-1.5 max-[359px]:-space-x-2.5">
+                {countries.map((code) => (
+                  <Fragment key={code}>
+                    {" "}
+                    <Flag code={code} />
+                  </Fragment>
+                ))}
+              </span>
+            </>
+          ) : (
+            t("map.weekend")
+          )}
         </Link>
-      ))}
+      ) : (
+        // Its place, until the country is known: a tap now would lead to the whole world.
+        <span aria-hidden className={`${CHIP} flex-1 lg:flex-none`}>
+          <CalendarIcon />
+          <span className="truncate">{t("landing.weekendIn")}</span>
+          <Skeleton className="h-[14px] w-5 rounded-[3px]" />
+        </span>
+      )}
     </nav>
   );
 }
 
-/** The big gradient Register a jam, centred; full width below lg. */
-function RegisterJam() {
-  const { t } = useTranslation();
+/** Below 360px the German words and the flags need the icon's room. */
+function CalendarIcon() {
   return (
-    <Link
-      to="/org/jams/new"
-      className="mt-6 inline-flex h-[52px] w-full items-center justify-center gap-3 rounded-full bg-[linear-gradient(120deg,var(--color-primary),var(--color-accent))] pr-[26px] pl-2 text-[17px] font-extrabold whitespace-nowrap text-on-primary shadow-[0_10px_24px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] transition-[filter] duration-fast hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid lg:mt-8 lg:w-auto lg:justify-start"
-    >
-      <span
-        aria-hidden
-        className="grid size-9 place-items-center rounded-full bg-on-primary/20"
-      >
-        <Plus size={18} weight="bold" />
-      </span>
-      {t("nav.registerJam")}
-    </Link>
+    <span aria-hidden className="text-primary-text max-[359px]:hidden">
+      <CalendarBlank size={15} weight="bold" />
+    </span>
   );
 }

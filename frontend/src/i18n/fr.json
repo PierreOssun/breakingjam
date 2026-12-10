@@ -6,6 +6,7 @@
     "myJams": "Mes jams",
     "registerJam": "Inscrire un jam",
     "logIn": "Se connecter",
+    "signUp": "S’inscrire",
     "logOut": "Se déconnecter",
     "openMenu": "Ouvrir le menu",
     "menu": "Menu",
@@ -164,10 +165,20 @@
     "search": "Chercher des jams et des personnes",
     "searchPlaceholder": "Jam, ville, battle, bgirl, bboy, DJ…",
     "searchSubmit": "Rechercher",
-    "subtitle": "Tout le breaking, en une recherche",
     "searchPlaceholderShort": "Jam, ville, battle, danseur…",
     "quickFilters": "Filtres rapides",
     "map": "Carte",
+    "weekendIn": "Ce week-end",
+    "tiles": {
+      "dancer": "Tu danses ?",
+      "dancerKnown": "Danseur·se",
+      "getPage": "Obtiens ta page",
+      "organiser": "Tu organises ?",
+      "free": "Gratuit",
+      "start": "Commencer",
+      "open": "Ouvrir",
+      "search": "Chercher"
+    },
     "results": {
       "title": "Ça vient de se passer",
       "sub": "Vainqueurs et vidéos des battles des derniers jams",
@@ -1229,7 +1240,11 @@
     "count_one": "{{count}} jam",
     "count_other": "{{count}} jams",
     "empty": "Aucun jam ne correspond à ta recherche et à tes filtres.",
-    "showMore": "Voir plus"
+    "showMore": "Voir plus",
+    "countries": "Pays",
+    "addCountry": "Ajouter un pays",
+    "countriesFull_one": "{{count}} pays au plus.",
+    "countriesFull_other": "{{count}} pays au plus."
   },
   "contact": {
     "title": "Contacte-nous",

@@ -6,6 +6,7 @@
     "myJams": "Meine Jams",
     "registerJam": "Jam eintragen",
     "logIn": "Anmelden",
+    "signUp": "Registrieren",
     "logOut": "Abmelden",
     "openMenu": "Menü öffnen",
     "menu": "Menü",
@@ -164,10 +165,20 @@
     "search": "Jams und Leute suchen",
     "searchPlaceholder": "Jam, Stadt, Battle, Bgirl, Bboy, DJ…",
     "searchSubmit": "Suchen",
-    "subtitle": "Das ganze Breaking in einer Suche",
     "searchPlaceholderShort": "Jam, Stadt, Battle, Tänzer…",
     "quickFilters": "Schnellfilter",
     "map": "Karte",
+    "weekendIn": "Dieses Wochenende",
+    "tiles": {
+      "dancer": "Du tanzt?",
+      "dancerKnown": "Tänzer:in",
+      "getPage": "Hol dir deine Seite",
+      "organiser": "Du veranstaltest?",
+      "free": "Kostenlos",
+      "start": "Los",
+      "open": "Öffnen",
+      "search": "Suchen"
+    },
     "results": {
       "title": "Gerade passiert",
       "sub": "Gewinner und Battle-Videos der letzten Jams",
@@ -1229,7 +1240,11 @@
     "count_one": "{{count}} Jam",
     "count_other": "{{count}} Jams",
     "empty": "Keine Jam passt zu deiner Suche und deinen Filtern.",
-    "showMore": "Mehr anzeigen"
+    "showMore": "Mehr anzeigen",
+    "countries": "Länder",
+    "addCountry": "Land hinzufügen",
+    "countriesFull_one": "Höchstens {{count}} Land.",
+    "countriesFull_other": "Höchstens {{count}} Länder."
   },
   "contact": {
     "title": "Schreib uns",

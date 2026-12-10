@@ -6,6 +6,7 @@
     "myJams": "My jams",
     "registerJam": "Register a jam",
     "logIn": "Log in",
+    "signUp": "Sign up",
     "logOut": "Log out",
     "openMenu": "Open menu",
     "menu": "Menu",
@@ -164,10 +165,20 @@
     "search": "Search jams and people",
     "searchPlaceholder": "Jam, city, battle, bgirl, bboy, DJ…",
     "searchSubmit": "Search",
-    "subtitle": "All of breaking, in one search",
     "searchPlaceholderShort": "Jam, city, battle, dancer…",
     "quickFilters": "Quick filters",
     "map": "Map",
+    "weekendIn": "This weekend in",
+    "tiles": {
+      "dancer": "Dancer?",
+      "dancerKnown": "Dancer",
+      "getPage": "Get your page",
+      "organiser": "Organiser?",
+      "free": "Free",
+      "start": "Start",
+      "open": "Open",
+      "search": "Search"
+    },
     "results": {
       "title": "Just happened",
       "sub": "Winners and battle videos from the latest jams",
@@ -1229,7 +1240,11 @@
     "count_one": "{{count}} jam",
     "count_other": "{{count}} jams",
     "empty": "No jam matches your search and filters.",
-    "showMore": "Show more"
+    "showMore": "Show more",
+    "countries": "Countries",
+    "addCountry": "Add a country",
+    "countriesFull_one": "Up to {{count}} country.",
+    "countriesFull_other": "Up to {{count}} countries."
   },
   "contact": {
     "title": "Get in touch",

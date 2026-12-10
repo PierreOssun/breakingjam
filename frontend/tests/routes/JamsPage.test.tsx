@@ -68,6 +68,51 @@ describe("JamsPage", () => {
     expect((await list()).getAllByRole("link")).toHaveLength(2);
   });
 
+  it("narrows to up to three countries, from the link and the select", async () => {
+    mockApi({
+      "GET /api/auth/me": LOGGED_OUT,
+      "GET /api/events.geojson": geojson(
+        jamFeature(1, "Zurich Toprock Jam"),
+        jamFeature(2, "Lyon Footwork Fest", { country: "FR" }),
+        jamFeature(3, "Seoul Power Moves", { country: "KR" }),
+        jamFeature(4, "Berlin Battle", { country: "DE" }),
+      ),
+    });
+    const router = renderApp("/jams?countries=CH,FR");
+    // Same day: by name.
+    const shown = async () =>
+      (await list())
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"));
+
+    await waitFor(async () =>
+      expect(await shown()).toEqual([
+        "/jams/lyon-footwork-fest-2",
+        "/jams/zurich-toprock-jam-1",
+      ]),
+    );
+
+    const select = screen.getByRole("combobox", { name: "Countries" });
+    await userEvent.selectOptions(select, "DE");
+    expect(router.state.location.search).toBe("?countries=CH%2CFR%2CDE");
+    expect(await shown()).toHaveLength(3);
+    // Three is the most: a fourth pick does nothing, and the select keeps the focus.
+    expect(screen.getByText("Up to 3 countries.")).toBeInTheDocument();
+    await userEvent.selectOptions(select, "KR");
+    expect(router.state.location.search).toBe("?countries=CH%2CFR%2CDE");
+    expect(select).toHaveFocus();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Remove Switzerland" }),
+    );
+    expect(router.state.location.search).toBe("?countries=FR%2CDE");
+    expect(await shown()).toEqual([
+      "/jams/berlin-battle-4",
+      "/jams/lyon-footwork-fest-2",
+    ]);
+    expect(screen.queryByText("Up to 3 countries.")).toBeNull();
+  });
+
   it("marks only the jams with videos, and links them to their battles", async () => {
     mockApi({
       "GET /api/auth/me": LOGGED_OUT,

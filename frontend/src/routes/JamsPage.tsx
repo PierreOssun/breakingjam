@@ -7,12 +7,15 @@ import { JamRow } from "../components/JamRow";
 import { VideosChip } from "../components/VideosChip";
 import { RowsSkeleton } from "../components/Skeleton";
 import { TextField } from "../components/TextField";
+import { CountryFilter } from "../features/map/CountryFilter";
 import { FilterChips } from "../features/map/FilterChips";
 import {
-  type Filters,
+  countriesOf,
   filtersOf,
+  inCountries,
   jamPath,
   narrow,
+  writeCountries,
   writeFilters,
 } from "../features/map/jams";
 import { useMapJams } from "../features/map/queries";
@@ -25,24 +28,33 @@ export function JamsPage() {
   const { t, i18n } = useTranslation();
   // Matches as you type; the URL gets the search once typing pauses.
   const [text, setText] = useSearchText();
-  // The filters live in the URL too (`?when=weekend&battles=one_v_one`), so the landing's quick
-  // filters and shared links open on them.
+  // The filters live in the URL too (`?when=weekend&battles=one_v_one&countries=CH,FR`), so the
+  // landing's quick filters and shared links open on them.
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => filtersOf(params), [params]);
-  const setFilters = (next: Filters) =>
+  const countries = useMemo(() => countriesOf(params), [params]);
+  const [shown, setShown] = useState(PAGE);
+  const write = (change: (params: URLSearchParams) => void) => {
     setParams(
       (params) => {
-        writeFilters(params, next);
+        change(params);
         return params;
       },
       { replace: true },
     );
-  const [shown, setShown] = useState(PAGE);
+    setShown(PAGE);
+  };
   const jams = useMapJams();
   const matching = useMemo(
     () =>
-      narrow(jams.data ?? [], filters, text.trim(), i18n.language, new Date()),
-    [jams.data, filters, text, i18n.language],
+      narrow(
+        jams.data ?? [],
+        filters,
+        text.trim(),
+        i18n.language,
+        new Date(),
+      ).filter((jam) => inCountries(jam, countries)),
+    [jams.data, filters, countries, text, i18n.language],
   );
 
   return (
@@ -64,11 +76,12 @@ export function JamsPage() {
       />
       <FilterChips
         filters={filters}
-        onChange={(next) => {
-          setFilters(next);
-          setShown(PAGE);
-        }}
+        onChange={(next) => write((params) => writeFilters(params, next))}
         variant="panel"
+      />
+      <CountryFilter
+        countries={countries}
+        onChange={(next) => write((params) => writeCountries(params, next))}
       />
       {jams.isPending && <RowsSkeleton rows={6} />}
       {jams.isError && (
