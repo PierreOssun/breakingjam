@@ -6,7 +6,7 @@ import { api, type Schemas, unwrap } from "../../api/client";
 import { Button } from "../../components/Button";
 import { FormError } from "../../components/FormError";
 import { IconButton } from "../../components/IconButton";
-import { useModal } from "../../components/useModal";
+import { useDialogEvents, useModal } from "../../components/useModal";
 import { useToast } from "../../components/useToast";
 import { useMediaQuery } from "../../lib/useMediaQuery";
 import { ME_KEY, useMe } from "../auth/useMe";
@@ -92,6 +92,7 @@ export function AvatarBuilder({
     if (same(spec, saved)) ref.current?.close();
     else setAsking(true);
   };
+  const events = useDialogEvents(onClose, requestClose);
   const title = mine ? t("avatar.title") : t("dancerEdit.avatar");
   const saveButton = (
     <Button
@@ -107,16 +108,10 @@ export function AvatarBuilder({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
-      onClose={(e) => {
-        // The stale `close` of a StrictMode remount arrives once open again (Dialog).
-        if (!e.currentTarget.open) onClose();
-      }}
+      {...events}
       onCancel={(e) => {
         e.preventDefault();
         requestClose();
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) requestClose();
       }}
       className="m-0 h-dvh max-h-none w-full max-w-none flex-col overflow-hidden bg-bg p-0 text-text backdrop:bg-scrim open:flex lg:m-auto lg:h-[min(660px,90vh)] lg:w-[944px] lg:flex-row lg:rounded-[28px] lg:shadow-lg"
     >

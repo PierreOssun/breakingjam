@@ -1,4 +1,10 @@
-import { useLayoutEffect, useRef } from "react";
+import {
+  type MouseEvent,
+  type PointerEvent,
+  type SyntheticEvent,
+  useLayoutEffect,
+  useRef,
+} from "react";
 
 /** A native `<dialog>`'s ref: open as a modal while mounted, focus on its `[data-autofocus]`. */
 export function useModal() {
@@ -19,4 +25,31 @@ export function useModal() {
     };
   }, []);
   return ref;
+}
+
+/**
+ * A native `<dialog>`'s close and scrim handlers: `onClose` once a close sticks, `onScrim` for a
+ * press and a release both on the scrim around its content.
+ */
+export function useDialogEvents(onClose: () => void, onScrim: () => void) {
+  const pressedScrim = useRef(false);
+  // The dialog element itself is only reached around its content, its content filling its box.
+  const onScrimItself = (event: SyntheticEvent<HTMLDialogElement>) =>
+    event.target === event.currentTarget;
+  return {
+    onClose: (event: SyntheticEvent<HTMLDialogElement>) => {
+      // StrictMode and Fast Refresh close and reopen on mount; that stale `close` arrives once
+      // the dialog is open again and must not close it for good.
+      if (!event.currentTarget.open) onClose();
+    },
+    onPointerDown: (event: PointerEvent<HTMLDialogElement>) => {
+      pressedScrim.current = onScrimItself(event);
+    },
+    onClick: (event: MouseEvent<HTMLDialogElement>) => {
+      // A drag from inside (selecting the search's text) also ends here, as a click on the
+      // dialog: only a press on the scrim too closes it.
+      if (pressedScrim.current && onScrimItself(event)) onScrim();
+      pressedScrim.current = false;
+    },
+  };
 }

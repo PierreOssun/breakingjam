@@ -28,4 +28,39 @@ describe("Dialog", () => {
 
     expect(onClose).toHaveBeenCalledOnce();
   });
+
+  it("stays open on a tap beside the handle, closes on one on the scrim", () => {
+    const onClose = vi.fn();
+    render(
+      <Dialog title="Edit" onClose={onClose}>
+        body
+      </Dialog>,
+    );
+    const dialog = screen.getByRole("dialog");
+
+    // The handle's row spans the sheet: the tap lands on it, not on the dialog itself.
+    fireEvent.pointerDown(dialog.firstElementChild!);
+    fireEvent.click(dialog.firstElementChild!);
+    expect(onClose).not.toHaveBeenCalled();
+
+    fireEvent.pointerDown(dialog);
+    fireEvent.click(dialog);
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it("stays open after a drag from inside that ends on the scrim", () => {
+    const onClose = vi.fn();
+    render(
+      <Dialog title="Edit" onClose={onClose}>
+        <input aria-label="Name" />
+      </Dialog>,
+    );
+    const dialog = screen.getByRole("dialog");
+
+    // Selecting a field's text past the sheet's edge: the click lands on the dialog itself.
+    fireEvent.pointerDown(screen.getByRole("textbox", { name: "Name" }));
+    fireEvent.click(dialog);
+
+    expect(onClose).not.toHaveBeenCalled();
+  });
 });

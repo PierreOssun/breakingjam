@@ -30,7 +30,9 @@ export function JamRow({
     >
       <DateBlock date={jam.starts_on} />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="truncate text-body font-extrabold">
+        {/* Relative, so the clipped line also clips the screen-reader text after a long name,
+            which otherwise sits past the screen's edge and scrolls the page sideways. */}
+        <span className="relative truncate text-body font-extrabold">
           {jam.name}
           <span className="sr-only">
             , {formatDateRange(jam.starts_on, jam.ends_on, i18n.language)}

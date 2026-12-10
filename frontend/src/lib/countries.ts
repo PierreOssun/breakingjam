@@ -1,13 +1,17 @@
 import { localeOf } from "./dates";
 
+// One namer per language: building one costs far more than asking it, and lists sort by name.
+const namers = new Map<string, Intl.DisplayNames>();
+
 /** "France" for `FR` in English, "Frankreich" in German; the code itself if unknown. */
 export function countryName(code: string, language: string): string {
   try {
-    return (
-      new Intl.DisplayNames([localeOf(language)], { type: "region" }).of(
-        code,
-      ) ?? code
-    );
+    let namer = namers.get(language);
+    if (!namer) {
+      namer = new Intl.DisplayNames([localeOf(language)], { type: "region" });
+      namers.set(language, namer);
+    }
+    return namer.of(code) ?? code;
   } catch {
     return code;
   }

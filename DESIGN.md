@@ -334,6 +334,7 @@ One component that changes shape by viewport.
 - **< lg, bottom sheet:**
   - `fixed inset-x-0 bottom-0 rounded-t-xl border-t border-border-strong bg-surface-raised shadow-lg` with a 36×4 handle.
   - Short content (e.g. verify): height is auto, `px-4 pb-[max(28px,env(safe-area-inset-bottom))]`.
+  - Lists (e.g. the jam list's countries): 85% of the screen, a fixed height so a search narrowing the list doesn't drop the field under the keyboard; the list scrolls inside; a counter may sit beside the title, and the footer may hold its own buttons.
   - Forms (e.g. edit): `top-10`, three parts: header (title + close), a body that scrolls, and a footer that sticks (`border-t`, ghost **Cancel** `flex-1` + primary **Save** `flex-[2]`).
 - **≥ lg, centered dialog:**
   - `fixed left-1/2 -translate-x-1/2 top-[12vh] rounded-lg border border-border-strong bg-surface-raised shadow-lg p-6`.
@@ -344,7 +345,7 @@ One component that changes shape by viewport.
   - Title `display-md` with `id` used for `aria-labelledby`, plus an icon **Close** button at `top-3 right-3`.
   - `role="dialog" aria-modal="true"`.
   - Focus is trapped inside; it starts on the first field (forms) or the primary action (short dialogs) and returns to the trigger on close.
-  - Close with Esc, the scrim, or a swipe down on the sheet. Forms with unsaved edits confirm before closing.
+  - Close with Esc, the scrim (a press and a release both on it: a drag from inside, selecting text, doesn't close), or a swipe down on the sheet. Forms with unsaved edits confirm before closing.
 
 ### 4.10 Flag chip
 
@@ -957,7 +958,13 @@ The organisers' pitch moves to a future `/register` landing; dancers find themse
 
 **Jams** (`/jams`): every jam as a list, for those who don't want the map.
 - Reading column (`max-w-prose`): `display-lg`/`display-xl` title, the search field, the filter chips (§5, wrapped as in the side panel), the countries, the result count.
-- **Countries:** a select "Countries" whose blank option reads "Add a country"; each pick adds one, up to three; then the hint "Up to 3 countries." shows and a pick does nothing (the select stays enabled, so the focus stays on it). The chosen ones follow as removable chips (§4.20) with their flag and name. A jam in any of them passes.
+- **Countries** (a jam in any chosen one passes; up to three, kept in `?countries=`):
+  - Header line: the label "Countries", on the right "{n} of 3" (`aria-live="polite"`, hidden at 0).
+  - Chips in the order added: flag (decorative), name (cut at 180px), ✕ named "Remove <country>"; `h-11 rounded-full border-[1.5px] border-primary bg-primary/10 text-[15px] font-bold`, wrapping. Removing one moves the focus to the next ✕, else "+ Add". None chosen: an "All countries" chip (`Globe`, `bg-text text-bg`).
+  - **+ Add**: same height, dashed `border-border-strong`, `Plus`; opens the picker; hidden at three.
+  - **Nearby**: the muted label, then up to three chips (`Plus`, flag, name; `h-9` in a 44px hit area, 13px bold) that add the country in one tap; one line scrolling sideways. Suggestions: land neighbours (`lib/neighbours.ts`) of the chosen countries, of the visitor's when none, not chosen, with a jam for the other filters, most jams first. Hidden at three or without any.
+  - **Picker**: title ("Countries" below lg, "Add a country" from lg) and the counter; a search ("Search a country": the name in the UI language or English, or the code, accents aside) that replaces the groups with every matching country, those without a jam too ("No country found" when none); then **Selected**, **Nearby** (up to five) and **Countries with jams** (most jams, then name), settled when the picker opens: a tick flips its box in place and no row moves (a country ticked through a search joins Selected). Rows are 52px checkboxes: flag, name, muted "n jams", the box. At three, the others are disabled at 45% and "3 countries max. Remove one to add another." (the limit from the code) shows under the search. Counts are for the search, time and battle filters, whatever the countries.
+  - Below lg it is a bottom sheet (§4.9, at most 85% high) with a footer: secondary **Clear** and primary **Show n jams**; ticks apply only through Show, closing otherwise drops them; focus starts on the close button, so no keyboard covers the list. From lg it is a popover: under "+ Add", left edges aligned, 340px wide, at most 480px high (above when only there it fits, else shortened); ticks apply at once (kept in the popover too, so two quick ticks both count); focus starts in the search; Esc or a click outside closes it and the focus goes back to "+ Add".
 - Jam rows (§4.14), live and upcoming soonest first; **Past jams** shows the ones that are over, most recent first. 30 at a time, then **Show more**.
 - The search lives in the URL (`?q=`), like the map's, and so do the filters: `?when=weekend|month|past` and `?battles=one_v_one,two_v_two,crew,seven_to_smoke,bgirl,kids` and `?countries=CH,DE,FR`. The landing's quick filters (§4.40) and "All results" link here.
 - Jams keeps its time chips, **Next 30 days** included; only the map has the dates (§4.48).

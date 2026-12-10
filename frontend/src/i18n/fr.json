@@ -1241,10 +1241,21 @@
     "count_other": "{{count}} jams",
     "empty": "Aucun jam ne correspond à ta recherche et à tes filtres.",
     "showMore": "Voir plus",
-    "countries": "Pays",
-    "addCountry": "Ajouter un pays",
-    "countriesFull_one": "{{count}} pays au plus.",
-    "countriesFull_other": "{{count}} pays au plus."
+    "countries": {
+      "title": "Pays",
+      "count": "{{count}} sur {{max}}",
+      "add": "Ajouter",
+      "addOne": "Ajouter {{name}}",
+      "all": "Tous les pays",
+      "nearby": "À côté",
+      "addTitle": "Ajouter un pays",
+      "search": "Chercher un pays",
+      "selected": "Sélectionnés",
+      "withJams": "Pays avec des jams",
+      "full_one": "{{count}} pays maximum. Retires-en un pour en ajouter un autre.",
+      "full_other": "{{count}} pays maximum. Retires-en un pour en ajouter un autre.",
+      "none": "Aucun pays trouvé"
+    }
   },
   "contact": {
     "title": "Contacte-nous",

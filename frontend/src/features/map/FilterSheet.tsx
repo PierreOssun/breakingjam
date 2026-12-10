@@ -3,6 +3,7 @@ import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../components/Button";
 import { IconButton } from "../../components/IconButton";
+import { useDialogEvents } from "../../components/useModal";
 import { FilterChips } from "./FilterChips";
 import { type Filters, MAP_WHENS, NO_FILTERS } from "./jams";
 
@@ -30,6 +31,7 @@ export function FilterSheet({
   const dialog = useRef<HTMLDialogElement>(null);
   const primary = useRef<HTMLButtonElement>(null);
   const titleId = useId();
+  const events = useDialogEvents(onClose, () => dialog.current?.close());
 
   useEffect(() => {
     const element = dialog.current;
@@ -46,11 +48,7 @@ export function FilterSheet({
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      onClose={onClose}
-      // The dialog's own box is only reached through the scrim around the content.
-      onClick={(e) => {
-        if (e.target === e.currentTarget) dialog.current?.close();
-      }}
+      {...events}
       className="mx-0 mt-auto mb-0 w-full max-w-none rounded-t-xl border-t border-border-strong bg-surface-raised p-0 text-text shadow-lg backdrop:bg-scrim"
     >
       <div className="flex flex-col gap-4 px-4 pt-2 pb-[max(28px,env(safe-area-inset-bottom))]">

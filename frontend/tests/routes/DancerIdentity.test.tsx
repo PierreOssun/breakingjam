@@ -132,7 +132,8 @@ describe("dancer identity", () => {
     await userEvent.click(pending);
     const again = screen.getByRole("dialog", { name: "Verify it’s you" });
     expect(within(again).getByText("BJ-7K2M")).toBeInTheDocument();
-    // A tap outside lands on the <dialog> itself, around its content.
+    // A tap outside lands on the <dialog> itself, around its content: pressed and released there.
+    fireEvent.pointerDown(again);
     fireEvent.click(again);
     expect(screen.queryByRole("dialog")).toBeNull();
     await userEvent.click(

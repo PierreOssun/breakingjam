@@ -7,6 +7,7 @@ import { JamRow } from "../components/JamRow";
 import { VideosChip } from "../components/VideosChip";
 import { RowsSkeleton } from "../components/Skeleton";
 import { TextField } from "../components/TextField";
+import { countsOf } from "../features/map/countryChoice";
 import { CountryFilter } from "../features/map/CountryFilter";
 import { FilterChips } from "../features/map/FilterChips";
 import {
@@ -45,16 +46,16 @@ export function JamsPage() {
     setShown(PAGE);
   };
   const jams = useMapJams();
-  const matching = useMemo(
+  // Every filter but the countries: the picker counts each country's jams in it.
+  const others = useMemo(
     () =>
-      narrow(
-        jams.data ?? [],
-        filters,
-        text.trim(),
-        i18n.language,
-        new Date(),
-      ).filter((jam) => inCountries(jam, countries)),
-    [jams.data, filters, countries, text, i18n.language],
+      narrow(jams.data ?? [], filters, text.trim(), i18n.language, new Date()),
+    [jams.data, filters, text, i18n.language],
+  );
+  const counts = useMemo(() => countsOf(others), [others]);
+  const matching = useMemo(
+    () => others.filter((jam) => inCountries(jam, countries)),
+    [others, countries],
   );
 
   return (
@@ -82,6 +83,8 @@ export function JamsPage() {
       <CountryFilter
         countries={countries}
         onChange={(next) => write((params) => writeCountries(params, next))}
+        counts={counts}
+        total={others.length}
       />
       {jams.isPending && <RowsSkeleton rows={6} />}
       {jams.isError && (
