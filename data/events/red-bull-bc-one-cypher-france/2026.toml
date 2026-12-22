@@ -27,7 +27,7 @@ results = [
   { entrant = "mounir", reached = "top8", video = "https://youtu.be/ffeVtj3nBbo" },
   { entrant = "yung", reached = "top8", video = "https://youtu.be/jeHqN2Sq7sI" },
   { entrant = "bastos", reached = "top16", video = "https://youtu.be/-o3WZfhKLZQ" },
-  { entrant = "lucky", reached = "top16", video = "https://youtu.be/-tqKTTIrAak" },
+  { entrant = "lucky-fr", reached = "top16", video = "https://youtu.be/-tqKTTIrAak" },
   { entrant = "link", reached = "top16", video = "https://youtu.be/3JR_McJxtmY" },
   { entrant = "yassif", reached = "top16", video = "https://youtu.be/CC5fbHykWvc" },
   { entrant = "enzo", reached = "top16", video = "https://youtu.be/Drqnfeik1zI" },

@@ -1,0 +1,47 @@
+name = "Breaking Battle Series 2026 Erfurt"
+upcoming = "breaking-battle-series-2026-erfurt"
+starts_on = 2026-12-12
+timezone = "Europe/Berlin"
+venue = "VEB Kultur im Bandhaus Erfurt"
+city = "Erfurt"
+country = "DE"
+lat = 51.0023
+lng = 11.0370
+sources = ["https://and8.dance/en/e/5708/live/4687", "https://and8.dance/en/e/5708/live/4689"]
+judges = ["sona", "flo", "sapa"]
+mcs = ["thomas-stark"]
+djs = ["dj-modneb"]
+
+[[battles]]
+key = "bboy-junior"
+name = "1v1 Bboy Junior"
+gender = "bboy"
+age = "kids"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "akira", b = "mads", winner = "mads" },
+  { round = "top8", a = "pepe-de", b = "heartbreaker", winner = "pepe-de" },
+  { round = "top8", a = "marlon", b = "louis-de", winner = "louis-de" },
+  { round = "top8", a = "lenny", b = "moppdeep", winner = "moppdeep" },
+  { round = "top4", a = "mads", b = "pepe-de", winner = "pepe-de" },
+  { round = "top4", a = "louis-de", b = "moppdeep", winner = "moppdeep" },
+  { round = "third", a = "mads", b = "louis-de", winner = "mads" },
+  { round = "final", a = "pepe-de", b = "moppdeep", winner = "moppdeep" },
+]
+
+[[battles]]
+key = "bboy-youth"
+name = "1v1 Bboy Youth 2011-2013"
+gender = "bboy"
+age = "kids"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "sem1", b = "roman", winner = "roman" },
+  { round = "top8", a = "fitch", b = "ceebee", winner = "fitch" },
+  { round = "top8", a = "princess", b = "lillebrot", winner = "lillebrot" },
+  { round = "top8", a = "lasse", b = "ruffy", winner = "lasse" },
+  { round = "top4", a = "roman", b = "fitch", winner = "roman" },
+  { round = "top4", a = "lillebrot", b = "lasse", winner = "lasse" },
+  { round = "third", a = "fitch", b = "lillebrot", winner = "fitch" },
+  { round = "final", a = "roman", b = "lasse", winner = "lasse" },
+]

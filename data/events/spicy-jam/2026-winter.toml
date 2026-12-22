@@ -1,0 +1,35 @@
+name = "Spicy Jam Winter Edition 2026"
+upcoming = "spicy-jam-winter-edition-2026"
+starts_on = 2026-12-12
+timezone = "Europe/Paris"
+venue = "Salle Olympe de Gouges"
+city = "Paris"
+country = "FR"
+lat = 48.8604
+lng = 2.3854
+sources = ["https://www.youtube.com/channel/UCZtuswnWqQ4QTTCaGsLdVTw/videos", "https://kepasa.fr/palmares"]
+
+[[battles]]
+key = "crew"
+name = "Crew vs Crew"
+gender = "mixed"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "snt-crew", b = "anormal-hypnotic", winner = "snt-crew", video = "https://www.youtube.com/watch?v=rayGWEGejeQ" },
+  { round = "top8", a = "la-fierte-des-notres", b = "brigands-crew", winner = "la-fierte-des-notres", video = "https://www.youtube.com/watch?v=mAtJIuNkfGM" },
+  { round = "top8", a = "legiteam-obstruxion", b = "style-focus", winner = "legiteam-obstruxion", video = "https://www.youtube.com/watch?v=5yjtQN5sOCc" },
+  { round = "top8", a = "last-day", b = "figure2style", winner = "figure2style", video = "https://www.youtube.com/watch?v=ViGC1JPPstA" },
+  { round = "top4", a = "snt-crew", b = "la-fierte-des-notres", winner = "snt-crew", video = "https://www.youtube.com/watch?v=0HMefGYr-Ro" },
+  { round = "top4", a = "legiteam-obstruxion", b = "figure2style", winner = "legiteam-obstruxion", video = "https://www.youtube.com/watch?v=JUoTB8DZDF0" },
+  { round = "final", a = "snt-crew", b = "legiteam-obstruxion", winner = "legiteam-obstruxion", video = "https://www.youtube.com/watch?v=Jf22aI4veOs" },
+]
+
+[battles.teams]
+snt-crew = { name = "SNT Crew" }
+anormal-hypnotic = { name = "Anormal Hypnotic" }
+la-fierte-des-notres = { name = "La Fierté des Nôtres" }
+brigands-crew = { name = "Brigands Crew" }
+legiteam-obstruxion = { crew = "legiteam-obstruxion" }
+style-focus = { name = "Style Focus" }
+last-day = { name = "Last Day" }
+figure2style = { name = "Figure2Style" }

@@ -1,0 +1,18 @@
+name = "Battle Merry Christ'Mantes 2026"
+upcoming = "battle-merry-christ-mantes-2026"
+starts_on = 2026-12-12
+timezone = "Europe/Paris"
+venue = "Espace Culturel Jacques Brel"
+city = "Mantes-la-Ville"
+country = "FR"
+lat = 48.9762
+lng = 1.7083
+sources = ["https://kepasa.fr/palmares"]
+
+[[battles]]
+key = "1v1"
+name = "1v1 Break"
+gender = "mixed"
+results = [
+  { entrant = "djibril-2", reached = "winner" },
+]

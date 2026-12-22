@@ -1,0 +1,24 @@
+name = "Final Kidz Grand Est 2026"
+upcoming = "final-kidz-grand-est-2026"
+starts_on = 2026-12-13
+timezone = "Europe/Paris"
+venue = "MJC La Pépinière"
+city = "Yutz"
+country = "FR"
+lat = 49.3470
+lng = 6.1903
+sources = ["https://kepasa.fr/palmares"]
+
+[[battles]]
+key = "crew-kids"
+name = "Crew vs Crew Kids"
+gender = "mixed"
+age = "kids"
+results = [
+  { entrant = "faccrew", reached = "winner" },
+  { entrant = "tsn", reached = "top2" },
+]
+
+[battles.teams]
+faccrew = { name = "FACCREW" }
+tsn = { name = "TSN" }

@@ -1,0 +1,122 @@
+name = "Swiss Breaking Championship 2026"
+upcoming = "swiss-breaking-championship-2026"
+not_held = ["1v1 U17 Juniors", "1v1 U13 Kids"]
+starts_on = 2026-12-19
+timezone = "Europe/Zurich"
+venue = "Gemeindesaal Baar"
+city = "Baar"
+country = "CH"
+lat = 47.1952
+lng = 8.5276
+sources = ["https://and8.dance/en/stats/reports/5757", "https://swissbreaking.ch/"]
+judges = ["issue", "sweet-rock", "hill", "fox", "crazy"]
+mcs = ["misk"]
+djs = ["dj-catch"]
+
+[[battles]]
+key = "bboy-pro"
+name = "1v1 B-Boys PRO 16+"
+gender = "bboy"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "b", b = "deijva", winner = "deijva" },
+  { round = "top16", a = "nael", b = "lken", winner = "lken" },
+  { round = "top16", a = "titan-zehr", b = "timo-paris", winner = "timo-paris" },
+  { round = "top16", a = "teddy", b = "izzy-monkey", winner = "izzy-monkey" },
+  { round = "top16", a = "benjamin", b = "azukai", winner = "azukai" },
+  { round = "top16", a = "bazuka", b = "romain", winner = "romain" },
+  { round = "top16", a = "jackm8", b = "yourock", winner = "jackm8" },
+  { round = "top16", a = "leonardo-dpc", b = "liam", winner = "liam" },
+  { round = "top8", a = "deijva", b = "lken", winner = "deijva" },
+  { round = "top8", a = "timo-paris", b = "izzy-monkey", winner = "timo-paris" },
+  { round = "top8", a = "azukai", b = "romain", winner = "azukai" },
+  { round = "top8", a = "jackm8", b = "liam", winner = "liam" },
+  { round = "top4", a = "deijva", b = "timo-paris", winner = "deijva" },
+  { round = "top4", a = "azukai", b = "liam", winner = "liam" },
+  { round = "third", a = "timo-paris", b = "azukai", winner = "timo-paris" },
+  { round = "final", a = "deijva", b = "liam", winner = "liam" },
+]
+
+[[battles]]
+key = "bgirl-pro"
+name = "1v1 B-Girls PRO 16+"
+gender = "bgirl"
+bracket_size = 4
+matches = [
+  { round = "top4", a = "alissa", b = "jade", winner = "jade" },
+  { round = "top4", a = "lavadrop", b = "jin", winner = "jin" },
+  { round = "third", a = "alissa", b = "lavadrop", winner = "lavadrop" },
+  { round = "final", a = "jade", b = "jin", winner = "jin" },
+]
+
+[[battles]]
+key = "bboy-u17"
+name = "1v1 U17 Juniors B-Boys"
+gender = "bboy"
+age = "kids"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "ramun", b = "xpress", winner = "xpress" },
+  { round = "top16", a = "luc", b = "flakes", winner = "flakes" },
+  { round = "top16", a = "clemens", b = "nasty-nox", winner = "nasty-nox" },
+  { round = "top16", a = "simeon-ch", b = "sasha", winner = "sasha" },
+  { round = "top16", a = "frank-2", b = "reverse", winner = "reverse" },
+  { round = "top16", a = "rost", b = "aidan", winner = "aidan" },
+  { round = "top16", a = "tiger-venice", b = "luan-ch", winner = "tiger-venice" },
+  { round = "top16", a = "colibri", b = "la-fraise", winner = "la-fraise" },
+  { round = "top8", a = "xpress", b = "flakes", winner = "flakes" },
+  { round = "top8", a = "nasty-nox", b = "sasha", winner = "sasha" },
+  { round = "top8", a = "reverse", b = "aidan", winner = "reverse" },
+  { round = "top8", a = "tiger-venice", b = "la-fraise", winner = "la-fraise" },
+  { round = "top4", a = "flakes", b = "sasha", winner = "flakes" },
+  { round = "top4", a = "reverse", b = "la-fraise", winner = "la-fraise" },
+  { round = "final", a = "flakes", b = "la-fraise", winner = "la-fraise" },
+]
+
+[[battles]]
+key = "bgirl-u17"
+name = "1v1 U17 Juniors B-Girls"
+gender = "bgirl"
+age = "kids"
+bracket_size = 4
+matches = [
+  { round = "top4", a = "arwen", b = "laura", winner = "laura" },
+  { round = "top4", a = "zevrezhka", b = "rhoda", winner = "rhoda" },
+  { round = "final", a = "laura", b = "rhoda", winner = "rhoda" },
+]
+
+[[battles]]
+key = "bboy-u13"
+name = "1v1 U13 Kids B-Boys"
+gender = "bboy"
+age = "kids"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "mr-t", b = "mustang", winner = "mustang" },
+  { round = "top16", a = "nilo", b = "triple-l", winner = "triple-l" },
+  { round = "top16", a = "lyven", b = "leo-ch", winner = "leo-ch" },
+  { round = "top16", a = "sacha", b = "la-pomme", winner = "la-pomme" },
+  { round = "top16", a = "levi-ch", b = "lil-li", winner = "lil-li" },
+  { round = "top16", a = "noe-ch", b = "sunny-ch", winner = "sunny-ch" },
+  { round = "top16", a = "dokliam", b = "lil-j", winner = "lil-j" },
+  { round = "top16", a = "nias", b = "takiri", winner = "takiri" },
+  { round = "top8", a = "mustang", b = "triple-l", winner = "mustang" },
+  { round = "top8", a = "leo-ch", b = "la-pomme", winner = "la-pomme" },
+  { round = "top8", a = "lil-li", b = "sunny-ch", winner = "lil-li" },
+  { round = "top8", a = "lil-j", b = "takiri", winner = "takiri" },
+  { round = "top4", a = "mustang", b = "la-pomme", winner = "la-pomme" },
+  { round = "top4", a = "lil-li", b = "takiri", winner = "takiri" },
+  { round = "final", a = "la-pomme", b = "takiri", winner = "la-pomme" },
+]
+
+[[battles]]
+key = "bgirl-u13"
+name = "1v1 U13 Kids B-Girls"
+gender = "bgirl"
+age = "kids"
+bracket_size = 4
+matches = [
+  { round = "top4", a = "mielle", b = "may-one", winner = "may-one" },
+  { round = "top4", a = "blaze-ch", b = "typhoon", winner = "typhoon" },
+  { round = "final", a = "may-one", b = "typhoon", winner = "typhoon" },
+]

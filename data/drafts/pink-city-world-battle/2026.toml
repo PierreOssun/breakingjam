@@ -1,0 +1,26 @@
+name = "Pink City World Battle 2026"
+upcoming = "pink-city-world-battle-2026"
+starts_on = 2026-12-18
+ends_on = 2026-12-20
+timezone = "Europe/Paris"
+venue = "Urban Lab (final); Le 9 (Fri); La Cabane, Halles de la Cartoucherie (Sat)"
+city = "Toulouse"
+country = "FR"
+lat = 43.5653
+lng = 1.4910
+sources = ["https://kepasa.fr/palmares", "https://pinkcityworldbattle.com/"]
+judges = ["ayu", "salo", "peaky-rock"]
+mcs = ["bk", "roxy"]
+djs = ["tajmahal", "lady-funk"]
+
+[[battles]]
+key = "crew"
+name = "Crew vs Crew 5v5 country delegations"
+gender = "mixed"
+team_size = 5
+results = [
+  { entrant = "team-france", reached = "winner" },
+]
+
+[battles.teams]
+team-france = { name = "Team France", members = ["lucky-fr", "nasty", "odd-ray", "zoon", "zulu-fr"] }

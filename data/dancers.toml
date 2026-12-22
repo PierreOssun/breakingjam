@@ -1886,3 +1886,123 @@ an-juicy = { name = "An-Juicy", country = "ZZ" }
 jasty-james = { name = "Jasty James", country = "ZZ" }
 elegant = { name = "Elegant", country = "ZZ" }
 dee = { name = "Dee", country = "ZZ" }
+teilo = { name = "Teïlo", country = "FR", look = "bboy" }
+lucky-fr = { name = "Lucky", country = "FR", look = "bboy" }
+taz-fr = { name = "Taz", country = "FR", look = "bboy" }
+juubei = { name = "Juubei", country = "FR", aliases = ["Juubei Lee"], look = "bboy" }
+lion-fr = { name = "Lion", country = "FR", look = "bboy" }
+aniss = { name = "Aniss", country = "FR", look = "bboy" }
+tengis = { name = "Tengis", country = "FR", look = "bboy" }
+remy = { name = "Remy", country = "FR", aliases = ["Rems"], look = "bboy" }
+bilel-fr = { name = "Bilel", country = "FR", look = "bboy" }
+sofiane-fr = { name = "Sofiane", country = "FR", look = "bboy" }
+ludo-fr = { name = "Ludo", country = "FR", look = "bboy" }
+naomix = { name = "Naomix", country = "FR", look = "bgirl" }
+agathe = { name = "Agathe", country = "FR", look = "bgirl" }
+keziah = { name = "Keziah", country = "FR", look = "bgirl" }
+ju = { name = "Ju", country = "FR", aliases = ["Ju'"], look = "bgirl" }
+julie = { name = "Julie", country = "FR", look = "bgirl" }
+trust-in = { name = "Trust in", country = "FR", look = "bgirl" }
+jiin = { name = "Jiin", country = "FR" }
+marceau = { name = "Marceau", country = "FR" }
+el-phenomeno = { name = "El Phenomeno", country = "FR", aliases = ["El Pheonomeno"] }
+lorys = { name = "Lorys", country = "FR" }
+louis-2 = { name = "Louis", country = "FR" }
+maleek = { name = "Maleek", country = "FR" }
+angele = { name = "Angele", country = "FR" }
+t-bull = { name = "T-Bull", country = "FR" }
+odd-ray = { name = "Odd Ray", country = "FR", look = "bboy" }
+zulu-fr = { name = "Zulu", country = "FR", look = "bboy" }
+bk = { name = "BK", country = "FR" }
+tajmahal = { name = "Tajmahal", country = "FR" }
+lady-funk = { name = "Lady Funk", country = "ES" }
+emiel = { name = "Emiel", country = "ZZ" }
+louis-kla-crew = { name = "Louis", country = "ZZ" }
+pikz = { name = "Pikz", country = "ZZ" }
+mabouya = { name = "Mabouya", country = "ZZ" }
+romeo = { name = "Romeo", country = "ZZ" }
+swann = { name = "Swann", country = "ZZ" }
+philemon = { name = "Philémon", country = "ZZ" }
+wolfs = { name = "Wolfs", country = "ZZ" }
+djibril-2 = { name = "Djibril", country = "ZZ" }
+mats = { name = "Mats", country = "ZZ" }
+chaos = { name = "Chaos", country = "ZZ" }
+kymer = { name = "Kymer", country = "ZZ" }
+jordan = { name = "Jordan", country = "ZZ" }
+yoe = { name = "Yoe", country = "ZZ" }
+b = { name = "B", country = "CH", look = "bboy" }
+nael = { name = "Nael", country = "CH", look = "bboy" }
+lken = { name = "Lken", country = "TN", look = "bboy" }
+timo-paris = { name = "Timo Paris", country = "CH", look = "bboy" }
+teddy = { name = "Teddy", country = "CH", look = "bboy" }
+benjamin = { name = "Benjamin", country = "CH", look = "bboy" }
+romain = { name = "Romain", country = "CH", look = "bboy" }
+yourock = { name = "YouRock", country = "UA", look = "bboy" }
+leonardo-dpc = { name = "Leonardo DPC", country = "CH", look = "bboy" }
+alissa = { name = "Alissa", country = "CH", look = "bgirl" }
+jade = { name = "Jade", country = "CH", look = "bgirl" }
+lavadrop = { name = "LavaDrop", country = "CH", look = "bgirl" }
+ramun = { name = "Ramun", country = "CH", look = "bboy" }
+xpress = { name = "Xpress", country = "CH", look = "bboy" }
+luc = { name = "Luc", country = "CH", look = "bboy" }
+clemens = { name = "Clemens", country = "CH", look = "bboy" }
+nasty-nox = { name = "Nasty Nox", country = "CH", look = "bboy" }
+simeon-ch = { name = "Simeon", country = "CH", look = "bboy" }
+sasha = { name = "Sasha", country = "CH", look = "bboy" }
+rost = { name = "Rost", country = "UA", look = "bboy" }
+aidan = { name = "Aidan", country = "CH", look = "bboy" }
+tiger-venice = { name = "Tiger Venice", country = "CH", look = "bboy" }
+luan-ch = { name = "Luan", country = "CH", look = "bboy" }
+colibri = { name = "Colibri", country = "UA", look = "bboy" }
+arwen = { name = "Arwen", country = "CH", look = "bgirl" }
+laura = { name = "Laura", country = "CH", look = "bgirl" }
+zevrezhka = { name = "Zevrezhka", country = "UA", look = "bgirl" }
+rhoda = { name = "Rhoda", country = "ZZ", look = "bgirl" }
+mr-t = { name = "Mr T", country = "CH", look = "bboy" }
+nilo = { name = "Nilo", country = "CH", look = "bboy" }
+triple-l = { name = "Triple L", country = "CH", look = "bboy" }
+lyven = { name = "Lyven", country = "CH", look = "bboy" }
+leo-ch = { name = "Leo", country = "CH", look = "bboy" }
+sacha = { name = "Sacha", country = "CH", look = "bboy" }
+la-pomme = { name = "La Pomme", country = "CH", look = "bboy" }
+levi-ch = { name = "Levi", country = "CH", look = "bboy" }
+lil-li = { name = "Lil'Li", country = "CH", look = "bboy" }
+noe-ch = { name = "Noe", country = "CH", look = "bboy" }
+sunny-ch = { name = "Sunny", country = "CH", look = "bboy" }
+dokliam = { name = "Dokliam", country = "CH", look = "bboy" }
+lil-j = { name = "Lil J", country = "CH", look = "bboy" }
+nias = { name = "Nïas", country = "CH", look = "bboy" }
+takiri = { name = "Takiri", country = "CH", look = "bboy" }
+mielle = { name = "Mielle", country = "CH", look = "bgirl" }
+may-one = { name = "May-One", country = "CH", look = "bgirl" }
+blaze-ch = { name = "Blaze", country = "CH", aliases = ["B-Girl Blaze"], look = "bgirl" }
+typhoon = { name = "Typhoon", country = "CH", look = "bgirl" }
+sweet-rock = { name = "Sweet Rock", country = "CH" }
+misk = { name = "Misk", country = "CH" }
+dix = { name = "Dix", country = "CH" }
+nadeen = { name = "Nadeen", country = "CH" }
+dj-bex = { name = "DJ Bex", country = "CH" }
+thierry = { name = "Thierry", country = "ZZ" }
+saschimi = { name = "Saschimi", country = "ZZ" }
+triumph = { name = "Triumph", country = "ZZ" }
+on-air = { name = "On Air", country = "ZZ" }
+dj-modneb = { name = "DJ Modneb", country = "MA" }
+akira = { name = "Akira", country = "DE", look = "bboy" }
+mads = { name = "Mads", country = "DE", look = "bboy" }
+pepe-de = { name = "Pepe", country = "DE", look = "bboy" }
+heartbreaker = { name = "Heartbreaker", country = "DE", look = "bboy" }
+marlon = { name = "Marlon", country = "DE", look = "bboy" }
+louis-de = { name = "Louis", country = "DE", look = "bboy" }
+lenny = { name = "Lenny", country = "DE", look = "bboy" }
+moppdeep = { name = "MoppDeep", country = "DE", look = "bboy" }
+sem1 = { name = "Sem1", country = "DE", look = "bboy" }
+roman = { name = "Roman", country = "DE", look = "bboy" }
+fitch = { name = "Fitch", country = "DE", look = "bboy" }
+ceebee = { name = "CeeBee", country = "DE", look = "bboy" }
+princess = { name = "Princess", country = "DE", look = "bboy" }
+lillebrot = { name = "Lillebrot", country = "DE", look = "bboy" }
+lasse = { name = "Lasse", country = "DE", look = "bboy" }
+ruffy = { name = "Ruffy", country = "DE", look = "bboy" }
+mateo = { name = "Mateo", country = "ZZ" }
+liam-be = { name = "Liam", country = "BE", look = "bboy" }
+frank-2 = { name = "Frank", country = "CH", look = "bboy" }

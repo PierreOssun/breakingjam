@@ -1,0 +1,37 @@
+name = "World Kids Breaking Champion Swiss"
+upcoming = "world-kids-breaking-champion-swiss-2026"
+starts_on = 2026-12-12
+timezone = "Europe/Zurich"
+venue = "Lordz Dance Academy"
+city = "Wetzikon"
+country = "CH"
+lat = 47.3180
+lng = 8.7928
+sources = ["https://and8.dance/en/e/5611/live/4494"]
+judges = ["dix", "fox", "nadeen"]
+mcs = ["misk"]
+djs = ["dj-bex"]
+
+[[battles]]
+key = "kids"
+name = "1v1 Kids U18"
+gender = "mixed"
+age = "kids"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "thierry", b = "lil-j", winner = "lil-j" },
+  { round = "top16", a = "saschimi", b = "tiger-venice", winner = "saschimi" },
+  { round = "top16", a = "rost", b = "lil-li", winner = "lil-li" },
+  { round = "top16", a = "triumph", b = "may-one", winner = "triumph" },
+  { round = "top16", a = "blaze-ch", b = "nasty-nox", winner = "nasty-nox" },
+  { round = "top16", a = "la-pomme", b = "on-air", winner = "la-pomme" },
+  { round = "top16", a = "sacha", b = "luc", winner = "sacha" },
+  { round = "top16", a = "triple-l", b = "xpress", winner = "xpress" },
+  { round = "top8", a = "lil-j", b = "saschimi", winner = "saschimi" },
+  { round = "top8", a = "lil-li", b = "triumph", winner = "lil-li" },
+  { round = "top8", a = "nasty-nox", b = "la-pomme", winner = "la-pomme" },
+  { round = "top8", a = "sacha", b = "xpress", winner = "sacha" },
+  { round = "top4", a = "saschimi", b = "lil-li", winner = "lil-li" },
+  { round = "top4", a = "la-pomme", b = "sacha", winner = "la-pomme" },
+  { round = "final", a = "lil-li", b = "la-pomme", winner = "la-pomme" },
+]

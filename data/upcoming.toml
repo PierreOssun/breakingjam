@@ -1,4 +1,4 @@
-# Jams still to come, found on 15 Nov, 26 Nov and 8 Dec 2026 (sources and confidence: reports/upcoming-jams.md).
+# Jams still to come, found on 15 Nov, 26 Nov, 8 Dec and 21 Dec 2026 (sources and confidence: reports/upcoming-jams.md).
 # The seed and `data import` (the Import data workflow) write those not over yet that the database
 # doesn't hold, as the team, as the API would receive them; then they live on the site. See data/README.md.
 
@@ -3783,3 +3783,527 @@ battles = [
   { name = "1vs1 Breaking Kids Advanced (2+ years experience, up to 15)", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 15 },
 ]
 
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "trophee-masters-2026"
+name = "Trophée Masters 2026"
+starts_on = "2026-12-26"
+ends_on = "2026-12-26"
+timezone = "Europe/Paris"
+venue_name = "Centre Culturel Alban-Minville"
+address = "1 Place Martin Luther King, 31100 Toulouse"
+city = "Toulouse"
+country = "FR"
+lat = 43.5645
+lng = 1.3991
+instagram_url = "https://www.instagram.com/tropheemasters"
+registration_url = "https://my.weezevent.com/trophee-masters-international"
+sources = ["https://kepasa.fr/events/trophee-masters-2026-12-26"]
+battles = [
+  { name = "2 vs 2 Breaking", format = "team", team_size = 2, gender = "mixed", age = "na", starts_at = "2026-12-26T15:00:00" },
+  { name = "1 vs 1 Breaking Kids", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 17 },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "be-the-one-edition-speciale-antilles-2027"
+name = "Be The One - Édition spéciale Antilles 2027"
+starts_on = "2027-01-09"
+ends_on = "2027-01-09"
+timezone = "Europe/Paris"
+venue_name = "Théâtre de La Merise"
+address = "Rue Léo Lagrange, 78190 Trappes"
+city = "Trappes"
+country = "FR"
+lat = 48.7768
+lng = 1.9856
+instagram_url = "https://www.instagram.com/stricthiphop"
+registration_url = "https://www.helloasso.com/associations/strict-hip-hop/evenements/be-the-one-edition-speciale-antilles"
+sources = ["https://kepasa.fr/events/be-the-one-edition-speciale-antilles-2027-01-09"]
+battles = [
+  { name = "Breakdance 1vs1", format = "team", team_size = 1, gender = "mixed", age = "na", starts_at = "2027-01-09T14:00:00" },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "battle-school-kids-s-poart-2027"
+name = "Battle School Kids - S'Poart 2027"
+starts_on = "2027-01-16"
+ends_on = "2027-01-16"
+timezone = "Europe/Paris"
+venue_name = "Salle des fêtes du Bourg-sous-la-Roche"
+address = "80 rue Émile Baumann, 85000 La Roche-sur-Yon"
+city = "La Roche-sur-Yon"
+country = "FR"
+lat = 46.6594
+lng = -1.4014
+instagram_url = "https://www.instagram.com/spoart_ecole"
+registration_url = "https://www.helloasso.com/associations/s-poart-asso/evenements/battle-school-2027"
+sources = ["https://kepasa.fr/events/battle-school-kids-s-poart-2027-01-16"]
+battles = [
+  { name = "Crew 5vs5 (10-18 ans)", format = "team", team_size = 5, gender = "mixed", age = "na", starts_at = "2027-01-16T19:30:00" },
+  { name = "7 to Smoke (8 guests du Grand Ouest)", format = "seven_to_smoke", gender = "mixed", age = "na" },
+]
+
+# high: the organiser states the date (organiser's own and8.dance event page; also on kepasa.fr)
+[[jams]]
+key = "no-limit-vol-5-2027"
+name = "NO LIMIT Vol. 5"
+starts_on = "2027-01-23"
+ends_on = "2027-01-23"
+timezone = "Europe/Berlin"
+venue_name = "Club Vaudeville"
+address = "Von-Behring-Str. 6, 88131 Lindau (Bodensee)"
+city = "Lindau"
+country = "DE"
+lat = 47.5513
+lng = 9.7233
+instagram_url = "https://www.instagram.com/no_limit_dancebattle"
+sources = ["https://and8.dance/en/e/5774", "https://kepasa.fr/events/no-limit-vol-5-2027-01-23"]
+battles = [
+  { name = "2vs2 Breaking Kids (until 13 years)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 13, prize_first = 100, prize_currency = "EUR", starts_at = "2027-01-23T14:00:00" },
+  { name = "2vs2 Breaking (from 14 years)", format = "team", team_size = 2, gender = "mixed", age = "na", prize_first = 100, prize_currency = "EUR", starts_at = "2027-01-23T14:00:00" },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "who-you-want-2027"
+name = "Who You Want? 2027"
+starts_on = "2027-01-23"
+ends_on = "2027-01-23"
+timezone = "Europe/Paris"
+city = "Saint-Rémy-lès-Chevreuse"
+country = "FR"
+lat = 48.7075
+lng = 2.0807
+instagram_url = "https://www.instagram.com/battle_whoyouwant"
+sources = ["https://kepasa.fr/events/who-you-want-2027-01-23"]
+battles = [
+  { name = "1 vs 1 Breaking débutants", format = "team", team_size = 1, gender = "mixed", age = "na" },
+  { name = "1 vs 1 Breaking", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "cologne-united-battle-kids-2vs2-2027"
+name = "Cologne United Battle - Kids Battle 2vs2"
+starts_on = "2027-01-30"
+ends_on = "2027-01-30"
+timezone = "Europe/Berlin"
+venue_name = "OT Nippes"
+address = "Werkstattstr. 7, 50733 Köln"
+city = "Köln"
+country = "DE"
+lat = 50.9605
+lng = 6.9471
+instagram_url = "https://www.instagram.com/cologne_united_battle"
+contact_email = "bgirl.rasty@gmail.com"
+sources = ["https://kepasa.fr/events/kids-battle-2vs2-cologne-united-battle-2027-01-30"]
+battles = [
+  { name = "2vs2 Kids (up to 11)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 11, starts_at = "2027-01-30T14:00:00" },
+  { name = "2vs2 Kids (12-16)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 16, starts_at = "2027-01-30T14:00:00" },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "battle-de-la-grande-tuerie-9-2027"
+name = "Le Battle de la Grande Tuerie #9"
+starts_on = "2027-01-30"
+ends_on = "2027-01-30"
+timezone = "Europe/Paris"
+venue_name = "LaPéniche"
+address = "52 quai Saint-Cosme, 71100 Chalon-sur-Saône"
+city = "Chalon-sur-Saône"
+country = "FR"
+lat = 46.7751
+lng = 4.8457
+instagram_url = "https://www.instagram.com/cie.tsn"
+sources = ["https://kepasa.fr/events/le-battle-de-la-grande-tuerie-9-2027-01-30"]
+battles = [
+  { name = "3vs3 Kids (-15 ans)", format = "team", team_size = 3, gender = "mixed", age = "kids", age_max = 14 },
+  { name = "2vs2 Break", format = "team", team_size = 2, gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "rock-the-floor-2027"
+name = "Rock The Floor 2027"
+starts_on = "2027-02-06"
+ends_on = "2027-02-06"
+timezone = "Europe/Berlin"
+venue_name = "Jugendhaus CHIP"
+address = "Reichenberger Straße 44-45, 10999 Berlin"
+city = "Berlin"
+country = "DE"
+lat = 52.4966
+lng = 13.4255
+instagram_url = "https://www.instagram.com/rockthefloor0"
+sources = ["https://kepasa.fr/events/rock-the-floor-2027-02-06"]
+battles = [
+  { name = "3 vs 3 Breaking", format = "team", team_size = 3, gender = "mixed", age = "na", prize_first = 1500, prize_currency = "EUR", starts_at = "2027-02-06T14:00:00" },
+  { name = "2 vs 2 Breaking Kids", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 17 },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "underground-vibe-vire-2027"
+name = "Underground Vibe Vire 2027"
+starts_on = "2027-02-13"
+ends_on = "2027-02-13"
+timezone = "Europe/Paris"
+venue_name = "La Halle"
+address = "1 Rue des Halles, 14500 Vire Normandie"
+city = "Vire Normandie"
+country = "FR"
+lat = 48.8393
+lng = -0.8908
+instagram_url = "https://www.instagram.com/nothesame.off"
+website_url = "https://nothesame.fr"
+registration_url = "https://www.helloasso.com/associations/nothesame/evenements/underground-vibe-vire-2027-battle-breaking"
+sources = ["https://kepasa.fr/events/underground-vibe-vire-2027-2027-02-13"]
+battles = [
+  { name = "1vs1 Breaking U12", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 11, starts_at = "2027-02-13T14:00:00" },
+  { name = "1vs1 Breaking U16", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 15 },
+  { name = "1vs1 Breaking U18", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 17 },
+  { name = "1vs1 Breaking Adultes", format = "team", team_size = 1, gender = "mixed", age = "adult", age_min = 18 },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "skillz-game-vol-4-2027"
+name = "Skillz Game Vol. 4"
+starts_on = "2027-02-27"
+ends_on = "2027-02-27"
+timezone = "Europe/Paris"
+venue_name = "Salle du Levant"
+address = "50 Chemin de Collex, 01210 Ferney-Voltaire"
+city = "Ferney-Voltaire"
+country = "FR"
+lat = 46.2613
+lng = 6.1156
+instagram_url = "https://www.instagram.com/skillzoo_danceschool"
+sources = ["https://kepasa.fr/events/skillz-game-2027-02-27"]
+battles = [
+  { name = "3 vs 3 Breaking U15", format = "team", team_size = 3, gender = "mixed", age = "kids", age_max = 14, prize_first = 150, prize_currency = "EUR", starts_at = "2027-02-27T13:00:00" },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "grow-with-the-flow-twenty7-2027"
+name = "Grow With The Flow Twenty7"
+starts_on = "2027-02-28"
+ends_on = "2027-02-28"
+timezone = "Europe/Berlin"
+venue_name = "Treffpunkt Freizeit"
+address = "Am Neuen Garten 64, 14469 Potsdam"
+city = "Potsdam"
+country = "DE"
+lat = 52.4076
+lng = 13.0654
+instagram_url = "https://www.instagram.com/growwiththeflow144"
+sources = ["https://kepasa.fr/events/grow-with-the-flow-twenty7-2027-02-28"]
+battles = [
+  { name = "2vs2 Breaking", format = "team", team_size = 2, gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "double-trouble-vol-2-2027"
+name = "Double Trouble Vol. 2"
+starts_on = "2027-03-06"
+ends_on = "2027-03-06"
+timezone = "Europe/Berlin"
+venue_name = "ALL Club (Mellowpark)"
+address = "An der Wuhlheide 256, 12555 Berlin"
+city = "Berlin"
+country = "DE"
+lat = 52.4555
+lng = 13.5638
+instagram_url = "https://www.instagram.com/josebeatsurfer"
+sources = ["https://kepasa.fr/events/double-trouble-vol-2-2027-03-06"]
+battles = [
+  { name = "2vs2 Breaking Kids (U13)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 12, starts_at = "2027-03-06T13:00:00" },
+  { name = "2vs2 Breaking Teens (U17)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 16 },
+  { name = "2vs2 Breaking Adults", format = "team", team_size = 2, gender = "mixed", age = "na" },
+]
+
+# high: the federation states the date (Fédération Française de Danse agenda, Comité régional Bretagne)
+[[jams]]
+key = "championnat-inter-regions-break-bretagne-pays-de-la-loire-2027"
+name = "Championnat Inter Régions Break Bretagne - Pays de la Loire 2027"
+starts_on = "2027-03-14"
+ends_on = "2027-03-14"
+timezone = "Europe/Paris"
+venue_name = "Halle Maryvonne Dupureur"
+address = "Rue Théodule Ribot, 22000 Saint-Brieuc"
+city = "Saint-Brieuc"
+country = "FR"
+lat = 48.5180
+lng = -2.7807
+contact_email = "bretagne@ffdanse.fr"
+website_url = "http://www.bretagne.ffdanse.org"
+sources = ["https://www.ffdanse.fr/evenements/championnat-inter-regions-break"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+# medium: the date comes from a third-party listing (kepasa.fr), not the organiser
+[[jams]]
+key = "free-stylaz-jam-vol-2-2027"
+name = "Free Stylaz Jam Vol. 2"
+starts_on = "2027-04-24"
+ends_on = "2027-04-24"
+timezone = "Europe/Berlin"
+city = "Rottenburg am Neckar"
+country = "DE"
+lat = 48.4770
+lng = 8.9337
+instagram_url = "https://www.instagram.com/freestylaz_crew"
+sources = ["https://kepasa.fr/events/free-stylaz-jam-vol-2-2027-04-24"]
+battles = [
+  { name = "1vs1 Breaking", format = "team", team_size = 1, gender = "mixed", age = "na" },
+]
+
+# high: the organiser states the date (the federation's own and8.dance event page)
+[[jams]]
+key = "breaking-battle-series-ruhr-games-2027"
+name = "Breaking Battle Series @ Ruhr Games 2027"
+starts_on = "2027-05-27"
+ends_on = "2027-05-27"
+timezone = "Europe/Berlin"
+venue_name = "Landschaftspark Duisburg-Nord"
+address = "Emscherstraße 71, 47137 Duisburg"
+city = "Duisburg"
+country = "DE"
+lat = 51.4818
+lng = 6.7840
+instagram_url = "https://www.instagram.com/teambreaking_dtv"
+contact_email = "breaking@tanzsport.de"
+website_url = "https://www.tanzsport.de/de/sportwelt/breaking"
+sources = ["https://and8.dance/en/e/5787"]
+battles = [
+  { name = "1vs1 B-Boy Pro (born 2010 and older)", format = "team", team_size = 1, gender = "bboy", age = "na" },
+  { name = "1vs1 B-Girl Pro (born 2010 and older)", format = "team", team_size = 1, gender = "bgirl", age = "na" },
+  { name = "1vs1 B-Boy Youth 2011-2013", format = "team", team_size = 1, gender = "bboy", age = "kids", age_max = 16 },
+  { name = "1vs1 B-Girl Youth 2011-2013", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_max = 16 },
+  { name = "1vs1 B-Boy Junior (born 2014 and later)", format = "team", team_size = 1, gender = "bboy", age = "kids", age_max = 13 },
+  { name = "1vs1 B-Girl Junior (born 2014 and later)", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_max = 13 },
+]
+
+# high: the organiser states the date (addp.ch: "29–31 janvier 2027", official programme; the entry keeps the two breaking days)
+[[jams]]
+key = "festival-au-dela-des-prejuges-2027"
+name = "Festival Au-delà des Préjugés 2027 - Brazil Connection"
+starts_on = "2027-01-30"
+ends_on = "2027-01-31"
+timezone = "Europe/Zurich"
+venue_name = "Casino de Montbenon"
+address = "Allée Ernest-Ansermet 3, 1003 Lausanne"
+city = "Lausanne"
+country = "CH"
+lat = 46.5204
+lng = 6.6250
+instagram_url = "https://www.instagram.com/jdsevents/"
+contact_email = "contact@jdsevents.ch"
+website_url = "https://addp.ch/"
+registration_url = "https://addp.ch/battles"
+sources = ["https://addp.ch/programme", "https://addp.ch/battles", "https://addp.ch/infos-pratiques"]
+battles = [
+  { name = "Battle Break-Dance 1 vs 1", format = "team", team_size = 1, gender = "mixed", age = "na", starts_at = "2027-01-30T16:00:00" },
+  { name = "Battle Bonnie & Clyde (Break-Dance)", format = "team", team_size = 2, gender = "mixed", age = "na", starts_at = "2027-01-30T18:30:00" },
+  { name = "Battle Break-Dance 1 vs 1 Kidz (13 ans maximum)", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 13, starts_at = "2027-01-31T15:00:00" },
+  { name = "Battle Break-Dance 2 vs 2 (+40 ans)", format = "team", team_size = 2, gender = "mixed", age = "adult", age_min = 40, starts_at = "2027-01-31T17:00:00" },
+]
+
+# high: the organiser states the date and venue (redbull.com event page, read in a browser on 21 Dec 2026; and8.dance agrees on the dates)
+[[jams]]
+key = "red-bull-bc-one-cypher-belgium-2027"
+name = "Red Bull BC One Cypher Belgium 2027"
+starts_on = "2027-02-20"
+ends_on = "2027-02-21"
+timezone = "Europe/Brussels"
+venue_name = "30CC/Schouwburg"
+address = "Bondgenotenlaan 21, 3000 Leuven"
+city = "Leuven"
+country = "BE"
+lat = 50.8797
+lng = 4.7048
+instagram_url = "https://www.instagram.com/redbullbcone"
+website_url = "https://www.redbull.com/be-fr/events/bc-one-cypher-belgium-2027"
+sources = ["https://and8.dance/en/e/5781", "https://www.redbull.com/be-fr/events/bc-one-cypher-belgium-2027"]
+battles = [
+  { name = "1vs1 B-Boy (from 16 years)", format = "team", team_size = 1, gender = "bboy", age = "na", starts_at = "2027-02-21T15:00:00" },
+  { name = "1vs1 B-Girl (from 16 years)", format = "team", team_size = 1, gender = "bgirl", age = "na", starts_at = "2027-02-21T15:00:00" },
+]
+
+# high: the venue's own agenda and ticket page state the date and city (Eden Charleroi, "Saison 2026-2027", Sa 3 avril 2027 12:00)
+[[jams]]
+key = "finale-championnat-wallon-de-breaking-2027"
+name = "Finale du Championnat Wallon de Breaking 2026-2027"
+starts_on = "2027-04-03"
+ends_on = "2027-04-03"
+timezone = "Europe/Brussels"
+venue_name = "Eden"
+address = "Boulevard Jacques Bertrand 1-3-5, 6000 Charleroi"
+city = "Charleroi"
+country = "BE"
+lat = 50.4109
+lng = 4.4411
+instagram_url = "https://www.instagram.com/wallonie.breaking/"
+contact_email = "wallonie.breaking@gmail.com"
+website_url = "https://eden-charleroi.be/evenements/la-finale-du-championnat-wallon-de-breaking/"
+sources = ["https://eden-charleroi.be/evenements/la-finale-du-championnat-wallon-de-breaking/"]
+battles = [
+  { name = "U12", format = "na", gender = "mixed", age = "kids", age_max = 11 },
+  { name = "U16", format = "na", gender = "mixed", age = "kids", age_max = 15 },
+  { name = "U21", format = "na", gender = "mixed", age = "na" },
+  { name = "2vs2 First Steps (beginners)", format = "team", team_size = 2, gender = "mixed", age = "na" },
+  { name = "Crew vs Crew", format = "team", team_size = 5, gender = "mixed", age = "na" },
+]
+
+# high: the organiser states the date and venues (straatrijk.be homepage: "1 - 2 May, BCROWNED 2027, BURN and Stuk café"; its details page still carries 2026 wording: check the year)
+[[jams]]
+key = "bcrowned-2027"
+name = "BCROWNED 2027"
+starts_on = "2027-05-01"
+ends_on = "2027-05-02"
+timezone = "Europe/Brussels"
+venue_name = "STUKcafé"
+address = "Naamsestraat 96, 3000 Leuven"
+city = "Leuven"
+country = "BE"
+lat = 50.8738
+lng = 4.6996
+instagram_url = "https://www.instagram.com/straatrijk/"
+contact_email = "jordi@straatrijk.be"
+website_url = "https://straatrijk.be/events/bcrowned/"
+sources = ["https://straatrijk.be/", "https://straatrijk.be/events/bcrowned/"]
+battles = [
+  { name = "1vs1 -12", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 12 },
+  { name = "1vs1 -18", format = "team", team_size = 1, gender = "mixed", age = "kids", age_max = 17 },
+]
+
+# medium: the federation's calendar (TAF Germany) states the date, the venue and the breaking classes, but still as "Reserviert" (reserved), not "Offiziell"
+[[jams]]
+key = "taf-offene-deutsche-meisterschaft-breaking-2027"
+name = "TAF Offene Deutsche Meisterschaft Breaking 2027"
+starts_on = "2027-05-15"
+ends_on = "2027-05-15"
+timezone = "Europe/Berlin"
+venue_name = "Tanzschule Prinz Carl"
+address = "Prinz-Carl-Anlage 31-33, 67547 Worms"
+city = "Worms"
+country = "DE"
+lat = 49.6410
+lng = 8.3627
+instagram_url = "https://www.instagram.com/tanzschuleprinzcarl"
+contact_email = "info@tanzschuleprinzcarl.de"
+website_url = "https://taf.k5v.de/ceis/webShowCompetitionTaf.do?competitionId=2623&selYear=2027"
+registration_url = "https://taf.k5v.de/ceis/showLogonTaf.do"
+sources = ["https://taf.k5v.de/ceis/webShowCompetitionTaf.do?competitionId=2623&selYear=2027", "https://taf-germany.de/turniere/turnier-kalender/"]
+battles = [
+  { name = "Solo Girls Kinder (12 and under)", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_max = 12 },
+  { name = "Solo Girls Junioren 1 (13-14)", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_max = 14 },
+  { name = "Solo Girls Junioren 2 (15-16)", format = "team", team_size = 1, gender = "bgirl", age = "kids", age_max = 16 },
+  { name = "Solo Girls Erwachsene (17+)", format = "team", team_size = 1, gender = "bgirl", age = "na" },
+  { name = "Solo Girls Erwachsene 2 (31+)", format = "team", team_size = 1, gender = "bgirl", age = "adult", age_min = 31 },
+  { name = "Solo Boys Kinder (12 and under)", format = "team", team_size = 1, gender = "bboy", age = "kids", age_max = 12 },
+  { name = "Solo Boys Junioren 1 (13-14)", format = "team", team_size = 1, gender = "bboy", age = "kids", age_max = 14 },
+  { name = "Solo Boys Junioren 2 (15-16)", format = "team", team_size = 1, gender = "bboy", age = "kids", age_max = 16 },
+  { name = "Solo Boys Erwachsene (17+)", format = "team", team_size = 1, gender = "bboy", age = "na" },
+  { name = "Solo Boys Erwachsene 2 (31+)", format = "team", team_size = 1, gender = "bboy", age = "adult", age_min = 31 },
+  { name = "Duo 2 vs 2 Kinder (12 and under)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 12 },
+  { name = "Duo 2 vs 2 Junioren 1 (13-14)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 14 },
+  { name = "Duo 2 vs 2 Junioren 2 (15-16)", format = "team", team_size = 2, gender = "mixed", age = "kids", age_max = 16 },
+  { name = "Duo 2 vs 2 Erwachsene (17+)", format = "team", team_size = 2, gender = "mixed", age = "na" },
+  { name = "Crew Kinder (12 and under, 3-7 dancers)", format = "na", gender = "mixed", age = "kids", age_max = 12 },
+  { name = "Crew Junioren (13-16, 3-7 dancers)", format = "na", gender = "mixed", age = "kids", age_max = 16 },
+  { name = "Crew Erwachsene (17+, 3-7 dancers)", format = "na", gender = "mixed", age = "na" },
+  { name = "Crew Erwachsene 2 (31+, 3-7 dancers)", format = "na", gender = "mixed", age = "adult", age_min = 31 },
+]
+
+# high: the city of Lille's agenda (the festival is run by the city and its hip-hop centre, the Flow) states the date, the venue and that it is a breaking competition
+[[jams]]
+key = "open-breaking-france-2027"
+name = "Open Breaking France 2027 (Hip Open Dance)"
+starts_on = "2027-02-07"
+ends_on = "2027-02-07"
+timezone = "Europe/Paris"
+venue_name = "L'Aéronef"
+address = "168 avenue Willy Brandt, 59777 Lille"
+city = "Lille"
+country = "FR"
+lat = 50.6368
+lng = 3.0739
+instagram_url = "https://www.instagram.com/flowlille/"
+contact_email = "flow@mairie-lille.fr"
+website_url = "https://flow.lille.fr/hip-open-dance-1"
+sources = ["https://www.lille.fr/A-l-affiche/content/view/full/450068", "https://www.lille.fr/A-l-affiche/content/view/full/450061"]
+battles = [
+  { name = "Bboy", format = "na", gender = "bboy", age = "na" },
+  { name = "Bgirl", format = "na", gender = "bgirl", age = "na" },
+  { name = "Kids", format = "na", gender = "mixed", age = "kids", age_max = 17 },
+]
+
+# medium: the presenting theatre's programme states the date and venue; its page only says "tournoi de hip-hop" between teams: that it is breaking comes from press on the 2026 edition ("jeunes breakers")
+[[jams]]
+key = "battle-tempor-air-kids-2027"
+name = "Battle Tempor'Air Kids 2027 (4e édition)"
+starts_on = "2027-03-14"
+ends_on = "2027-03-14"
+timezone = "Europe/Paris"
+venue_name = "Auditorium de la Louvière"
+address = "12-14 petite rue des Forts, 88000 Épinal"
+city = "Épinal"
+country = "FR"
+lat = 48.1724
+lng = 6.4527
+instagram_url = "https://www.instagram.com/compagnie_temporair/"
+contact_email = "compagnie.temporair88@gmail.com"
+website_url = "https://www.compagnie-temporair.fr/"
+sources = ["https://www.scenes-vosges.com/Programmation/Famille/Temps_forts_Tempor_Air-00692.html", "https://www.vosgesmatin.fr/culture-loisirs/2026/02/08/ambiance-surchauffee-et-accrobatique-avec-les-battles-jeunes-du-festival-break-the-ice-a-epinal"]
+battles = [
+  { name = "Battle Kids par équipes", format = "na", gender = "mixed", age = "kids", age_max = 17, starts_at = "2027-03-14T15:00:00" },
+]
+
+# high: the venue's 2026-2027 programme page states the date and place (ticket sales open in March 2027); categories are not announced for this edition
+[[jams]]
+key = "battle-de-vaulx-international-11-2027"
+name = "Battle de Vaulx International #11 2027"
+starts_on = "2027-04-17"
+ends_on = "2027-04-17"
+timezone = "Europe/Paris"
+venue_name = "Centre culturel Charlie Chaplin"
+address = "Place de la Nation, 69120 Vaulx-en-Velin"
+city = "Vaulx-en-Velin"
+country = "FR"
+lat = 45.7778
+lng = 4.9206
+instagram_url = "https://www.instagram.com/centre.chaplin/"
+contact_email = "accueil@centrecharliechaplin.com"
+website_url = "https://www.street-off.com/"
+sources = ["https://www.centrecharliechaplin.com/spectacles/battle-de-vaulx-international-11/", "https://www.jds.fr/artistes/battle-de-vaulx-international-21769_N"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]
+
+# medium: a news article (Ouest-France, 18 Dec 2026) states the dates and the venue of the finals; the federation's agenda does not list it yet
+[[jams]]
+key = "championnats-de-france-breaking-hip-hop-2027"
+name = "Championnats de France de Breaking et de Hip-Hop 2027"
+starts_on = "2027-05-28"
+ends_on = "2027-05-30"
+timezone = "Europe/Paris"
+venue_name = "Salle Colette-Besson"
+address = "Boulevard Albert 1er, 35200 Rennes"
+city = "Rennes"
+country = "FR"
+lat = 48.0895
+lng = -1.6882
+instagram_url = "https://www.instagram.com/ff.danse/"
+contact_email = "contact@ffdanse.fr"
+website_url = "https://www.ffdanse.fr/"
+sources = ["https://www.ouest-france.fr/bretagne/rennes-35000/une-excellente-nouvelle-rennes-accueillera-la-7e-edition-des-championnats-de-france-de-breaking-et-de-hip-hop-du-28-au-30-mai-2027-a11aea5a-f962-11f1-8d3c-6c4c1e8f88a2"]
+battles = [
+  { name = "Battles to be announced", format = "na", gender = "mixed", age = "na" },
+]

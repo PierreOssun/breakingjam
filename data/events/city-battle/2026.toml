@@ -1,0 +1,33 @@
+name = "City Battle"
+upcoming = "city-battle-2026"
+starts_on = 2026-11-21
+timezone = "Europe/Paris"
+venue = "Amicale Laïque Écourtoise"
+city = "Écourt-Saint-Quentin"
+country = "FR"
+lat = 50.2495
+lng = 3.0701
+sources = ["https://kepasa.fr/palmares"]
+
+[[battles]]
+key = "2v2"
+name = "2v2"
+gender = "mixed"
+team_size = 2
+results = [
+  { entrant = "emiel-nabs", reached = "winner" },
+  { entrant = "kla-crew", reached = "top2" },
+]
+
+[battles.teams]
+emiel-nabs = { members = ["emiel", "nabs"] }
+kla-crew = { name = "KLA Crew", members = ["louis-kla-crew", "pikz"] }
+
+[[battles]]
+key = "1v1-kids"
+name = "1v1 Kids U16"
+gender = "mixed"
+age = "kids"
+results = [
+  { entrant = "mabouya", reached = "winner" },
+]

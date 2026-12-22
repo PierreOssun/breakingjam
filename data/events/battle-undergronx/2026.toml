@@ -1,0 +1,40 @@
+name = "Battle Undergronx Vol 7"
+upcoming = "battle-undergronx-vol-7-2026"
+starts_on = 2026-12-05
+timezone = "Europe/Paris"
+venue = "Salle polyvalente de Gron"
+city = "Gron"
+country = "FR"
+lat = 48.1598
+lng = 3.2652
+sources = ["https://kepasa.fr/palmares", "https://www.youtube.com/channel/UCEnuiHDNtKq9PyIcSJI3q6Q/videos"]
+
+[[battles]]
+key = "2v2-kids"
+name = "2v2 Kids U15"
+gender = "mixed"
+age = "kids"
+team_size = 2
+results = [
+  { entrant = "little-feeling-crew", reached = "winner", video = "https://www.youtube.com/watch?v=0urYN2clqjA" },
+]
+
+[battles.teams]
+little-feeling-crew = { name = "Little Feeling Crew", members = ["romeo", "swann"] }
+
+[[battles]]
+key = "1v1-youth"
+name = "1v1 Youth 15-20"
+gender = "mixed"
+results = [
+  { entrant = "philemon", reached = "winner", video = "https://www.youtube.com/watch?v=T85MU2UxbDA" },
+]
+
+[[battles]]
+key = "7-to-smoke-footwork"
+name = "7 to Smoke Footwork"
+gender = "mixed"
+format = "seven_to_smoke"
+results = [
+  { entrant = "wolfs", reached = "winner", video = "https://www.youtube.com/watch?v=WmSnTjtvxNc" },
+]

@@ -1,0 +1,38 @@
+name = "Pre-Christmas Battle 2026"
+upcoming = "pre-christmas-battle-2026"
+starts_on = 2026-12-12
+timezone = "Europe/Zurich"
+venue = "Lordz Dance Academy"
+city = "Wetzikon"
+country = "CH"
+lat = 47.3180
+lng = 8.7928
+sources = ["https://and8.dance/en/e/5610/live/4860"]
+judges = ["dix", "fox", "sweet-rock"]
+mcs = ["misk"]
+djs = ["dj-dash"]
+
+[[battles]]
+key = "crew"
+name = "Crew battle B-Boys/B-Girls"
+gender = "mixed"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "d-point-c", b = "one-crew", winner = "d-point-c" },
+  { round = "top8", a = "das-flavour", b = "playground-partners", winner = "das-flavour" },
+  { round = "top8", a = "lordzero-protocoll", b = "the-cave", winner = "the-cave" },
+  { round = "top8", a = "seaside-breakers", b = "vom-aussterben-bedroht", winner = "seaside-breakers" },
+  { round = "top4", a = "d-point-c", b = "das-flavour", winner = "das-flavour" },
+  { round = "top4", a = "the-cave", b = "seaside-breakers", winner = "seaside-breakers" },
+  { round = "final", a = "das-flavour", b = "seaside-breakers", winner = "das-flavour" },
+]
+
+[battles.teams]
+d-point-c = { name = "D.Point.C" }
+one-crew = { name = "One Crew" }
+das-flavour = { crew = "das-flavour" }
+playground-partners = { name = "Playground Partners" }
+lordzero-protocoll = { name = "LordZero Protocoll" }
+the-cave = { name = "The Cave" }
+seaside-breakers = { name = "Seaside Breakers" }
+vom-aussterben-bedroht = { name = "Vom Aussterben bedroht" }

@@ -1,0 +1,34 @@
+name = "NOW OR NEVER vol.3"
+upcoming = "now-or-never-vol-3-2026"
+starts_on = 2026-11-28
+timezone = "Europe/Berlin"
+venue = "Sporthalle Grundschule Löhne-Bahnhof"
+city = "Löhne"
+country = "DE"
+lat = 52.1925
+lng = 8.7155
+sources = ["https://kepasa.fr/palmares"]
+
+[[battles]]
+key = "1v1-kids"
+name = "1v1 Kids U16"
+gender = "mixed"
+age = "kids"
+results = [
+  { entrant = "mats", reached = "winner" },
+  { entrant = "chaos", reached = "top2" },
+]
+
+[[battles]]
+key = "2v2"
+name = "2v2"
+gender = "mixed"
+team_size = 2
+results = [
+  { entrant = "break-and-love", reached = "winner" },
+  { entrant = "mo-kidz-flavor", reached = "top2" },
+]
+
+[battles.teams]
+break-and-love = { name = "Break And Love", members = ["harold", "kymer"] }
+mo-kidz-flavor = { name = "MO Kidz Flavor", members = ["jordan", "yoe"] }

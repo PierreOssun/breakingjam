@@ -1,0 +1,24 @@
+name = "Chill in the City #12"
+upcoming = "chill-in-the-city-12-2026"
+starts_on = 2026-12-19
+timezone = "Europe/Paris"
+venue = "Chaillot - Théâtre national de la Danse"
+city = "Paris"
+country = "FR"
+lat = 48.8629
+lng = 2.2874
+sources = ["https://www.youtube.com/channel/UCZtuswnWqQ4QTTCaGsLdVTw/videos", "https://chillinthecity.com/", "https://kepasa.fr/palmares"]
+
+[[battles]]
+key = "2v2"
+name = "2v2 Break"
+gender = "mixed"
+team_size = 2
+results = [
+  { entrant = "total-feeling", reached = "winner", video = "https://www.youtube.com/watch?v=3UgRBazPULs" },
+  { entrant = "double-dragon", reached = "top2", video = "https://www.youtube.com/watch?v=3UgRBazPULs" },
+]
+
+[battles.teams]
+total-feeling = { crew = "total-feeling", members = ["mateo", "yung"] }
+double-dragon = { crew = "double-dragon" }

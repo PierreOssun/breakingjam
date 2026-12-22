@@ -52,6 +52,6 @@ jayson-keimar = { members = ["jayson", "keimar"] }
 johnny-fox-xak = { members = ["xak", "johnny-fox"] }
 liam-wayan = { members = ["wayan", "liam"] }
 lotus-smile = { members = ["lotus", "smile"] }
-lucky-nasty = { members = ["nasty", "lucky"] }
+lucky-nasty = { members = ["nasty", "lucky-fr"] }
 nicka-victor = { members = ["victor", "nicka"] }
 rateb-simy = { members = ["simy", "rateb"] }

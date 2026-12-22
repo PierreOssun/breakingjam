@@ -1,0 +1,68 @@
+name = "BBoy & BGirl France 2026"
+upcoming = "bboy-bgirl-france-2026"
+not_held = ["Last Chance qualifier"]
+starts_on = 2026-12-12
+timezone = "Europe/Paris"
+venue = "Palais de la Bourse (CCI)"
+city = "Lille"
+country = "FR"
+lat = 50.6379
+lng = 3.0642
+sources = ["https://and8.dance/en/stats/reports/5726", "https://www.youtube.com/channel/UCZtuswnWqQ4QTTCaGsLdVTw/videos", "https://kepasa.fr/palmares"]
+judges = ["lee", "mounir", "ayu", "khalil", "shlag"]
+mcs = ["maleek", "angele", "admir"]
+djs = ["t-bull", "senka"]
+
+[[battles]]
+key = "bboy"
+name = "1v1 Bboy"
+gender = "bboy"
+bracket_size = 16
+matches = [
+  { round = "top16", a = "yassif", b = "teilo", winner = "yassif", video = "https://www.youtube.com/watch?v=9fdxxSKyghM" },
+  { round = "top16", a = "lucky-fr", b = "taz-fr", winner = "lucky-fr", video = "https://www.youtube.com/watch?v=TGhFmE0RfI4" },
+  { round = "top16", a = "juubei", b = "lion-fr", winner = "juubei", video = "https://www.youtube.com/watch?v=pNl7C7RNgLs" },
+  { round = "top16", a = "zoon", b = "nasty", winner = "nasty", video = "https://www.youtube.com/watch?v=2BsByPoNCb0" },
+  { round = "top16", a = "bastos", b = "aniss", winner = "bastos", video = "https://www.youtube.com/watch?v=2GQZPynSQD8" },
+  { round = "top16", a = "louis", b = "tengis", winner = "tengis", video = "https://www.youtube.com/watch?v=PVNH7KzKtGU" },
+  { round = "top16", a = "remy", b = "bilel-fr", winner = "bilel-fr", video = "https://www.youtube.com/watch?v=Fh5XXI1BkjA" },
+  { round = "top16", a = "sofiane-fr", b = "ludo-fr", winner = "sofiane-fr", video = "https://www.youtube.com/watch?v=ywZYnh8rdfE" },
+  { round = "top8", a = "yassif", b = "lucky-fr", winner = "yassif", video = "https://www.youtube.com/watch?v=P-OsCMTh20Y" },
+  { round = "top8", a = "juubei", b = "nasty", winner = "nasty", video = "https://www.youtube.com/watch?v=vb32v44oUnw" },
+  { round = "top8", a = "bastos", b = "tengis", winner = "tengis", video = "https://www.youtube.com/watch?v=6p3nqQBKvSk" },
+  { round = "top8", a = "bilel-fr", b = "sofiane-fr", winner = "bilel-fr", video = "https://www.youtube.com/watch?v=4glIZzhEQ7U" },
+  { round = "top4", a = "yassif", b = "nasty", winner = "nasty", video = "https://www.youtube.com/watch?v=JLu1URmGmVs" },
+  { round = "top4", a = "tengis", b = "bilel-fr", winner = "tengis", video = "https://www.youtube.com/watch?v=vHH2Md1NagU" },
+  { round = "final", a = "nasty", b = "tengis", winner = "nasty", video = "https://www.youtube.com/watch?v=bBELEsw4NH8" },
+]
+
+[[battles]]
+key = "bgirl"
+name = "1v1 Bgirl"
+gender = "bgirl"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "naomix", b = "agathe", winner = "naomix", video = "https://www.youtube.com/watch?v=c-IdV_ZGAmU" },
+  { round = "top8", a = "mia", b = "keziah", winner = "mia", video = "https://www.youtube.com/watch?v=aCzYC13s0VE" },
+  { round = "top8", a = "ju", b = "julie", winner = "ju", video = "https://www.youtube.com/watch?v=wlrNe6rUZQY" },
+  { round = "top8", a = "trust-in", b = "karla", winner = "karla", video = "https://www.youtube.com/watch?v=GaeX92vrm24" },
+  { round = "top4", a = "naomix", b = "mia", winner = "mia", video = "https://www.youtube.com/watch?v=kl0xZRwJ9xo" },
+  { round = "top4", a = "ju", b = "karla", winner = "ju", video = "https://www.youtube.com/watch?v=DGaDeK4Tccc" },
+  { round = "final", a = "mia", b = "ju", winner = "mia", video = "https://www.youtube.com/watch?v=NdnULrh-PBg" },
+]
+
+[[battles]]
+key = "junior"
+name = "1v1 Junior"
+gender = "mixed"
+age = "kids"
+bracket_size = 8
+matches = [
+  { round = "top8", a = "buch", b = "jiin", winner = "jiin", video = "https://www.youtube.com/watch?v=nwEWT5bH3iY" },
+  { round = "top8", a = "marceau", b = "el-phenomeno", winner = "el-phenomeno", video = "https://www.youtube.com/watch?v=EMTZKnBtH1o" },
+  { round = "top8", a = "lorys", b = "louis-2", winner = "louis-2", video = "https://www.youtube.com/watch?v=-iH4NkuqlRY" },
+  { round = "top8", a = "coco", b = "axl", winner = "axl", video = "https://www.youtube.com/watch?v=X3Ih2oRk7qk" },
+  { round = "top4", a = "jiin", b = "el-phenomeno", winner = "el-phenomeno", video = "https://www.youtube.com/watch?v=r2YAHcX_PB8" },
+  { round = "top4", a = "louis-2", b = "axl", winner = "axl", video = "https://www.youtube.com/watch?v=AlJO3u5kOlw" },
+  { round = "final", a = "el-phenomeno", b = "axl", winner = "axl", video = "https://www.youtube.com/watch?v=m55t6UTviLU" },
+]
